@@ -9,10 +9,8 @@ const prog=(el)=>{const r=el.getBoundingClientRect();return cl(-r.top/(r.height-
 $('#simg').innerHTML=[['g','통제를 벗어난 AI — 관제 화면 경고'],['','응보 · 수습 · 변화 — 법정과 사과'],['b','AI 프레임워크·피드백 루프'],['','인간중심적 기준 — 회의실의 사람들'],['g','비인간 주체 — 로봇의 정면'],['w','선언 — 연대 운동의 집회']].map(([t,c],i)=>`<div class="ph ${t}${i?'':' on'}"><b>IMAGE ${i+1}</b>${c}</div>`).join('');
 $('#strip').innerHTML=[['w','인물 선택','유족 · 피자 가게 사장 · 대통령 중 한 명을 고른다'],['g','사건 브리핑','델리-04 사고 기록을 처음 마주하는 장면'],['w','CHOICE 01','무엇을 우선할 것인가?'],['g','CHOICE 02','누구에게 책임을 물을 것인가 — AI · 인간 · 공동'],['w','법정','책임을 묻는 재판 장면'],['g','엔딩','두 선택의 조합으로 정해지는 결말'],['w','2035 뉴스','엔딩 뒤에 이어지는 가상의 뉴스 화면']].map(([t,c,d],i)=>`<figure class="rise"><div class="ph ${t}"><b>STILL ${String(i+1).padStart(2,'0')}</b>게임 화면 — ${c}</div><figcaption><span>${String(i+1).padStart(2,'0')}</span>${c}<small>${d}</small></figcaption></figure>`).join('');
 // case board data (positions in % of the stage)
-const NEWS=[['02','Tesla Autopilot','2016',4,12,16,-3],['03','Cruise robotaxi','2023',23,6.5,14,2],['04','Amazon hiring AI','2018',65,7,14,-2],['05','Air Canada chatbot','2024',82,12,15.5,3],['06','Detroit facial recognition','2020',3,43,15,2],['07','Australia Robodebt','2015–19',82,44,15,-2],['08','Netherlands SyRI','2020',7,71,15,-2],['09','COMPAS risk score','2016',40,76,14,2],['10','Mata v. Avianca','2023',66,71,16,-3]];
-$('#news').innerHTML=NEWS.map(([k,t,y,x,yy,w,r])=>`<article class="nw" data-k="${k}" style="left:${x}%;top:${yy}%;width:${w}vw"><span class="gp l"></span><span class="gp r"></span><div class="im"><img src="img/news/${k}.jpg" alt="${esc(t)} (${y}) 사고 보도 이미지" loading="lazy" onerror="this.closest('.nw').classList.add('noimg')"><span class="ph-l">NEWS ${k}<br>${esc(t)}</span></div><div class="cap"><b>${y}</b>${esc(t)}</div></article>`).join('');
-const NOTES=[['30분 무료 설정','업주가 건 조건',21,40,-4],['“지시는 없었다”','운영자 루소',67.5,39,3],['판단은 누가 했나','델리-04 로그',25,73,-2]];
-$('#notesS').innerHTML=NOTES.map(([a,b,x,y,r])=>`<div class="note-s" style="left:${x}%;top:${y}%;--r:${r}deg">${a}<small>${b}</small></div>`).join('');
+const NEWS=[['02','The National Chronicle','Autopilot crash raises questions of driver attention','2016',-9,-7,-6],['03','The Evening Chronicle','Driverless taxi dragged pedestrian after collision','2023',8,-9,5],['04','The Daily Ledger','AI hiring tool learned to disfavor women','2018',-6,8,4],['05','The Morning Post','Airline chatbot gives wrong refund advice','2024',10,6,-5],['06','The Midland Chronicle','Facial recognition leads to wrongful arrest','2020',-3,-3,-9],['07','The Southern Herald','Automated benefit debt scheme ruled unlawful','2015–19',5,2,8],['08','The Continental Ledger','Dutch court blocks benefits risk system','2020',-8,4,-3],['09','The Sentinel Chronicle','Risk score enters courtroom, judges warn of limits','2016',7,-4,3],['10','The Daily Chronicle','Lawyers sanctioned after AI invents cases','2023',-2,5,-2]];
+$('#pile').innerHTML=NEWS.map(([k,m,h,y,dx,dy,r],i)=>`<article class="np2" data-k="${k}" style="--dx:${dx}vw;--dy:${dy}vh;--r:${r}deg;z-index:${i+1}"><img src="img/news/${k}.jpg" alt="" onerror="this.parentNode.classList.add('noimg')"><div class="fake"><div class="m">${esc(m)}</div><div class="d">${y} · City Edition</div><div class="h">${esc(h)}</div><div class="cols"><i></i><i class="pic"></i><i></i></div></div></article>`).join('');
 // HITL
 $('#loops').innerHTML=[['in','In the loop','사람이 승인한다'],['on','On the loop','사람이 지켜본다'],['out','Out of the loop','사람이 개입할 수 없다']].map(([m,e,k])=>`<div class="lp ${m}"><svg viewBox="0 0 160 120" aria-hidden="true"><circle cx="80" cy="60" r="36" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><circle class="run" cx="80" cy="60" r="36" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="40 186.2" stroke-linecap="round"/><text x="80" y="65" text-anchor="middle" font-size="15" fill="#fff">AI</text><g class="orb"><circle class="dot" cx="80" cy="${m==='in'?24:m==='on'?10:60}" r="7" fill="#FF4D7A"/></g></svg><b>${e}</b><span>${k}</span></div>`).join('');
 // core title + 5 images
@@ -55,7 +53,7 @@ pf.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)sel(b
 
 // ---------- routing & misc
 const views=['home','research','stakeholder','team'];
-function route(){let v=location.hash.slice(1);if(!views.includes(v))v='home';views.forEach(k=>$('#v-'+k).hidden=k!==v);$$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===v));document.body.dataset.view=v;window.scrollTo(0,0);setTimeout(()=>{layoutBoard();onScroll()},30)}
+function route(){let v=location.hash.slice(1);if(!views.includes(v))v='home';views.forEach(k=>$('#v-'+k).hidden=k!==v);$$('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===v));document.body.dataset.view=v;window.scrollTo(0,0);setTimeout(()=>{onScroll()},30)}
 addEventListener('hashchange',route);
 let tt;document.addEventListener('click',e=>{const a=e.target.closest('[data-soon]');if(!a)return;e.preventDefault();const t=$('#toast');t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)});
 $('#tog').addEventListener('click',e=>{const on=document.body.classList.toggle('notes');e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'인터랙션 노트 숨기기':'인터랙션 노트 보기'});
@@ -81,18 +79,12 @@ toc.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;e.pr
 $('#mem').addEventListener('pointermove',e=>{const a=e.target.closest('article');if(!a||reduce)return;const r=a.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;a.style.transform=`rotateY(${x*8}deg) rotateX(${-y*8}deg)`});
 $('#mem').addEventListener('pointerout',e=>{const a=e.target.closest('article');if(a&&!a.contains(e.relatedTarget))a.style.transform=''});
 
-// ---------- case board geometry
-const caseS=$('#caseS'),paper=$('#paper'),paperKr=$('#paperKr'),wall=$('#wall'),strs=$('#strings'),newsEls=$$('#news .nw'),noteEls=$$('#notesS .note-s'),ttl=$('#caseTtl'),pgL=$('#pgL'),pgR=$('#pgR');
-const LINKS=[['02','r','03','l'],['04','r','05','l'],['02','l','06','l'],['05','r','07','r'],['06','r','m0'],['m0','P','l'],['P','r','m1'],['m1','07','l'],['06','l','08','l'],['08','r','m2'],['m2','09','l'],['09','r','10','l']].map(a=>a.length===3?(a[0][0]==='m'?[a[0],'c',a[1],a[2]]:[a[0],a[1],a[2],'c']):a);
-let G=null;
-function layoutBoard(){const W=innerWidth,H=innerHeight;const pw=paper.offsetWidth;G={W,H,s1:(.3*W)/pw,dy:H*.5-H/2};strs.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  strs.innerHTML=LINKS.map(()=>'<path pathLength="1"/>').join('')}
-addEventListener('resize',layoutBoard);
-const pinEl=(k,side)=>{if(k==='P')return side==='l'?pgL:pgR;if(k[0]==='m')return noteEls[+k[1]];return $(`#news .nw[data-k="${k}"] .gp.${side}`)};
-function pinXY(el,isNote){const st=$('#caseSt').getBoundingClientRect();const r=el.getBoundingClientRect();return isNote?[r.left+r.width/2-st.left,r.top-st.top]:[r.left+r.width/2-st.left,r.top+r.height/2-st.top]}
-function drawStrings(s){const ps=strs.querySelectorAll('path');LINKS.forEach(([a,sa,b,sb],i)=>{const A=pinXY(pinEl(a,sa),a[0]==='m'),B=pinXY(pinEl(b,sb),b[0]==='m');const d=Math.hypot(B[0]-A[0],B[1]-A[1]);
-  ps[i].setAttribute('d',`M${A[0]} ${A[1]} Q ${(A[0]+B[0])/2} ${Math.max(A[1],B[1])+18+d*.09} ${B[0]} ${B[1]}`);ps[i].style.strokeDashoffset=1-cl(s*LINKS.length*.55-i*.45)})}
-const backOut=t=>{const c1=1.6,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
+// ---------- case board (newspaper pile)
+const caseS=$('#caseS'),paper=$('#paper'),paperKr=$('#paperKr'),pileEls=$$('#pile .np2');
+const backOut=t=>{const c1=1.2,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
+function drop(el,t,rot,base){const e=t<1?backOut(t):1;el.style.opacity=t>0?1:0;
+  el.style.transform=`${base} translateY(${-(1-e)*90}vh) rotate(${rot+(1-Math.min(e,1))*(rot>=0?14:-14)}deg) scale(${1+.12*(1-Math.min(t*1.2,1))})`;
+  el.style.setProperty('--lift',(1-cl(t*1.2)).toFixed(3))}
 // ---------- scroll
 const hero=$('#hero'),big=$('#bigLogo'),shade=$('#shade'),hdLogo=$('.hd .lg');
 function logoRect(){let el=hdLogo,x=0,y=0;while(el&&!el.classList.contains('hd')){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return {left:x,top:y,width:hdLogo.offsetWidth,height:hdLogo.offsetHeight}}
@@ -108,19 +100,10 @@ function onScroll(){
     big.style.transform=`translate(-50%,-50%) translate(${((hr.left+hr.width/2)-W/2)*e}px,${((hr.top+hr.height/2)-vh/2)*e}px) scale(${1+(sx-1)*e})`;big.style.opacity=p>=.995?0:1;
     document.body.classList.toggle('home-top',p<.995);shade.style.opacity=.75*(1-e)+.08;
     // case board (all scroll-scrubbed)
-    if(!G)layoutBoard();const c=prog(caseS);const ph=(s,d)=>cl((c-s)/d);
-    const p2=ease(ph(.1,.18));wall.style.opacity=p2;const sc=1+(G.s1-1)*p2;
-    paper.style.transform=`translate(-50%,-50%) translateY(${G.dy*p2}px) scale(${sc}) rotate(${-1.5*p2}deg)`;
-    paperKr.style.opacity=1-ph(.06,.06);
-    [pgL,pgR].forEach((g,i)=>g.style.transform=`scale(${backOut(ph(.28+i*.012,.025))/sc})`);
-    newsEls.forEach((el,i)=>{const N=NEWS[i];const t=ph(.32+i*.042,.085);const e=t<1?backOut(t):1;
-      const fx=N[3]<30?-1:N[3]>60?1:0,fy=N[4]<30?-1:N[4]>60?1:0;const dx=(fx||(i%2?1:-1)*.4)*G.W*.6,dy=(fy||.2)*G.H*.6;
-      el.style.opacity=t>0?1:0;el.style.transform=`translate(${dx*(1-e)}px,${dy*(1-e)}px) rotate(${N[6]+(1-e)*(fx||1)*28}deg) scale(${1+.22*(1-Math.min(e,1))})`;
-      el.style.setProperty('--lift',(1-cl(t*1.15)).toFixed(3));
-      el.querySelectorAll('.gp').forEach((g,j)=>g.style.transform=`scale(${backOut(ph(.32+i*.042+.08+j*.01,.02))})`)});
-    noteEls.forEach((el,i)=>{const t=ph(.72+i*.025,.04);el.style.transform=`scale(${t<1?backOut(t)*.98:1}) rotate(var(--r))`});
-    const s=ph(.79,.13);if(s>0)drawStrings(s);else strs.querySelectorAll('path').forEach(p=>p.style.strokeDashoffset=1);
-    const tt=ph(.92,.05);ttl.style.opacity=tt>0?1:0;ttl.style.transform=`translateX(-50%) translateY(${-(1-backOut(tt))*140}px) rotate(-1deg)`;ttl.querySelectorAll('.gp').forEach((g,j)=>g.style.transform=`scale(${backOut(ph(.96+j*.008,.015))})`);
+    {const c=prog(caseS);const ph=(s,d)=>cl((c-s)/d);
+     pileEls.forEach((el,i)=>{const t=ph(.02+i*.075,.07);drop(el,t,NEWS[i][6],`translate(-50%,-50%) translate(var(--dx),var(--dy))`);el.style.filter=`brightness(${1-.05*cl((c-(.09+i*.075))/.5)})`});
+     const tp=ph(.72,.09);drop(paper,tp,-.6,'translate(-50%,-50%)');
+     const k=ph(.84,.06);paperKr.style.opacity=k;paperKr.style.transform=`translateX(-50%) translateY(${(1-ease(k))*16}px)`}
     // quote
     const q=qimg.getBoundingClientRect();const qp=ease(cl((vh-q.top)/(vh*.75)));const ins=50*(1-qp);qimg.style.clipPath=`inset(0 ${ins}% 0 ${ins}%)`;
     let best=0,bd=1e9;ps.forEach((el,i)=>{const b=el.getBoundingClientRect();const d=Math.abs(b.top+b.height/2-vh*.5);if(d<bd){bd=d;best=i}});
