@@ -4,12 +4,4 @@
 @font-face{font-family:"SUIT";font-weight:600;font-display:swap;src:url("SUIT/SUIT-SemiBold.woff2") format("woff2")}
 @font-face{font-family:"SUIT";font-weight:700;font-display:swap;src:url("SUIT/SUIT-Bold.woff2") format("woff2")}
 
-/* PP — 영어 (Pangram Pangram, 웹 라이선스 필요)
-   라이선스 받은 woff2 파일을 fonts/PP/ 에 넣고 아래 주석을 풀면 바로 적용돼요.
-   파일 이름이 다르면 url 부분만 바꿔주세요.
-   파일이 없는 동안에는 Instrument Sans가 대신 보여요. */
-/*
-@font-face{font-family:"PP Fraktion Sans";font-weight:400;font-display:swap;src:url("PP/PPFraktionSans-Light.woff2") format("woff2")}
-@font-face{font-family:"PP Fraktion Sans";font-weight:500;font-display:swap;src:url("PP/PPFraktionSans-Medium.woff2") format("woff2")}
-@font-face{font-family:"PP Fraktion Sans";font-weight:600;font-display:swap;src:url("PP/PPFraktionSans-Bold.woff2") format("woff2")}
-*/
+/* 영문도 SUIT를 사용해요. (PP 폰트는 쓰지 않기로 함) */
