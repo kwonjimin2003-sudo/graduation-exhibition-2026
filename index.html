@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guilty by Default — 프로토타입</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;500;600;700&family=Instrument+Sans:wght@400;500;600&family=Oswald:wght@600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="hd">
+  <a class="lg" href="#home" aria-label="홈으로"><svg viewBox="0 0 155 64"><use href="#logo"/></svg></a>
+  <nav><a href="#home" data-nav="home">Home</a><a href="#research" data-nav="research">Research</a><a href="#stakeholder" data-nav="stakeholder">Stakeholder</a><a href="#team" data-nav="team">Team</a></nav>
+  <div class="hr"><span class="lang"><b>KO</b> / EN</span><a class="play" href="#" data-soon>PLAY!</a></div>
+</header>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 155 64"><path fill="currentColor" d="M131.534 20.324C132.42 20.345 133.307 20.3466 134.194 20.3292L129.084 34.2059L127.563 38.3171C127.406 38.7404 126.922 39.9689 126.835 40.3537H124.217C124.944 38.495 125.731 36.3853 126.387 34.4986L123.18 25.913C122.501 24.0944 121.734 22.1537 121.107 20.3332C121.994 20.3388 122.881 20.339 123.767 20.3336C124.106 21.2074 124.433 22.1175 124.739 23.004C125.692 25.766 126.757 28.511 127.689 31.278C127.938 30.4157 128.322 29.4069 128.626 28.5516L130.499 23.2856C130.831 22.3547 131.252 21.2584 131.534 20.324ZM82.5986 9.23156C83.2586 9.23851 86.3531 9.17582 86.6845 9.32862C86.8734 9.66884 87.1124 10.4195 87.2543 10.8185L88.1805 13.4421L91.2542 22.2159C91.6498 23.334 92.2485 25.2316 92.6767 26.2217C92.864 25.3566 93.3115 24.1749 93.6122 23.3187L95.2027 18.7961L97.2934 12.7939C97.5677 11.9948 98.2192 9.95851 98.5392 9.25134C99.8273 9.20563 101.26 9.2407 102.561 9.23842L94.6373 31.1771L92.4921 37.0937C92.2652 37.7285 91.5927 39.7393 91.321 40.3031H87.3894C88.4416 37.3553 89.6672 34.2087 90.6431 31.2585C90.3591 30.2112 89.6725 28.5172 89.2742 27.4346L86.6207 20.2076L83.8658 12.6914C83.5514 11.8354 82.9536 9.98769 82.5986 9.23156ZM108.145 14.4488L108.139 22.9793C109.289 21.1223 111.091 20.1336 113.277 19.9939C120.218 19.5506 123.556 27.7427 119.055 32.7018C116.395 35.4295 111.536 35.6994 108.792 32.9109C108.45 32.565 108.212 32.1968 107.955 31.788C107.953 32.503 107.927 33.2627 107.907 34.0025H105.654C105.607 27.5546 105.596 20.8754 105.666 14.4485L108.145 14.4488ZM118.604 26.898C118.306 24.0171 115.705 21.9274 112.806 22.2417C109.935 22.5532 107.854 25.1087 108.149 27.9633C108.444 30.8178 111.003 32.9007 113.879 32.6266C116.781 32.3498 118.902 29.779 118.604 26.898ZM37.9797 18.9768C37.9799 22.2279 37.2922 27.4555 41.683 28.1857C44.2162 28.6244 46.5443 27.2248 46.9783 24.6153C47.2875 22.7567 47.1636 20.6244 47.1612 18.7331L47.1643 11.6038H51.0653L51.0666 19.1084C51.0694 22.7153 51.3986 26.8812 48.6405 29.6702C45.7811 32.6065 39.3542 32.5984 36.4798 29.6872C33.6817 26.8533 34.125 22.2244 34.1246 18.5517L34.1295 11.6038H37.9801L37.9797 18.9768ZM17.2376 0C17.9028 0.141225 18.5785 0.204039 19.2375 0.322803C23.7651 1.13889 27.8959 3.88763 29.8209 8.15204C29.8927 8.31112 29.9606 8.48682 30.0354 8.642C29.2826 8.94013 28.5349 9.25081 27.7926 9.57398C27.482 9.70576 26.9232 9.96202 26.6314 10.0396C25.96 8.80818 25.3528 7.87722 24.3324 6.87577C20.6869 3.29815 14.7483 2.54287 10.2551 5.00301C7.46317 6.54026 5.39864 9.12633 4.51811 12.1893C3.56353 15.4692 3.84618 19.2185 5.48248 22.2609C8.62095 28.0962 16.25 29.8241 21.939 26.7844C24.8847 25.2106 27.0728 22.1497 27.2988 18.7531C24.0023 18.7409 20.7057 18.7459 17.4093 18.768C17.3615 17.6427 17.3525 16.1958 17.4068 15.0709C19.9583 15.1608 22.9211 15.0926 25.5021 15.0927L29.1485 15.0918C29.8188 15.0913 30.6803 15.1123 31.3362 15.0662C31.3524 17.5306 31.1759 19.7024 30.3686 22.0279C28.1346 28.4629 22.6816 31.7599 16.0243 31.8395C8.50675 31.9292 2.19837 27.4459 0.467248 20.0103C0.29598 19.2678 0.198521 18.1355 0 17.4893V14.4268C0.151118 13.7275 0.219108 12.9838 0.36353 12.268C0.763977 10.306 1.53618 8.43884 2.63855 6.76717C4.65644 3.71487 7.72977 1.51436 11.2696 0.587311C12.3233 0.301009 13.2178 0.218515 14.268 0H17.2376ZM55.139 15.6664C56.3918 15.6967 57.7507 15.6767 59.0141 15.677C58.9016 16.9854 58.973 18.7999 58.973 20.1404L58.9735 28.2299C58.9735 29.1963 59.0498 30.6545 58.9783 31.5586C58.1348 31.6117 56.1088 31.569 55.1518 31.5747C55.1012 30.7873 55.1284 29.89 55.129 29.0915L55.1295 24.9109C55.1284 21.884 55.05 18.6799 55.139 15.6664ZM77.7154 0.378949C77.5698 2.46168 77.7291 4.88693 77.6732 6.99665C77.6537 7.72157 77.7101 8.52163 77.6569 9.24158C78.981 9.24554 80.3052 9.24281 81.6294 9.23314C81.5998 10.3508 81.6119 11.6412 81.6383 12.761C80.3194 12.7466 78.9815 12.7589 77.661 12.7601C77.6959 13.3863 77.6721 14.207 77.6721 14.85L77.6711 18.6602L77.6837 31.4811C77.5571 31.5575 74.298 31.5349 73.8611 31.5386C73.8284 30.533 73.8336 29.4928 73.8431 28.4863C73.8917 23.2492 73.7729 17.9898 73.8483 12.755L69.939 12.7621C69.9 11.6535 69.9026 10.3474 69.9243 9.23666L73.8616 9.24273C73.8157 8.14419 73.842 6.89394 73.8415 5.78546L73.8489 0.374571L77.7154 0.378949ZM67.1067 0.375687C67.0218 3.946 67.0924 7.79491 67.0924 11.3905L67.0956 31.5279C65.8173 31.5215 64.5384 31.525 63.2606 31.5387C63.2073 29.8012 63.2412 27.9121 63.2412 26.1647L63.2401 16.8018L63.2395 6.29584C63.2395 4.3436 63.208 2.31481 63.2554 0.371996L67.1067 0.375687ZM55.1379 7.45424C56.3896 7.47512 57.7501 7.45872 59.0141 7.46102C58.9391 8.41845 59.0135 9.43974 58.9934 10.4013C58.9876 10.6738 59.033 11.404 58.9797 11.6207C57.7005 11.6025 56.4207 11.6034 55.1421 11.6236C55.0723 10.4245 55.0924 8.66076 55.1379 7.45424Z"/><path fill="currentColor" d="M127.935 54.047C127.934 55.545 127.861 56.9489 128.081 58.4568C128.571 62.0152 133.849 62.1415 134.544 58.652C134.848 57.1274 134.736 55.3691 134.736 53.8045L134.734 47.0099C135.697 47.0289 136.661 47.0294 137.625 47.0113C137.607 47.843 137.619 48.7214 137.616 49.557L137.621 53.2863C137.624 56.1299 137.982 60.295 135.809 62.2484C132.337 65.369 125.691 64.0412 125.22 58.7822C125.056 56.9412 125.065 55.5516 125.065 53.7811L125.072 47.0103C126.047 47.0255 126.964 47.0344 127.938 47.0064L127.935 54.047ZM111.774 46.7597C115.126 46.5893 117.716 47.2919 119.485 50.3493C119.492 49.2565 119.469 48.0342 119.551 46.9566C120.397 46.9803 121.243 46.9793 122.089 46.9539C122.038 49.0993 122.074 51.3666 122.073 53.5193L122.086 63.5299L119.541 63.5406C119.466 62.5367 119.488 61.2338 119.469 60.1971L118.886 61.1139C116.278 64.408 110.91 64.5509 107.709 62.0747C105.969 60.7036 104.846 58.697 104.586 56.497C103.973 51.6967 106.859 47.3812 111.774 46.7597ZM88.0702 46.7361C92.2824 46.7714 95.3649 49.7412 95.8915 53.8617C95.99 54.6346 95.9865 55.2789 95.9786 56.0535L82.3294 56.0527C82.5399 59.4022 85.4806 61.5628 88.7243 61.1963C90.1899 61.0369 91.5325 60.2968 92.4521 59.1406C92.6227 58.9458 92.8161 58.6084 92.9568 58.3795C93.421 58.483 94.9912 59.0847 95.5188 59.2728C95.3315 59.703 95.1011 60.1125 94.8295 60.4949C93.6144 62.1672 91.7918 63.2928 89.7565 63.6282C87.3141 64.0349 84.9251 63.6328 82.8864 62.1868C78.3079 58.9392 78.3718 51.4988 82.9123 48.2535C84.0986 47.4055 85.3347 47.0038 86.7554 46.7707C87.1935 46.7458 87.6316 46.7342 88.0702 46.7361ZM65.1024 40.3827C73.2847 40.4659 79.1928 46.0545 77.5946 54.5718C77.1536 56.9212 76.0568 58.6488 74.3834 60.2889C69.9155 64.317 64.2435 63.5708 58.6721 63.6143C58.6226 60.5453 58.6662 57.3521 58.6658 54.2749L58.6753 40.3789L65.1024 40.3827ZM101.77 40.4084C102.532 40.3578 103.585 40.3874 104.369 40.3883C104.326 41.2144 104.35 42.1456 104.356 42.9816C104.009 42.9752 103.661 42.9714 103.314 42.9704C100.694 42.9699 101.283 45.0514 101.307 47.0114C102.302 47.0225 103.297 47.0167 104.292 46.9945C104.278 47.8618 104.293 48.7556 104.297 49.6252C103.315 49.6023 102.288 49.6207 101.302 49.6249L101.306 63.1207C101.312 63.3078 101.338 63.4521 101.23 63.6045C100.859 63.6677 98.8694 63.6391 98.4368 63.6148C98.3911 58.9897 98.4175 54.24 98.4412 49.6108L96.1395 49.6273C96.1105 48.7509 96.1105 47.8738 96.1395 46.9975C96.8675 47.0266 97.7062 47.0098 98.443 47.0106C98.4078 44.136 97.9559 40.8428 101.77 40.4084ZM143.596 40.381C143.517 42.8943 143.582 45.808 143.582 48.3524L143.586 63.6321C142.607 63.6273 141.629 63.6308 140.649 63.6428C140.588 61.0201 140.644 58.1728 140.643 55.535L140.647 40.3789L143.596 40.381ZM151.411 40.379C151.371 42.5512 151.407 44.8276 151.407 47.0082L154.283 47.0062V49.6011C153.44 49.6479 152.274 49.617 151.406 49.6208L151.405 63.638C150.445 63.6327 149.484 63.6344 148.523 63.6428C148.42 59.031 148.546 54.2472 148.498 49.6059C147.565 49.6332 146.572 49.6201 145.636 49.6231C145.617 48.764 145.63 47.8571 145.629 46.9941C146.563 47.0255 147.577 47.0067 148.517 47.006C148.485 44.8289 148.507 42.5555 148.521 40.3789L151.411 40.379ZM119.204 54.6129C118.852 51.3155 115.882 48.9372 112.589 49.3173C109.335 49.6929 106.993 52.622 107.341 55.8797C107.688 59.1375 110.596 61.5059 113.855 61.1861C117.154 60.8623 119.556 57.9102 119.204 54.6129ZM61.5943 60.7733C65.3492 60.7866 69.3547 61.1478 72.3057 58.2415L72.3182 58.229C75.6799 54.9299 75.8067 49.3112 72.5305 45.9097C70.6122 43.918 67.978 43.2158 65.2882 43.1655C64.1279 43.1437 62.7279 43.2395 61.5958 43.1573L61.5943 60.7733ZM93.239 53.8325C92.6288 50.7954 90.3737 49.1065 87.3038 49.2949C84.6887 49.7571 82.9724 51.1751 82.3668 53.8227L88.3823 53.8338C89.9912 53.8331 91.6336 53.8145 93.239 53.8325Z"/></symbol></svg>
+
+<!-- ================= HOME ================= -->
+<main id="v-home" hidden>
+<section class="hero" id="hero">
+  <div class="st">
+    <div class="vid"><span>VIDEO · 전시 메인 영상 자리</span></div><div class="shade" id="shade"></div>
+    <div class="big" id="bigLogo"><svg viewBox="0 0 155 64" role="img" aria-label="Guilty by Default" style="color:#fff"><use href="#logo"/></svg></div>
+    <div class="meta" id="heroMeta"><div><div class="lab" style="color:#fff">2026 HIVCD Graduate Exhibition</div><p>채현 · 혜림 · 지민</p></div><div class="r"><div class="lab" style="color:var(--pb)">Declaration</div><p>길티 바이 디폴트는 가상의 단체입니다.</p></div></div>
+    <div class="cue" id="cue">Scroll ↓</div>
+    <div class="note">01 히어로 고정 — 로고가 작아지며 헤더로 이동</div>
+  </div>
+</section>
+<div class="mq"><div class="tr" id="mqTrack"></div><div class="note" style="top:50%;transform:translateY(-50%)">02 마퀴 — 마우스를 올리면 멈춤</div></div>
+<section class="case-s" id="caseS">
+  <div class="st" id="caseSt">
+    <div class="wall" id="wall"></div>
+    <div class="paper" id="paper"><span class="pin" id="paperPin"></span><img src="img/newspaper.jpg" alt="The Evening Chronicle — Robots Pushing Old Man: A Quiet Crisis"></div>
+    <div class="kr" id="paperKr">[속보] 배달 로봇 노신사 밀쳐 사망… 업주, 무리한 ‘30분 무료’ 공략 설정으로 과실치사 입건.<small>길티 바이 디폴트 — 방금 본 건, 델리-04의 눈</small></div>
+    <div id="clips"></div>
+    <svg class="str" id="strings" aria-hidden="true"></svg>
+    <div id="notesS"></div>
+    <div class="scrim" id="scrim"></div>
+    <div class="ttl" id="caseTtl"><span class="lab" style="color:var(--pb)">Case Board</span><h2 style="font:500 22px/1.55 var(--kr);letter-spacing:-.03em;margin-top:8px">그 행위의 주체는 분명 AI로 귀결된다. 그럼에도 책임을 떠안는 것은 언제나 인간이다.</h2></div>
+    <div class="note">03 신문 → 사건 조사 보드 (모두 스크롤에 연동, 되감기 가능) — ① 신문 고정 ② 벽이 드러나며 신문이 줄어들고 핀이 꽂힘 ③ 기사 조각 7장이 가장자리에서 날아와 차례로 꽂힘 ④ 메모가 붙고 빨간 실이 그려짐</div>
+  </div>
+</section>
+<section class="sec">
+  <div class="idx"><span>Matthew 27:24</span><span>01</span></div>
+  <div class="giant"><p id="giant">I am innocent of this man’s blood. The responsibility is yours!</p></div>
+  <div class="qrow"><span>이 사람의 피에 대하여 나는 무죄하니 너희가 당하라</span><span>본디오 빌라도 Pontius Pilate · 신약성서 마태복음</span></div>
+  <div class="ph g qimg" id="qimg"><b>IMAGE</b>인용 장면 — 손을 씻는 빌라도 (home-quote-web.jpg)</div>
+  <div class="note">04 인용문이 가로로 흐르고, 이미지가 가운데부터 열림</div>
+</section>
+<section class="sec" style="background:#fff">
+  <div class="idx"><span>Declaration</span><span>02</span></div>
+  <div class="dg">
+    <div class="stk"><h2>행위 주체와 책임 주체가 분리된 이 모순을 방치할 것인가.</h2><div class="simg" id="simg"></div></div>
+    <div class="ps" id="declPs">
+      <p>AI의 성능이 고도화될수록 통제 불확실성은 커지고, 그 행위의 주체는 분명 AI로 귀결된다. 그럼에도 책임을 떠안는 것은 언제나 인간이며, 이 구조적 모순 속에서 인간은 부당한 위치로 내몰린다.</p>
+      <p>책임이란 응보와 수습, 그리고 변화를 통해 질서를 세우는 행위다. 기존 법과 사회는 이러한 책임의 효과가 인간에게서만 발현된다고 전제해 왔다.</p>
+      <p>그렇다면 AI는 어떠한가. 프레임워크와 피드백 루프를 통해 사고 이후의 수습과 변화를 축적해 가고 있음에도, 사회는 이를 온전한 책임의 효과로 인정하지 않는다. AI를 책임 주체로 호명하는 것 자체가 공허하게 취급되는 현실 때문이다.</p>
+      <p>대다수는 인간중심적 기준에 머물며, 그 조건을 충족하지 못하는 AI가 행위의 주체이자 책임 주체가 될 수 없다고 답한다.</p>
+      <p>그러나 이 낡은 전제는 더 이상 유효하지 않다. AI의 자율적 행위가 현실이 된 시대에, 우리는 비인간 주체의 책임을 정면으로 묻고 책임 윤리의 관점을 근본부터 재정립해야 한다.</p>
+      <p>우리는 선언한다. 비인간 행위자의 책임을 외면하는 기존 질서를 넘어, 새로운 책임의 기준을 세울 때까지 멈추지 않을 것이다.</p>
+    </div>
+  </div>
+  <div class="note">05 왼쪽 문장·이미지 고정 — 읽는 문단에 맞춰 이미지가 바뀜(크로스페이드)</div>
+</section>
+<section class="sec">
+  <div class="idx"><span>Deodand</span><span>03</span></div>
+  <div class="kwrap"><span class="kw" id="kw">Deodand</span></div>
+  <p class="dintro">디오단드(Deodand)는 중세 잉글랜드 보통법에서 유래한 제도로, 정확한 기원은 불분명하나 중세 관습법 시기부터 1846년 폐지법 제정까지 운용되다가 근대 민사배상 체계로 넘어가며 사라졌다. 사람의 죽음과 직결된 물건이나 동물 자체를 몰수해 왕실이나 자선·종교 목적에 귀속시키며 사고의 균열을 다루려던 오래된 법제다.</p>
+  <div class="pts">
+    <div><span class="n">01</span><h3>'무해한 도구'라는 착각을 깨뜨리는 시선 계승</h3><p>결함이나 지시가 없는데도 자율 연산으로 사고를 낸 AI 로봇을 단순한 무생물·도구로만 덮어두는 관성을 찌른다.</p></div>
+    <div><span class="n">02</span><h3>도덕적 크럼플 존에 대한 문제의식 연결</h3><p>개발사와 현장 운영자 사이에서 책임 소재가 흐려지거나 애꿎은 쪽에 부담이 쏠리는 공백을 수면 위로 끌어올린다.</p></div>
+    <div><span class="n">03</span><h3>맹목적 복고가 아닌 '비판적 계승'으로서의 독자성</h3><p>중세 제도를 그대로 되살려 기계에 죄책감을 씌우기보다, 비인간 행위자의 책임을 어디까지 묻고 어떻게 다시 사유할 것인지라는 질문을 남긴다.</p></div>
+  </div>
+  <div class="note">06 “Deodand”에 마우스를 올리면 이미지가 커서를 따라옴</div>
+</section>
+<div class="ph g prev" id="prev"><b>IMAGE</b>디오단드 — 몰수된 수레 삽화</div>
+<section class="sec dk y35">
+  <div class="idx"><span>Guilty by Default in 2035</span><span>04</span></div>
+  <div class="fb" id="fb35"><div class="in ph g" id="fb35in" style="padding-top:20%"><b>IMAGE</b>2035 연대 운동 — 대표 이미지 (home-2035-web.jpg)</div><div class="sh"></div>
+    <h2><span class="ln"><span>2035년의 길티 바이 디폴트는 AI 참사에 맞서</span></span><span class="ln"><span>“AI 개체 자체에 법적 책임을 묻고 처벌해야 한다”고</span></span><span class="ln"><span>주장하는 시민·법학자 가상의 연대 운동이다.</span></span></h2></div>
+  <div class="arch">
+    <div class="hd2"><div><div class="lab" style="color:var(--pb)">Archive</div><p>2035년 연대 운동의 기록 — 가상의 아카이브</p></div><div class="nav"><button id="aPrev" aria-label="이전">←</button> <button id="aNext" aria-label="다음">→</button></div></div>
+    <div class="strip" id="strip"></div>
+  </div>
+  <div class="note">07 패럴랙스 + 한 줄씩 등장 / 08 아카이브: 가로로 끌거나 화살표로 넘김, 카드가 차례로 떠오름</div>
+</section>
+<section class="sec">
+  <div class="idx"><span>Explore</span><span>05</span></div>
+  <div style="margin:40px var(--m) 0">
+    <a class="row" href="#research"><span class="t">Research</span><span class="d"><span>행위 주체와 책임 주체가 분리되는 구조를 추적한 리서치</span><span class="ar">→</span></span><span class="ph th"><b>THUMB</b>Research 히어로</span></a>
+    <a class="row" href="#stakeholder"><span class="t">Stakeholder</span><span class="d"><span>델리-04 사고 앞에 선 사람들과 책임의 방향</span><span class="ar">→</span></span><span class="ph b th"><b>THUMB</b>관계도</span></a>
+    <a class="row" href="#team"><span class="t">Team</span><span class="d"><span>2026 HIVCD 졸업전시 · 채현, 혜림, 지민</span><span class="ar">→</span></span><span class="ph g th"><b>THUMB</b>팀 사진</span></a>
+    <a class="row pl" href="#" data-soon><span class="t">PLAY! ▶</span><span class="d"><span>유족, 피자 가게 사장, 대통령이 되어 책임을 묻는 게임</span><span class="ar">→</span></span><span class="ph w th"><b>THUMB</b>게임 화면</span></a>
+  </div>
+  <div class="note">09 행에 올리면 burgundy로 채워지고 기울어진 썸네일 등장. PLAY!는 늘 강조</div>
+</section>
+</main>
+
+<!-- ================= RESEARCH ================= -->
+<main id="v-research" hidden>
+<ol class="toc" id="toc"></ol>
+<section class="rh" data-tone="img">
+  <div class="ph g"><b>IMAGE</b>키 비주얼 — 배달 로봇 델리-04가 서 있는 사고 현장, 비어 있는 거리 (풀블리드)</div>
+  <div class="mt" style="color:#fff">Guilty by Default — Research<b>행위 주체 ≠ 책임 주체</b><span style="opacity:.75">2026 HIVCD Graduate Exhibition</span></div>
+  <div class="note">R1 처음 열 때 줌아웃 · 히어로를 지나면 왼쪽에 텍스트 목차 고정</div>
+</section>
+<section class="rt"><h1>Research</h1><div><h2>행위 주체 ≠ 책임 주체<br>: 책임의 효과는 인간에게서만 발현되는가</h2><p>본 연구는 AI의 자율적 행위가 늘면서 행위 주체와 책임 주체가 분리되고, 그 결과 책임이 말단의 인간에게 전가되는 구조(도덕적 크럼플 존)가 생긴다고 보고, 책임의 효과가 인간에게서만 발현된다는 전제를 재검토해야 한다고 주장한다.</p><p class="who">채현, 혜림, 지민</p></div></section>
+<div class="grow" id="grow" data-tone="img"><div class="ph b" id="growImg"><b>IMAGE</b>AI 통제 불안 — 자율주행차·배달 로봇이 오가는 도심</div><div class="note">R2 작은 액자에서 시작해 스크롤하면 화면 가득 커짐</div></div>
+<section class="ch dark" data-sec="Background" data-n="01" data-tone="dark">
+  <span class="lab">Background</span>
+  <div class="blk"><h3>높아지는<br>AI 통제 불안</h3><div class="bd"><p>AI의 통제 불안이 커지고 있다. AI의 성능이 높아질수록, AI가 갑자기 통제 바깥의 행동을 할 가능성이 높아진다. 그리고 그 행동의 주체는 AI라고 볼 수 있다. 그런데 지금 책임을 지고 있는 인간은 억울할 수밖에 없는 상황(도덕적 크럼플 존)이 벌어지고 있다. 누군가는 책임을 져야 하기 때문이다. 우리 사회는 응보, 수습, 변화처럼 인간에게서만 발현할 수 있는 책임의 효과를 바라고 있다.</p></div>
+    <div class="wide io"><svg viewBox="0 0 740 260" style="width:100%;height:auto" role="img" aria-label="AI 성능이 높아질수록 통제 가능성은 낮아지는 도식"><path d="M40 70 C 270 78, 480 140, 690 186 L 690 40 C 490 116, 270 186, 40 196 Z" fill="#BCD8DD" fill-opacity=".12"/><path d="M40 12V226H724" stroke="#FAF4EF" stroke-opacity=".5" fill="none"/><path class="draw" d="M40 196 C 270 186, 490 116, 690 40" stroke="#FF8AA6" stroke-width="2.5" fill="none"/><path d="M40 70 C 270 78, 480 140, 690 186" stroke="#BCD8DD" stroke-width="2" stroke-dasharray="6 6" fill="none"/><text x="560" y="28" fill="#FF8AA6" font-size="13" font-weight="600">AI의 성능·자율성</text><text x="606" y="214" fill="#BCD8DD" font-size="13" font-weight="600">통제 가능성</text><text x="150" y="138" fill="#FAF4EF" font-size="13" font-weight="600">통제 불확실성</text><text x="630" y="252" fill="#FAF4EF" fill-opacity=".7" font-size="12">AI 성능 고도화</text></svg><p class="cap">개념도: 수치가 아니라 관계를 그린 도식이다. — 화면에 들어오면 곡선이 그려짐</p></div></div>
+  <div class="blk"><h3>도덕적 크럼플 존<small>Moral Crumple Zone</small></h3><div class="bd"><p>복잡한 시스템이나 인공지능(AI) 사고 발생 시, 실제 권한과 판단은 알고리즘이 내렸음에도 불구하고 모든 법적·도덕적 책임은 가장 취약한 말단 인간에게 전가되는 구조적 모순.</p></div>
+    <div class="wide track" id="track"><div class="line"><div class="fill" id="trFill"></div><div class="dots"><i></i><i></i><i></i></div><div class="ball" id="trBall"><span>법적·도덕적 책임</span><i></i></div></div>
+      <div class="stops"><div>알고리즘<small>실제 권한과 판단</small></div><div>시스템<small>판단을 실행</small></div><div id="trEnd">말단 인간<small>책임이 도착하는 곳</small></div></div>
+      <p class="cap">스크롤하면 ‘책임’이 오른쪽 끝, 말단 인간에게 미끄러져 내려간다.</p></div></div>
+  <div class="blk"><h3>휴먼 인 더 루프<small>Human-in-the-Loop</small></h3><div class="bd"><p>AI가 내리는 판단이나 행동의 과정에 사람이 개입해 확인하고, 승인하고, 고치는 구조. 사람이 고리 안에 있을수록 결과는 사람이 승인한 것이 되고, 책임도 사람에게 향한다.</p></div>
+    <div class="wide io"><div class="loops" id="loops"></div><p class="cap">개념도: 빨간 점이 사람, 고리가 AI의 판단 과정이다.</p></div></div>
+</section>
+<div class="tex" id="tex" aria-hidden="true"><div class="note">R3 텍스처 띠 + 떠다니는 이미지 (사이트에서 여기 한 곳만)</div></div>
+<section class="ch" data-sec="Problem Statement" data-n="02">
+  <span class="lab">Problem Statement</span>
+  <div class="blk"><h3>행위 주체<br>≠ 책임 주체</h3><div class="bd"><p>AI의 통제 불안이 커지고 있다. AI의 성능이 높아질수록, AI가 갑자기 통제 바깥의 행동을 할 가능성이 높아진다. 그리고 그 행동의 주체는 AI라고 볼 수 있다. 그런데 지금 책임을 지고 있는 인간은 억울할 수밖에 없는 상황(도덕적 크럼플 존)이 벌어지고 있다. 누군가는 책임을 져야 하기 때문이다. 우리 사회는 응보, 수습, 변화처럼 인간에게서만 발현할 수 있는 책임의 효과를 바라고 있다.</p></div>
+    <div class="wide"><div class="split" id="split"><div class="h l" id="spL"><small>행위 주체</small><b>AI</b><span>판단하고 행동한다</span></div><div class="mid" id="spM"><b>≠</b><span>그 사이에서 일어난 사고</span></div><div class="h r" id="spR"><small>책임 주체</small><b>인간</b><span>책임을 진다</span></div></div>
+      <p class="cap">스크롤하면 붙어 있던 두 면이 갈라지며, 행위가 일어난 곳과 책임이 도착하는 곳이 다르다는 것이 드러난다.</p></div>
+    <div class="wide two"><div class="ph g" style="height:480px"><b>IMAGE</b>행위 — AI가 스스로 판단하는 관제 화면·로그 클로즈업</div><div class="ph" style="height:480px"><b>IMAGE</b>책임 — 사고 이후 고개 숙인 사람, 기자회견 장면</div></div></div>
+  <div class="note">R4 두 면이 스크롤에 맞춰 갈라짐</div>
+</section>
+<section class="ch" data-sec="Problem" data-n="03" style="border-top:1px solid rgba(70,14,33,.25)">
+  <span class="lab">Problem</span>
+  <div class="blk"><h3>책임 조건 미성립</h3><div class="bd"><p>그렇다면 AI는 어떤가. 사실상 지금도 AI 프레임워크와 피드백 루프가 꾸준히 구축되고 있고, AI는 주체적으로 사고 이후의 수습과 변화를 맞이할 준비를 하고 있다. 하지만 우리 사회는 이것만으로는 책임의 효과가 발현되고 있다고 보지 않는다.</p><p>왜일까. AI는 애시당초 책임 효과를 만족할 책임 주체로서 인정받지 못하고 있기 때문이다. 그래서 AI와 책임으로서의 주체라는 말은 자칫 동떨어져 보이기도 한다.</p></div>
+    <div class="wide"><ol class="chk io"><li><i></i><div><b>AI 프레임워크</b><span>피드백 루프 구축</span></div></li><li><i></i><div><b>사고 이후의 수습·변화 준비</b><span>AI는 주체적으로 맞이할 준비를 하고 있다</span></div></li><li><i></i><div><b>사회는 이것만으로 책임의 효과가 아니라고 봄</b><span>책임의 효과(응보·수습·변화)는 인간에게서만 발현된다고 전제해 왔다</span></div></li><li class="last"><i></i><div><b>책임 주체로 인정</b><span>마지막 단계에서 막힌다</span></div><span class="stamp">인정받지 못함</span></li></ol>
+      <p class="cap">체크가 하나씩 채워지다 마지막 줄에 ‘인정받지 못함’ 도장이 찍힌다.</p></div></div>
+  <div class="blk"><h3>인간중심적 사고</h3><div class="bd"><p>책임 주체로서의 조건을 충족하지 못한다는 점을 깨닫고, 팀에서 필드 리서치를 진행했다. 모두 AI가 인간이 갖고 있는 책임 주체로서의 특성을 만족하지 못하기 때문에, AI가 행위의 주체가 되는 것도 책임 주체가 되는 것도 믿을 수 없다고 답변했다.</p></div>
+    <div class="wide"><div class="quotes" id="quotes"><p data-t="“AI는 도구에 불과하다”"></p><p data-t="“책임은 권리의 산물인데 AI는 권리가 없다”"></p></div><div class="verdict" id="verdict">AI는 행위 주체도, 책임 주체도 될 수 없다</div><p class="cap">1차 워크숍 참여자 반응 (팀 슬라이드 기록) — 화면에 들어오면 한 글자씩 타이핑됨</p></div></div>
+  <div class="note">R5 체크리스트+도장 / R6 타이핑되는 인용문</div>
+</section>
+<div class="blur" style="height:min(56vw,760px)" data-tone="img"><div class="ph" style="height:100%"><b>PHOTO</b>1차 워크숍 현장 — 참여자들이 시나리오 카드를 두고 토론하는 모습</div></div>
+<section class="ch blue" data-sec="Speculative" data-n="04">
+  <span class="lab">Speculative</span>
+  <div class="blk"><h3>미래에는...</h3><div class="bd"><p>그렇지만, 미래에도 AI가 이런 조건들을 충족하지 않을까? 우리는 비인간 주체의 책임에 대해 고민해볼 필요가 있는 시대를 살고 있다. AI 책임 윤리에 새로운 관점이 필요하지 않을까?</p></div>
+    <div class="wide yearwrap" id="yearwrap"><div class="year"><div class="yrs"><span id="yNow" class="on">2026</span><span id="yFut">2035</span></div>
+      <div class="ytrack" aria-hidden="true"><i id="yFill"></i><b id="yKnob"></b></div>
+      <div class="txt"><div id="tNow"><b>지금</b><p>인간중심적 기준에서 AI는 조건을 충족하지 못한다.</p></div><div id="tFut" class="off"><b>미래에는…?</b><p>미래의 AI도 조건을 충족하지 못할까? 비인간 주체의 책임 — AI 책임 윤리에 새로운 관점이 필요하지 않을까?</p></div></div>
+      <p class="cap">개념도: 현재의 판단과 미래의 질문을 나란히 놓았다. — 스크롤하면 2026에서 2035로 넘어감</p></div></div>
+    <div class="wide"><h4 style="font:700 20px/1.5 var(--kr);margin-bottom:24px">우리가 설득하려는 세 가지</h4><div class="claims"><div><b>01</b><p>AI는 행위 주체다. AI가 잘못을 저지른 게 맞다.</p></div><div><b>02</b><p>AI가 책임 주체가 되어야 한다.</p></div><div><b>03</b><p>AI 책임 효과는 이미 만들어지고 있다. 조건을 갖춰서 책임 주체로 봐야 한다.</p></div></div></div>
+    <div class="wide callout"><h4>아직 답하지 못한 질문</h4><ul><li>인간이 억울하다는 이유만으로 AI에게 책임을 줘야 한다는 주장은 약하다.</li><li>AI 책임 효과가 이미 만들어지고 있다면, 왜 책임 주체로 봐야 하는가?</li></ul></div></div>
+  <div class="note">R7 연도 — 화면에 고정된 채 스크롤하면 2026 → 2035로 넘어가며 문장이 바뀜</div>
+</section>
+<div class="wipe" style="height:min(56vw,760px)" data-tone="img"><div class="ph g" style="height:100%"><b>IMAGE</b>2035년의 미래 장면 (home-2035-web.jpg) — 왼쪽에서 오른쪽으로 닦아내듯 등장</div></div>
+<section class="att" data-sec="Attempts" data-n="05">
+  <span class="lab">Attempts</span>
+  <div class="hz" id="hz"><div class="st"><div class="hdr"><div><p style="font:700 28px/1.45 var(--kr)">방향이 바뀐 순서와 바뀐 이유</p><p class="cap" style="margin-top:4px">중간 프로세스 회의록(10/6)을 정리했다. — 세로로 스크롤하면 카드가 가로로 지나감</p></div><div class="bar"><i id="hzBar"></i></div></div><div class="rail" id="rail"></div></div></div>
+
+  <div class="sub"><h3>아이데이션 &amp; 발산</h3>
+    <p>팀이 선보이고 싶던 전시는 미래에 대한 윤리적 논의였다. 시의성 있는 주제를 탄탄한 논리로 구성해 생각을 유발하고, 관객이 공감하기 쉬우며 집에 가는 길에 무언가 곱씹어 보게 만드는 것이 목표였다.</p>
+    <p>계기는 영화 인피니티풀이었다. 범죄자가 비용을 내면 복제인간을 대신 처형시킬 수 있는 면책 제도가 있는 세계관인데, AI 열풍 속에서 AI를 고민하던 팀은 이것이 지금과 비슷하다고 느꼈다. 어떤 사람들은 AI에게 역할과 책임을 위임하고 뒤에 숨어 회피하려 하지 않는가. 책임 회피가 쉬워지는 만큼 무너지는 인간의 도덕관념을 성찰하게 하는 전시를 생각했다.</p>
+    <p>4주차에 아이디어를 선택하고 시드를 키우는 과정에서 Botao ‘Amber’ Hu의 포트폴리오를 만났다. 공학과 인문학을 융합해 AI의 도덕적·사회적 위치와 정체성을 묻는 사람이었고, 그의 논문 몇 편이 우리 주제와 닿아 있었다.</p>
+    <div class="vis fan io"><figure><div class="ph g"><b>IMAGE</b>면책 제도 — 대리 처형을 다룬 영화 레퍼런스 무드보드</div><figcaption><b>영화 인피니티풀</b><span>복제인간 대리 처형 면책 제도</span></figcaption></figure><figure><div class="ph b"><b>IMAGE</b>AI에게 일을 맡기고 뒤로 물러선 사람</div><figcaption><b>지금과 닮았다</b><span>AI에게 책임을 위임하고 숨는다</span></figcaption></figure><figure><div class="ph"><b>PHOTO</b>4주차 시드 선택 회의 — 화이트보드</div><figcaption><b>전시의 방향</b><span>책임 회피와 도덕관념 성찰</span></figcaption></figure></div>
+    <p class="cap">도식 대신 이미지 세 장 — 화면에 들어오면 겹쳐 있던 카드가 부채처럼 펼쳐짐</p>
+  </div>
+
+  <div class="sub"><h3>AI를 처벌할 수 있을까?</h3>
+    <p>시드를 키우던 중 Botao ‘Amber’ Hu의 논문 ‘Some[Body] Must Receive That Pain’을 읽었다. 팀은 AI를 처벌하는 방식, 그리고 AI가 책임 주체가 될 수 있는 방식이 궁금해졌다. 추가 리서치에서, 대부분의 프레임워크가 사람과 AI로 이어진 책임 관계를 유지하려 하고, AI는 도덕적·법적 주체가 될 수 없으니 오히려 사람이 갈리는 모순적 구조(도덕적 크럼플 존)라는 것을 확인했다. AI의 사후 책임이 고려되어야 사람에게도 공정하다는 결론에 닿았고, 사전 규제가 사후 책임과 이어져 순환하는 루프를 갖춰야 하는데 현재의 규제는 그 공백을 메우지 못한다고 보았다.</p>
+    <div class="vis paper2 io"><div class="doc"><p class="t">Some[Body] Must Receive That Pain</p><p class="a">Hu, B. A., &amp; Rong, H. (2026) — 팀이 정리한 요지</p>
+      <p><span class="hl">현재의 AI는 개인 정체성이 없어 책임을 질 수 없다.</span> 책임을 부여하려는 방법은 여럿이지만 모두 한계가 있다. 인간이 소유하고 AI가 운영하는 A-corp는 <span class="hl">AI가 책임의 영향력을 체감하지 못하고,</span> 인간적 육체와 유한성을 부여한 AI는 <span class="hl">정체성이 지속되는지가 풀리지 않는다.</span> AI를 처벌할 수 없는 결정적 이유는 <span class="hl">결과를 수용할 수 없기 때문이며,</span> AI에게 감정 표상이 나타난다는 점은 책임을 지우기 위한 좋은 출발점이라고 보았다.</p></div>
+      <div class="mg"><div><b>A-corp</b>인간이 소유하고 AI가 운영 · 한계: 영향력을 체감하지 못함</div><div><b>유한한 육체를 가진 AI</b>인간적 육체와 유한성 부여 · 한계: 정체성 지속 미해결</div><div class="end"><b>처벌 불가</b>결과를 수용할 수 없기 때문</div><div style="color:var(--mu);font-size:15px">이 논문 이후 팀이 던진 질문<br>① 대체 불가능한 정체성은 어떻게? ② 유의미한 결과 수용과 피드백 루프는? ③ AI의 감정 표상은 어떤 의의를 갖는가?</div></div></div>
+    <p class="cap">논문 요약은 팀 회의록(10/6) 기준이다. — 화면에 들어오면 형광펜이 차례로 그어짐</p>
+  </div>
+
+  <div class="sub"><h3>AI 시스템 모델 UX<small>공적인 시스템 상의 AI 모델, 퍼소나 설정</small></h3>
+    <p>기존 AI 거버넌스를 참고해 산업군별 AI 퍼소나를 구축하고, 현장 업무를 통해 계속 발전하는 AI 시나리오를 제안했다. 거버넌스와 사람들의 의견을 반영한 산업군 특화 성격을 갖추고, 실제 현장에서 AI가 어떻게 신호를 학습하고 발전할지를 고민했다.</p>
+    <p>퍼소나에 감정 표상을 누적시키는 방법으로는 퍼소나별 피드백 루프를 제안했다. 사고가 나면 외부 피드백을 받고, 감정 표상으로 결과를 수용하고, 퍼소나의 기질이 반응해 발전하는 후속행동으로 이어진다.</p>
+    <div class="vis"><div class="ring" id="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#460E21" stroke-width=".3" stroke-dasharray="1.5 1.5"/></svg><div class="rot" id="ringRot"></div><div class="c">↺ 퍼소나별<br>피드백 루프<small>산업군의 리스크 레벨에 따라 다른 퍼소나를 적용</small></div></div>
+      <p class="cap" style="text-align:center">스크롤에 맞춰 고리가 천천히 돈다.</p></div>
+    <div class="ph b" style="height:480px"><b>UI</b>산업군별 AI 퍼소나 카드 시안 (3종 나란히)</div>
+    <div class="callout"><h4>한계</h4><ul><li>사안이 너무 무거워 잘 와닿지 않을 수 있었다.</li><li>복구 불가능한 영역이라 처벌 자체가 의미 없다는 회의감이 들었다.</li><li>‘AI를 처벌한다’는 것 자체가 공감되지 않았다. 사용자들은 대체로 AI가 부정적 감정을 흉내 낼 뿐 실제로 내재화하는 것은 불가능하다고 보았다.</li></ul></div>
+  </div>
+
+  <div class="sub"><h3>개인 에이전트 AI의 사후 책임에 대한 신뢰 회복<small>개인 에이전트로써의 사후 책임</small></h3>
+    <p>회복의 가능성이 더 높은 개인 단위 에이전트의 사후 책임으로 방향을 틀었다. AI 사고의 피해 당사자도 개인일 것이라 보았는데, 이들이 구제받거나 시스템의 피드백을 받는 일은 잘 이뤄지지 않고 있었다. 사용자 입장을 반영한 수습과 변화로 이어져야 한다는 것이 결론이었다.</p>
+    <p>AI가 해주는 일이 늘어나는데, 사고를 치면 그 다음은 누가 어떻게 수습하는가를 물었다. 규범은 크게 사전 규제와 사후 책임으로 작동해 왔고, AI는 사전 규제 논의(EU AI Act 등)는 활발하지만 사후 책임에는 공백이 있다고 보았다.</p>
+    <p>사과는 해도 실제 구제와 개혁까지 가는 경우는 적었다. 도덕적 복구의 핵심은 신뢰 회복이라고 보고, 책임 확인 · 도덕적 제스처 · 재신뢰 구축 · 상호 존중의 틀을 인터랙션 목표로 삼았다. 사과 → 수습 → 피드백이 순환하는 AI 사후수습 인터랙션과 네 단계 워크숍을 설계했다.</p>
+    <div class="vis bars io"><h4 style="font:700 20px/1.5 var(--kr)">AI 사고 1060건 분석: 사고 이후의 대응 비율</h4>
+      <div><span>인정</span><i><b style="--w:54%"></b></i><span>54%</span></div><div><span>귀책</span><i><b style="--w:47%"></b></i><span>47%</span></div><div><span>구제</span><i><b style="--w:15%;background:var(--pb)"></b></i><span>15%</span></div><div><span>개혁</span><i><b style="--w:28%;background:var(--pb)"></b></i><span>28%</span></div>
+      <p class="cap">출처: Xiao et al., What Comes After Harm?, arXiv, 2026 (팀 슬라이드 기록, 원문 미대조) — 막대가 차오름</p></div>
+    <div class="two"><div class="ph b" style="height:400px"><b>UI</b>사과문 인터랙션 화면 시안</div><div class="ph" style="height:400px"><b>PHOTO</b>수습 액션 카드 실물</div></div>
+    <div class="callout"><h4>한계</h4><ul><li>‘책임’이라는 단어가 너무 무겁게 들렸다. 책임은 도덕적 맥락인데, 개인과 에이전트 사이의 신뢰 회복과는 거리감이 있었다.</li><li>완결성 있는 프로덕트는 제안할 수 있어도, 생각을 유발하는 도발적인 디자인이 필요한 전시와는 성격이 달랐다. 실용적인 쪽으로 가다 보니 재미가 없었다.</li><li>수습·피드백 루프는 회복적 방향을 제안하지만, 현재의 AI가 할 수 없는 일인지 의문이 남았다.</li><li>기술에 초점을 두다 보니 사용자가 개입할 영역이 잘 보이지 않았고, 피드백 루프는 UX 디자이너보다 공학의 영역에 가깝게 느껴졌다.</li></ul></div>
+  </div>
+
+  <div class="sub"><h3>AI가 책임을 질 수 있는가?<small>책임 가능성에 먼저 주목</small></h3>
+    <p>다양하게 부딪혀 보고 깨달았다. AI와 책임 논의는 논쟁을 많이 일으키는 뜨거운 감자이지만, ‘AI가 책임을 질 수 있다’는 전제 자체가 여전히 관객을 갸우뚱하게 만든다. 사회적으로 인식이 정립되지 않은 상황에서 섣부른 해결책은 오히려 공감을 잃을 수 있어서, 근본적인 질문으로 돌아가기로 했다.</p>
+    <div class="vis cmp" id="cmp"><div class="side no"><b>책임을 질 수 없다</b><span>각 입장의 의견을 수합해</span></div><div class="side yes" id="cmpYes"><b>책임을 질 수 있다</b><span>AI 책임 논의의 가능성을 찾는다</span></div><div class="hnd" id="cmpH"><i>⇆</i></div></div>
+    <p class="cap">가운데 손잡이를 좌우로 끌어 두 입장을 비교해 보세요.</p>
+    <div class="qs" style="margin-top:56px"><div><b>①</b><p>책임이 뭘까?</p><span>책임의 종류</span></div><div><b>②</b><p>책임을 질 수 있는 조건은 뭔가?</p></div><div><b>③</b><p>AI가 그 조건에 해당하는가?</p></div></div>
+    <p>워크숍에 앞서 이런 가설을 세웠다.</p>
+    <div class="eq"><span>AI의 자율성·인지능력 ↑</span><i>→</i><span>독립적인 책임 주체로 인식될 가능성 ↑</span></div>
+  </div>
+
+  <div class="sub"><h3>필드 리서치</h3>
+    <p>“AI도 책임을 져야 할까?”를 직접 물어보는 1차 워크숍을 열었다. 실화를 재구성한 네 가지 피해 시나리오를 놓고 책임이 누구에게 있는지 이야기했다. 참여자 모두 인본주의적 사고가 강했고, 책임은 인간(설계자·기업, 또는 사용자)에게 있다는 의견이 다수였지만 AI가 책임을 지는 일에 대한 우려도 남았다.</p>
+    <p>가설은 대체로 맞았고, 감정·의식·생체활동 같은 요소도 함께 작용한다는 점을 수정했다. 2차 워크숍은 극단적 피해 시나리오를 두고 책임 주체가 되기 위한 조건과 책임의 형태를 묻는다. 전시는 배경 설명 · 연구 결과 · 관객 참여의 세 구역으로 구상 중이다.</p>
+    <div class="vis cases" id="cases"></div>
+    <p class="cap">케이스 카드에 마우스를 올리면 흑백 사진이 컬러로 바뀜</p>
+    <div class="res"><div><b>인본주의적 사고가 강했다</b>책임은 인간(설계자·기업, 사용자)이라는 의견이 다수였다</div><div class="acc"><b>가설 수정</b>감정·의식·생체활동 같은 요소도 함께 작용한다</div></div>
+    <div class="ph" style="height:460px"><b>PHOTO</b>1차 워크숍 기록 — 시나리오별 토론 장면</div>
+  </div>
+
+  <div class="sub"><h3>게임을 만들자!</h3>
+    <p>플레이어는 유족, 피자 가게 사장, 대통령 중 한 명을 고른다. 각자의 이해관계에서 같은 사고를 겪고, 무엇을 우선할지(CHOICE 01)와 누구에게 책임을 물을지(CHOICE 02: AI · 인간 · 공동 책임)를 결정한다. 두 선택의 조합이 결말을 만든다.</p>
+    <div class="vis stepper" id="stepper"><ol id="stepList"></ol><div class="screen" id="screen"></div></div>
+    <p class="cap">스토리보드 문서의 게임 구조 — 왼쪽 단계를 누르거나 ‘다음’으로 화면을 넘겨 보세요. 캐릭터를 바꾸면 사고를 보는 이해관계와 엔딩 시점이 달라진다.</p>
+    <a class="play" href="#" data-soon style="margin-top:40px">PLAY! 게임하러 가기</a>
+  </div>
+  <div class="note">R8 가로 스크롤 트랙 / R9 부채꼴 이미지 / R10 형광펜 / R11 회전 고리 / R12 비교 슬라이더 / R13 게임 화면 스테퍼</div>
+</section>
+<section class="ch dark" data-sec="References" data-n="06" data-tone="dark">
+  <span class="lab">References</span>
+  <div class="blk"><h3>AI 사용 안내</h3><div class="bd"><p>이 프로젝트는 웹사이트 제작, 리서치 자료 정리, 글·그래픽·이미지·음성 초안 제작에 AI 도구(Anthropic Claude, Google Gemini, OpenAI, Higgsfield, ElevenLabs 등)를 사용했습니다. 연구 주제와 방향, 최종 판단은 팀이 했습니다. AI가 정리한 내용 중 원문 대조가 끝나지 않은 항목은 본문에 그렇게 표시했습니다.</p></div></div>
+  <div class="blk refs"><h3>참고문헌</h3><div>
+    <h4>PDF 원문에서 서지 정보를 확인한 자료</h4><ul>
+    <li>Hu, B. A., &amp; Rong, H. (2026). Some[Body] Must Receive That Pain for Agent Accountability. arXiv:2605.16872 [cs.CY]. https://arxiv.org/abs/2605.16872</li>
+    <li>Ballard, S., Chappell, K. M., &amp; Kennedy, K. (2019). Judgment Call the Game: Using value sensitive design and design fiction to surface ethical concerns related to technology. DIS ’19. https://doi.org/10.1145/3322276.3323697</li>
+    <li>Liao, Q. V., Vorvoreanu, M., Subramonyam, H., &amp; Wilcox, L. (2024). UX Matters: The critical role of UX in responsible AI. Interactions, July–August 2024. https://doi.org/10.1145/3665504</li>
+    <li>Kollig, F., &amp; Pater, J. Fictional Failures and Real-World Lessons: Ethical Speculation Through Design Fiction on Emotional Support Conversational AI. https://doi.org/10.1145/3706598.3713322</li>
+    <li>Maksom, Z., Che Ku Mohd, C. K. N., &amp; Shahbodin, F. (2026). From Trust Repair to Interaction Repairability: A Conceptual Framework for Recoverable Generative AI Experiences. International Journal of Research and Innovation in Social Science, 10(8). https://doi.org/10.47772/IJRISS.2026.100800927</li>
+    <li>박휴용 (2022). 탈인본주의적 AI 윤리란 무엇인가?: ‘윤리적 AI’를 중심으로. 컴퓨터교육학회논문지, 25(6). https://doi.org/10.32431/kace.2022.25.6.006</li></ul>
+    <h4>팀 슬라이드에 적힌 출처 (원문 미대조)</h4><ul>
+    <li>Shavell, S. (1984). Liability for Harm versus Regulation of Safety. NBER Working Paper.</li>
+    <li>Xiao et al. (2026). What Comes After Harm? Mapping Reparative Actions in AI through Justice Frameworks. arXiv.</li>
+    <li>Walker, M. U. (2006). Moral repair: Reconstructing moral relations after wrongdoing. Cambridge University Press.</li>
+    <li>Wong, P.-H., &amp; Rieder, G. (2025). After harm: A plea for moral repair after algorithms have failed. Science and Engineering Ethics, 31, Article 26.</li></ul>
+  </div></div>
+</section>
+</main>
+
+<!-- ================= STAKEHOLDER ================= -->
+<main id="v-stakeholder" hidden>
+<section class="pgh"><span class="lab">Stakeholder</span><p>배달 로봇 델리-04가 마이클을 밀쳐 사망케 했다. 제조물 결함도, 사장의 지시도 없었다. 이 사고 앞에 서 있는 사람들이다.</p></section>
+<section class="sk">
+  <div><p class="hint">인물을 눌러 보세요. 화살표는 책임을 묻는 방향입니다.</p><div class="map" id="map"></div></div>
+  <aside class="pf" id="pf" aria-live="polite"></aside>
+  <div class="note">S1 인물을 누르면 오른쪽 프로필이 바뀌고, 관련된 선과 사람만 남고 나머지는 흐려짐. 프로필의 관계 칩을 눌러도 이동</div>
+</section>
+</main>
+
+<!-- ================= TEAM ================= -->
+<main id="v-team" hidden>
+<section class="pgh"><span class="lab">Team</span><p>2026 HIVCD 졸업전시 · 채현, 혜림, 지민</p></section>
+<section class="tm" style="position:relative">
+  <span class="lab">Members</span>
+  <div class="mem" id="mem"></div>
+  <div class="note">T1 카드가 차례로 떠오르고, 마우스 방향으로 살짝 기울어짐. 올리면 두 번째 사진(작업 중 모습)으로 바뀌고 이름에 밑줄</div>
+</section>
+</main>
+<footer class="ft" data-tone="dark">
+  <div class="top"><div><svg viewBox="0 0 155 64" aria-hidden="true" style="color:#fff"><use href="#logo"/></svg><p>2026 HIVCD Graduate Exhibit<br>채현 · 혜림 · 지민</p></div>
+  <nav><a href="#home">Home</a><a href="#research">Research</a><a href="#stakeholder">Stakeholder</a><a href="#team">Team</a><a class="play" href="#" data-soon>PLAY!</a></nav></div>
+  <p class="proto">프로토타입 — 이미지·영상은 자리 표시(내용 제안 포함), 폰트는 Gothic A1(SUIT 대체) · Instrument Sans(PP 대체)</p>
+</footer>
+<button class="toggle" id="tog" aria-pressed="false">인터랙션 노트 보기</button>
+<div class="toast" id="toast">PLAY!는 게임 페이지가 준비되면 연결돼요</div>
+
+<script src="js/main.js" defer></script>
+</body>
+</html>
