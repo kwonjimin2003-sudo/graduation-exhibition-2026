@@ -6,7 +6,6 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const prog=(el)=>{const r=el.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
 
 // ---------- content
-$('#mqTrack').innerHTML='<span>행위한 것은 AI, 책임지는 것은 인간.</span><i>Who is guilty when the machine acts?</i>'.repeat(8);
 $('#simg').innerHTML=[['g','통제를 벗어난 AI — 관제 화면 경고'],['','응보 · 수습 · 변화 — 법정과 사과'],['b','AI 프레임워크·피드백 루프'],['','인간중심적 기준 — 회의실의 사람들'],['g','비인간 주체 — 로봇의 정면'],['w','선언 — 연대 운동의 집회']].map(([t,c],i)=>`<div class="ph ${t}${i?'':' on'}"><b>IMAGE ${i+1}</b>${c}</div>`).join('');
 $('#strip').innerHTML=[['w','인물 선택','유족 · 피자 가게 사장 · 대통령 중 한 명을 고른다'],['g','사건 브리핑','델리-04 사고 기록을 처음 마주하는 장면'],['w','CHOICE 01','무엇을 우선할 것인가?'],['g','CHOICE 02','누구에게 책임을 물을 것인가 — AI · 인간 · 공동'],['w','법정','책임을 묻는 재판 장면'],['g','엔딩','두 선택의 조합으로 정해지는 결말'],['w','2035 뉴스','엔딩 뒤에 이어지는 가상의 뉴스 화면']].map(([t,c,d],i)=>`<figure class="rise"><div class="ph ${t}"><b>STILL ${String(i+1).padStart(2,'0')}</b>게임 화면 — ${c}</div><figcaption><span>${String(i+1).padStart(2,'0')}</span>${c}<small>${d}</small></figcaption></figure>`).join('');
 // case board data (positions in % of the stage)
@@ -95,7 +94,8 @@ function drawStrings(s){const ps=strs.querySelectorAll('path');LINKS.forEach(([a
   ps[i].setAttribute('d',`M${A[0]} ${A[1]} Q ${(A[0]+B[0])/2} ${Math.max(A[1],B[1])+18+d*.09} ${B[0]} ${B[1]}`);ps[i].style.strokeDashoffset=1-cl(s*LINKS.length*.55-i*.45)})}
 const backOut=t=>{const c1=1.6,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
 // ---------- scroll
-const hero=$('#hero'),big=$('#bigLogo'),shade=$('#shade'),meta=$('#heroMeta'),cue=$('#cue'),hdLogo=$('.hd .lg');
+const hero=$('#hero'),big=$('#bigLogo'),shade=$('#shade'),hdLogo=$('.hd .lg');
+function logoRect(){let el=hdLogo,x=0,y=0;while(el&&!el.classList.contains('hd')){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return {left:x,top:y,width:hdLogo.offsetWidth,height:hdLogo.offsetHeight}}
 const qimg=$('#qimg'),dfull=$('#dfull'),dfullIn=$('#dfullIn'),ps=$$('#declPs p'),simgs=$$('#simg .ph'),fbin=$('#fb35in'),fb=$('#fb35');
 const gph=$('#gph'),grow=$('#grow'),growImg=$('#growImg'),track=$('#track'),trBall=$('#trBall'),trFill=$('#trFill'),split=$('#split'),hz=$('#hz'),rail=$('#rail'),ringRot=$('#ringRot');
 const hdEl=$('.hd');
@@ -104,9 +104,9 @@ function hdTone(){const y=hdEl.offsetHeight/2;hdEl.style.visibility='hidden';con
 function onScroll(){
   const vh=innerHeight,W=innerWidth,v=document.body.dataset.view;document.body.classList.remove('home-top');
   if(v==='home'){
-    const p=prog(hero),e=ease(p);const bw=big.offsetWidth,hr=hdLogo.getBoundingClientRect(),sx=hr.width/bw;
+    const p=prog(hero),e=ease(p);const bw=big.offsetWidth,hr=logoRect(),sx=hr.width/bw;
     big.style.transform=`translate(-50%,-50%) translate(${((hr.left+hr.width/2)-W/2)*e}px,${((hr.top+hr.height/2)-vh/2)*e}px) scale(${1+(sx-1)*e})`;big.style.opacity=p>=.995?0:1;
-    document.body.classList.toggle('home-top',p<.995);shade.style.opacity=.75*(1-e)+.08;meta.style.opacity=cue.style.opacity=1-cl(p*3);
+    document.body.classList.toggle('home-top',p<.995);shade.style.opacity=.75*(1-e)+.08;
     // case board (all scroll-scrubbed)
     if(!G)layoutBoard();const c=prog(caseS);const ph=(s,d)=>cl((c-s)/d);
     const p2=ease(ph(.1,.18));wall.style.opacity=p2;const sc=1+(G.s1-1)*p2;
