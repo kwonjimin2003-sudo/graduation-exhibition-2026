@@ -10,9 +10,9 @@ $('#mqTrack').innerHTML='<span>행위한 것은 AI, 책임지는 것은 인간.<
 $('#simg').innerHTML=[['g','통제를 벗어난 AI — 관제 화면 경고'],['','응보 · 수습 · 변화 — 법정과 사과'],['b','AI 프레임워크·피드백 루프'],['','인간중심적 기준 — 회의실의 사람들'],['g','비인간 주체 — 로봇의 정면'],['w','선언 — 연대 운동의 집회']].map(([t,c],i)=>`<div class="ph ${t}${i?'':' on'}"><b>IMAGE ${i+1}</b>${c}</div>`).join('');
 $('#strip').innerHTML=[['w','인물 선택','유족 · 피자 가게 사장 · 대통령 중 한 명을 고른다'],['g','사건 브리핑','델리-04 사고 기록을 처음 마주하는 장면'],['w','CHOICE 01','무엇을 우선할 것인가?'],['g','CHOICE 02','누구에게 책임을 물을 것인가 — AI · 인간 · 공동'],['w','법정','책임을 묻는 재판 장면'],['g','엔딩','두 선택의 조합으로 정해지는 결말'],['w','2035 뉴스','엔딩 뒤에 이어지는 가상의 뉴스 화면']].map(([t,c,d],i)=>`<figure class="rise"><div class="ph ${t}"><b>STILL ${String(i+1).padStart(2,'0')}</b>게임 화면 — ${c}</div><figcaption><span>${String(i+1).padStart(2,'0')}</span>${c}<small>${d}</small></figcaption></figure>`).join('');
 // case board data (positions in % of the stage)
-const CLIPS=[{m:'THE EVENING CHRONICLE',t:'AI care-bots malfunction: a wave of elderly deaths?',x:3,y:35,w:17,r:-3},{m:'THE EVENING CHRONICLE',t:'Cybernetic homicide: is your nurse a killer?',x:21,y:64,w:15,r:2},{m:'CITY NEWS',t:'The synthetic threat: police probe ‘robot murder’ cases',x:3,y:62,w:18,r:-2},{m:'THE EVENING CHRONICLE',t:'Tech giants accused: ‘AI pushing old man’ not isolated incident',x:64,y:10,w:16,r:3},{m:'THE EVENING CHRONICLE',t:'Detective Shakespeare on the case: ‘a chilling pattern’ of AI killings',x:82,y:31,w:15.5,r:-2},{doc:1,m:'POLICE REPORT — EXCERPT',t:'Unit D-04 (배달 로봇)\n운영자 지시 기록: 없음\n제조 결함 기록: 없음',x:79,y:66,w:15,r:4},{ko:1,m:'시티 뉴스',t:'[속보] 배달 로봇 노신사 밀쳐 사망',x:37,y:72,w:15,r:-4}];
-$('#clips').innerHTML=CLIPS.map((c,i)=>`<article class="cl${c.doc?' doc':''}" style="left:${c.x}%;top:${c.y}%;width:${c.w}vw" data-i="${i}"><span class="pin"></span><div class="mast">${esc(c.m)}</div><div class="hl${c.ko?' ko':''}">${esc(c.t).replace(/\n/g,'<br>')}</div>${c.doc?'<div class="lines"></div>':'<div class="body"><div class="ph2"></div><div class="lines"></div></div>'}</article>`).join('');
-const NOTES=[['30분 무료 설정','업주가 건 조건',21,41,-4],['“지시는 없었다”','운영자 루소',47,12,3],['제조사 책임?','알고리즘 설계',64,74,-2],['델리-04 로그','판단은 누가 했나',52,81,5]];
+const NEWS=[['02','Tesla Autopilot','2016',4,12,16,-3],['03','Cruise robotaxi','2023',23,6.5,14,2],['04','Amazon hiring AI','2018',65,7,14,-2],['05','Air Canada chatbot','2024',82,12,15.5,3],['06','Detroit facial recognition','2020',3,43,15,2],['07','Australia Robodebt','2015–19',82,44,15,-2],['08','Netherlands SyRI','2020',7,71,15,-2],['09','COMPAS risk score','2016',40,76,14,2],['10','Mata v. Avianca','2023',66,71,16,-3]];
+$('#news').innerHTML=NEWS.map(([k,t,y,x,yy,w,r])=>`<article class="nw" data-k="${k}" style="left:${x}%;top:${yy}%;width:${w}vw"><span class="gp l"></span><span class="gp r"></span><div class="im"><img src="img/news/${k}.jpg" alt="${esc(t)} (${y}) 사고 보도 이미지" loading="lazy" onerror="this.closest('.nw').classList.add('noimg')"><span class="ph-l">NEWS ${k}<br>${esc(t)}</span></div><div class="cap"><b>${y}</b>${esc(t)}</div></article>`).join('');
+const NOTES=[['30분 무료 설정','업주가 건 조건',21,40,-4],['“지시는 없었다”','운영자 루소',67.5,39,3],['판단은 누가 했나','델리-04 로그',25,73,-2]];
 $('#notesS').innerHTML=NOTES.map(([a,b,x,y,r])=>`<div class="note-s" style="left:${x}%;top:${y}%;--r:${r}deg">${a}<small>${b}</small></div>`).join('');
 // HITL
 $('#loops').innerHTML=[['in','In the loop','사람이 승인한다'],['on','On the loop','사람이 지켜본다'],['out','Out of the loop','사람이 개입할 수 없다']].map(([m,e,k])=>`<div class="lp ${m}"><svg viewBox="0 0 160 120" aria-hidden="true"><circle cx="80" cy="60" r="36" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><circle class="run" cx="80" cy="60" r="36" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="40 186.2" stroke-linecap="round"/><text x="80" y="65" text-anchor="middle" font-size="15" fill="#fff">AI</text><g class="orb"><circle class="dot" cx="80" cy="${m==='in'?24:m==='on'?10:60}" r="7" fill="#FF4D7A"/></g></svg><b>${e}</b><span>${k}</span></div>`).join('');
@@ -83,15 +83,17 @@ $('#mem').addEventListener('pointermove',e=>{const a=e.target.closest('article')
 $('#mem').addEventListener('pointerout',e=>{const a=e.target.closest('article');if(a&&!a.contains(e.relatedTarget))a.style.transform=''});
 
 // ---------- case board geometry
-const caseS=$('#caseS'),paper=$('#paper'),paperKr=$('#paperKr'),paperPin=$('#paperPin'),wall=$('#wall'),strs=$('#strings'),clipEls=$$('#clips .cl'),noteEls=$$('#notesS .note-s'),ttl=$('#caseTtl'),scrim=$('#scrim');
+const caseS=$('#caseS'),paper=$('#paper'),paperKr=$('#paperKr'),wall=$('#wall'),strs=$('#strings'),newsEls=$$('#news .nw'),noteEls=$$('#notesS .note-s'),ttl=$('#caseTtl'),pgL=$('#pgL'),pgR=$('#pgR');
+const LINKS=[['02','r','03','l'],['04','r','05','l'],['02','l','06','l'],['05','r','07','r'],['06','r','m0'],['m0','P','l'],['P','r','m1'],['m1','07','l'],['06','l','08','l'],['08','r','m2'],['m2','09','l'],['09','r','10','l']].map(a=>a.length===3?(a[0][0]==='m'?[a[0],'c',a[1],a[2]]:[a[0],a[1],a[2],'c']):a);
 let G=null;
-function layoutBoard(){const W=innerWidth,H=innerHeight;const pw=paper.offsetWidth;const s1=(.34*W)/pw;const cy=H*.47;
-  G={W,H,s1,dy:cy-H/2};
-  const c=(el)=>[el.offsetLeft+el.offsetWidth/2,el.offsetTop+el.offsetHeight/2];
-  strs.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  const targets=[...clipEls.map(el=>c(el)),...noteEls.map(el=>[el.offsetLeft+el.offsetWidth/2,el.offsetTop])];
-  strs.innerHTML=targets.map(([x,y])=>`<path pathLength="1" d="M${W/2} ${cy} Q ${(W/2+x)/2} ${Math.max(cy,y)+50} ${x} ${y}"/>`).join('')}
+function layoutBoard(){const W=innerWidth,H=innerHeight;const pw=paper.offsetWidth;G={W,H,s1:(.3*W)/pw,dy:H*.5-H/2};strs.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  strs.innerHTML=LINKS.map(()=>'<path pathLength="1"/>').join('')}
 addEventListener('resize',layoutBoard);
+const pinEl=(k,side)=>{if(k==='P')return side==='l'?pgL:pgR;if(k[0]==='m')return noteEls[+k[1]];return $(`#news .nw[data-k="${k}"] .gp.${side}`)};
+function pinXY(el,isNote){const st=$('#caseSt').getBoundingClientRect();const r=el.getBoundingClientRect();return isNote?[r.left+r.width/2-st.left,r.top-st.top]:[r.left+r.width/2-st.left,r.top+r.height/2-st.top]}
+function drawStrings(s){const ps=strs.querySelectorAll('path');LINKS.forEach(([a,sa,b,sb],i)=>{const A=pinXY(pinEl(a,sa),a[0]==='m'),B=pinXY(pinEl(b,sb),b[0]==='m');const d=Math.hypot(B[0]-A[0],B[1]-A[1]);
+  ps[i].setAttribute('d',`M${A[0]} ${A[1]} Q ${(A[0]+B[0])/2} ${Math.max(A[1],B[1])+18+d*.09} ${B[0]} ${B[1]}`);ps[i].style.strokeDashoffset=1-cl(s*LINKS.length*.55-i*.45)})}
+const backOut=t=>{const c1=1.6,c3=c1+1;return 1+c3*Math.pow(t-1,3)+c1*Math.pow(t-1,2)};
 // ---------- scroll
 const hero=$('#hero'),big=$('#bigLogo'),shade=$('#shade'),meta=$('#heroMeta'),cue=$('#cue'),hdLogo=$('.hd .lg');
 const qimg=$('#qimg'),dfull=$('#dfull'),dfullIn=$('#dfullIn'),ps=$$('#declPs p'),simgs=$$('#simg .ph'),fbin=$('#fb35in'),fb=$('#fb35');
@@ -107,15 +109,18 @@ function onScroll(){
     document.body.classList.toggle('home-top',p<.995);shade.style.opacity=.75*(1-e)+.08;meta.style.opacity=cue.style.opacity=1-cl(p*3);
     // case board (all scroll-scrubbed)
     if(!G)layoutBoard();const c=prog(caseS);const ph=(s,d)=>cl((c-s)/d);
-    const p2=ease(ph(.1,.2));wall.style.opacity=p2;
-    paper.style.transform=`translate(-50%,-50%) translateY(${G.dy*p2}px) scale(${1+(G.s1-1)*p2}) rotate(${-1.5*p2}deg)`;
-    paperKr.style.opacity=1-ph(.08,.06);paperPin.style.transform=`scale(${ease(ph(.28,.03))})`;
-    clipEls.forEach((el,i)=>{const C=CLIPS[i];const t=ease(ph(.3+i*.055,.1));const dx=(C.x<50?-1:1)*G.W*.55,dy=(C.y<50?-1:1)*G.H*.35;
-      el.style.opacity=t>0?1:0;el.style.transform=`translate(${dx*(1-t)}px,${dy*(1-t)}px) rotate(${C.r+(1-t)*C.r*5}deg) scale(${1+.3*(1-t)})`;
-      el.querySelector('.pin').style.transform=`scale(${ease(ph(.4+i*.055,.02))})`});
-    noteEls.forEach((el,i)=>{const t=ph(.72+i*.03,.04);const k=t<1?t*1.12:1;el.style.transform=`scale(${k}) rotate(var(--r))`});
-    const s=ph(.82,.12);strs.querySelectorAll('path').forEach((pa,i,arr)=>pa.style.strokeDashoffset=1-cl(s*1.8-i/arr.length*.8));
-    const tt=ph(.93,.04);ttl.style.opacity=tt;ttl.style.transform=`rotate(-1deg) translateY(${(1-tt)*20}px)`;
+    const p2=ease(ph(.1,.18));wall.style.opacity=p2;const sc=1+(G.s1-1)*p2;
+    paper.style.transform=`translate(-50%,-50%) translateY(${G.dy*p2}px) scale(${sc}) rotate(${-1.5*p2}deg)`;
+    paperKr.style.opacity=1-ph(.06,.06);
+    [pgL,pgR].forEach((g,i)=>g.style.transform=`scale(${backOut(ph(.28+i*.012,.025))/sc})`);
+    newsEls.forEach((el,i)=>{const N=NEWS[i];const t=ph(.32+i*.042,.085);const e=t<1?backOut(t):1;
+      const fx=N[3]<30?-1:N[3]>60?1:0,fy=N[4]<30?-1:N[4]>60?1:0;const dx=(fx||(i%2?1:-1)*.4)*G.W*.6,dy=(fy||.2)*G.H*.6;
+      el.style.opacity=t>0?1:0;el.style.transform=`translate(${dx*(1-e)}px,${dy*(1-e)}px) rotate(${N[6]+(1-e)*(fx||1)*28}deg) scale(${1+.22*(1-Math.min(e,1))})`;
+      el.style.setProperty('--lift',(1-cl(t*1.15)).toFixed(3));
+      el.querySelectorAll('.gp').forEach((g,j)=>g.style.transform=`scale(${backOut(ph(.32+i*.042+.08+j*.01,.02))})`)});
+    noteEls.forEach((el,i)=>{const t=ph(.72+i*.025,.04);el.style.transform=`scale(${t<1?backOut(t)*.98:1}) rotate(var(--r))`});
+    const s=ph(.79,.13);if(s>0)drawStrings(s);else strs.querySelectorAll('path').forEach(p=>p.style.strokeDashoffset=1);
+    const tt=ph(.92,.05);ttl.style.opacity=tt>0?1:0;ttl.style.transform=`translateX(-50%) translateY(${-(1-backOut(tt))*140}px) rotate(-1deg)`;ttl.querySelectorAll('.gp').forEach((g,j)=>g.style.transform=`scale(${backOut(ph(.96+j*.008,.015))})`);
     // quote
     const q=qimg.getBoundingClientRect();const qp=ease(cl((vh-q.top)/(vh*.75)));const ins=50*(1-qp);qimg.style.clipPath=`inset(0 ${ins}% 0 ${ins}%)`;
     let best=0,bd=1e9;ps.forEach((el,i)=>{const b=el.getBoundingClientRect();const d=Math.abs(b.top+b.height/2-vh*.5);if(d<bd){bd=d;best=i}});
