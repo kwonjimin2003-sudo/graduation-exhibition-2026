@@ -22,13 +22,13 @@ const RING=[['사고 발생',''],['외부 피드백',''],['감정 표상에 의�
 if($('#ringRot'))$('#ringRot').innerHTML=RING.map(([t,c],i)=>{const a=(-90+i*72)*Math.PI/180;const x=50+43*Math.cos(a),y=50+43*Math.sin(a);const side=Math.abs(Math.cos(a))<.3?'mid':(Math.cos(a)>0?'r':'l');return `<div class="${c} ${side}" style="left:${x}%;top:${y}%"><span>${String(i+1).padStart(2,'0')}</span>${t}</div>`}).join('');
 if($('#ringDots'))$('#ringDots').innerHTML=RING.map((r,i)=>{const a=(-90+i*72)*Math.PI/180;return `<circle cx="${(50+34*Math.cos(a)).toFixed(2)}" cy="${(50+34*Math.sin(a)).toFixed(2)}" r="1.1"/>`}).join('');
 // cases
-$('#cases').innerHTML=[['신상정보 노출','개인정보를 학습한 AI가 신상을 노출했다'],['부정 채용 탈락','채용 AI가 지원자를 부당하게 떨어뜨렸다'],['로봇팔 부상','공장 로봇팔이 작업자를 다치게 했다'],['자율주행 사고사','자율주행차가 보행자를 숨지게 했다']].map(([s,d],i)=>`<article class="case"><div class="hm-img cimg noimg"><img src="img/workshop/case-0${i+1}.jpg" alt="${s} 시나리오 장면" onload="this.parentNode.classList.remove('noimg')" onerror="this.remove()"></div><span class="k">Case 0${i+1} · 실화 재구성</span><h4>${s}</h4><p>${d}</p></article>`).join('');
+if($('#cases'))$('#cases').innerHTML=[['신상정보 노출','개인정보를 학습한 AI가 신상을 노출했다'],['부정 채용 탈락','채용 AI가 지원자를 부당하게 떨어뜨렸다'],['로봇팔 부상','공장 로봇팔이 작업자를 다치게 했다'],['자율주행 사고사','자율주행차가 보행자를 숨지게 했다']].map(([s,d],i)=>`<article class="case"><div class="hm-img cimg noimg"><img src="img/workshop/case-0${i+1}.jpg" alt="${s} 시나리오 장면" onload="this.parentNode.classList.remove('noimg')" onerror="this.remove()"></div><span class="k">Case 0${i+1} · 실화 재구성</span><h4>${s}</h4><p>${d}</p></article>`).join('');
 // stepper
 const STEPS=[['캐릭터 선택','유족 · 피자 가게 사장 · 대통령','w','게임 화면 — 인물 선택'],['CHOICE 01','무엇을 우선할 것인가?','g','게임 화면 — 첫 번째 선택지'],['CHOICE 02','누구에게 책임을 물을 것인가? AI · 인간 · 공동','b','게임 화면 — 두 번째 선택지'],['엔딩','두 선택의 조합에 따라 결말이 정해진다','w','게임 화면 — 엔딩']];
-$('#stepList').innerHTML=STEPS.map(([t,s],i)=>`<li><button data-i="${i}" class="${i?'':'on'}"><b>${String(i+1).padStart(2,'0')} ${t}</b><span>${s}</span></button></li>`).join('');
-$('#screen').innerHTML=STEPS.map(([,, c,n],i)=>`<div class="ph ${c}${i?'':' on'}"><b>SCREEN</b>${n}</div>`).join('')+'<button class="nx" id="nx">다음 →</button>';
+if($('#stepList'))$('#stepList').innerHTML=STEPS.map(([t,s],i)=>`<li><button data-i="${i}" class="${i?'':'on'}"><b>${String(i+1).padStart(2,'0')} ${t}</b><span>${s}</span></button></li>`).join('');
+if($('#screen'))$('#screen').innerHTML=STEPS.map(([,, c,n],i)=>`<div class="ph ${c}${i?'':' on'}"><b>SCREEN</b>${n}</div>`).join('')+'<button class="nx" id="nx">다음 →</button>';
 let stepI=0;const goStep=i=>{stepI=(i+STEPS.length)%STEPS.length;$$('#stepList button').forEach((b,j)=>b.classList.toggle('on',j===stepI));$$('#screen .ph').forEach((p,j)=>p.classList.toggle('on',j===stepI))};
-$('#stepList').addEventListener('click',e=>{const b=e.target.closest('button');if(b)goStep(+b.dataset.i)});$('#nx').addEventListener('click',()=>goStep(stepI+1));
+$('#stepList')&&$('#stepList').addEventListener('click',e=>{const b=e.target.closest('button');if(b)goStep(+b.dataset.i)});$('#nx')&&$('#nx').addEventListener('click',()=>goStep(stepI+1));
 // team
 $('#mem').innerHTML=[['채현','#86857e'],['혜림','#6d6b63'],['지민','#b7b5ab']].map(([n,c])=>`<article class="rise"><div class="imgw"><div class="ph" style="background:${c};color:#fff"><b>PHOTO</b>${n} 프로필 사진</div><div class="ph alt w"><b>PHOTO</b>${n} 작업 중 모습</div></div><h3>${n}</h3><p>소개글 — 작성 예정</p></article>`).join('');
 
