@@ -718,10 +718,16 @@ body.home-top .hd::before{opacity:0}
 .ins .res{margin-top:0}
 .ins .res div{font-size:18px}.ins .res b{font-size:22px!important;margin-bottom:6px}
 .sub .ins{margin-top:96px!important;margin-bottom:64px}
-/* declaration — narrow screens: plain stacked image + paragraph pairs, no sticky/overlap */
+/* declaration — sticky image swap on desktop/tablet; stacked pairs only on phones */
 .hd-inl{display:none;margin:0}
-@media(max-width:1100px){
-  .hd-stk,#snum,.snum{display:none!important}
+@media(max-width:1100px) and (min-width:861px){
+  .hd-grid{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:40px!important}
+  .hd-stk{position:sticky!important;top:120px!important;align-self:start;background:none!important;margin:0!important;padding:0!important;z-index:auto!important;display:block!important}
+  .hd-stk .simg{aspect-ratio:590/340!important;max-height:none!important}
+  .hd-ps{margin-top:0!important}.hd-ps p+p{margin-top:28px!important}
+}
+@media(max-width:860px){
+  .hd-stk,.snum{display:none!important}
   .hd-inl{display:block;margin:56px 0 20px}.hd-ps .hd-inl:first-child{margin-top:0}
   .hd-inl .hm-img{aspect-ratio:16/9;height:auto;width:100%}
   .hd-inl .hm-img img{width:100%;height:100%;object-fit:cover;display:block}
@@ -732,3 +738,4 @@ body.home-top .hd::before{opacity:0}
 .hs-gs .strip{scroll-snap-type:x proximity;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 .hs-gs .strip figure,.hs-gs .strip figure.rise{opacity:1!important;transform:none!important;transition:none!important}
 .hs-gs .strip .hm-img,.strip figure:hover .ph{transform:none!important;transition:none}
+@media(min-width:861px){.hd-ps p~p{margin-top:28px!important}}
