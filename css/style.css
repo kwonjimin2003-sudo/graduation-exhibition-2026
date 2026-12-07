@@ -475,3 +475,102 @@ html,body{overflow-x:clip}
   background:linear-gradient(rgba(47,7,20,.55),rgba(47,7,20,0));transition:background .35s,opacity .35s}
 .hd.on-light::before{background:linear-gradient(rgba(250,244,239,.8),rgba(250,244,239,0))}
 body.home-top .hd::before{opacity:0}
+
+/* ================= HOME — Figma "Home · 1441" ================= */
+.hm-img{position:relative;overflow:hidden;background:#d8cfc6}
+.hm-img img{display:block;width:100%;height:100%;object-fit:cover}
+.hm-img.noimg img{display:none}
+.hm-img.noimg::after{content:"IMAGE";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:500 15px/1 var(--en);color:var(--mu);letter-spacing:.04em}
+/* shared index row */
+.hs{padding:120px 0 160px}
+.hs-idx{display:flex;justify-content:space-between;margin:0 80px;padding-top:20px;border-top:1px solid var(--wine);font:400 22px/1.3 var(--en);letter-spacing:-.02em;color:var(--wine)}
+.hs-idx span:first-child{color:var(--burg)}
+/* 03 quote */
+.hq{background:var(--iv);padding:96px 100px 160px}
+.hq-mast{display:flex;justify-content:space-between;padding:20px 0;border-top:3px double var(--wine);border-bottom:1px solid var(--wine);font:400 22px/1.3 var(--en);letter-spacing:-.02em;color:var(--wine)}
+.hq-mast span:first-child{color:var(--burg)}
+.hq-head{margin-top:120px;text-align:center}
+.hq-h{font:400 90px/1.04 var(--en);letter-spacing:-.01em;text-transform:uppercase;color:var(--wine)}
+.hq-h .ln{padding-bottom:.04em}
+#np.in-view .ln>span{transform:none}#np .ln:nth-child(2)>span{transition-delay:.12s}#np .ln:nth-child(3)>span{transition-delay:.24s}#np .ln:nth-child(4)>span{transition-delay:.36s}
+.hq-by{margin-top:40px;font:600 32px/1.5 var(--kr);letter-spacing:-.02em;color:var(--mu)}
+.hq-body{margin-top:120px}
+.hq-fig .hm-img{aspect-ratio:1242/644}
+.hq-fig figcaption{margin-top:12px;text-align:center;font:500 16px/1.75 var(--kr);letter-spacing:-.02em;color:var(--mu)}
+.hq-cols{display:grid;grid-template-columns:429fr 731fr;gap:80px;margin-top:80px;padding-top:32px;border-top:1px solid var(--wine)}
+.hq-q p{font:700 40px/1.4 var(--kr);letter-spacing:-.02em;color:var(--wine)}
+.hq-q span{display:block;margin-top:12px;font:600 24px/1.5 var(--kr);letter-spacing:-.02em;color:var(--mu)}
+.hq-t p{font:500 24px/1.6 var(--kr);letter-spacing:-.011em;color:var(--wine)}.hq-t p+p{margin-top:36px}
+/* 04 declaration */
+.hs-decl{background:#fff}
+.hd-t{margin:80px 100px 0;text-align:center;font:700 52px/1.4 var(--kr);letter-spacing:-.03em;color:var(--wine)}
+.hd-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin:80px 100px 0}
+.hd-stk{position:sticky;top:140px;align-self:start}
+.hd-stk .simg{position:relative;aspect-ratio:590/340}.hd-stk .simg .ph{position:absolute;inset:0;opacity:0;transition:opacity .6s}.hd-stk .simg .ph.on{opacity:1}.hd-stk .simg .hm-img{height:100%}
+.hd-ps p{font:500 24px/1.6 var(--kr);letter-spacing:-.02em;color:var(--wine);opacity:.25;transition:opacity .35s}.hd-ps p+p{margin-top:28px}.hd-ps p.on{opacity:1}
+/* 05 deodand */
+.hs-deo{background:var(--iv)}
+.hdo-head{width:min(800px,90%);margin:80px auto 0;text-align:center}
+.hdo-head h2{font:500 80px/1.2 var(--en);letter-spacing:-.03em;color:var(--wine)}
+.hdo-head p{margin-top:20px;font:500 24px/1.75 var(--kr);letter-spacing:-.02em;color:var(--wine)}
+.hdo-fig{margin-top:80px}
+.hs-deo .dfull{margin:0;height:auto;overflow:hidden}.hs-deo .dfull .hm-img{height:min(760px,52.8vw);will-change:transform,filter}
+.hdo-fig figcaption{margin:16px 80px 0;text-align:center;font:500 16px/1.75 var(--kr);letter-spacing:-.02em;color:var(--mu)}
+.hdo-pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:60px;margin:80px 80px 0}
+.hdo-pts>div{border-top:1px solid var(--wine);padding-top:24px}
+.hdo-pts h3{display:flex;align-items:baseline;gap:12px;font:700 28px/1.5 var(--kr);letter-spacing:-.02em;color:var(--wine)}
+.hdo-pts h3 span{font:400 18px/1.3 var(--en);color:var(--burg)}
+.hdo-pts p{margin-top:16px;font:500 24px/1.5 var(--kr);letter-spacing:-.02em;color:var(--mu)}
+/* 06 2035 */
+.hs-35{background:var(--wine);padding:120px 0 0;color:#fff}
+.hs-35 .hs-idx{border-color:var(--iv);color:var(--iv)}.hs-35 .hs-idx span:first-child{color:#d5edf1}
+.hs-35 .fb{position:relative;height:min(860px,59.7vw);margin-top:80px;overflow:hidden}
+.hs-35 .fb .in{position:absolute;left:0;right:0;top:-10%;height:120%}
+.hs-35 .fb .in img{filter:grayscale(1) contrast(1.13)}
+.hs-35 .fb .sh{position:absolute;left:0;right:0;bottom:0;height:65%;background:linear-gradient(rgba(69,13,33,0),rgba(69,13,33,1) 82%)}
+.h35-t{position:absolute;left:80px;right:80px;bottom:62px;max-width:1000px}
+.h35-t h2{font:400 84px/1.5 var(--en)!important;letter-spacing:-.02em;color:#fff}
+.h35-t p{margin-top:26px;font:400 32px/1.5 var(--kr);letter-spacing:-.02em;color:#fff}
+.fb.in-view .h35-t .ln>span{transform:none}.h35-t p .ln:nth-child(1)>span{transition-delay:.12s}.h35-t p .ln:nth-child(2)>span{transition-delay:.24s}
+/* 07 game stills */
+.hs-gs{background:var(--wine);padding:140px 0}
+.gs-head{display:flex;justify-content:space-between;align-items:center;margin:0 80px}
+.gs-head h2{font:400 40px/1.2 var(--en)!important;letter-spacing:-.02em;color:var(--iv)}
+.gs-head .nav{display:flex;gap:8px}.gs-head .nav button{width:44px;height:44px;border:1px solid var(--iv);color:var(--iv);font:400 20px/1 var(--en)}
+.gs-head .nav button:hover{background:var(--iv);color:var(--wine)}
+.hs-gs .strip{margin-top:32px;padding:0 80px;gap:28px}
+.hs-gs .strip figure{width:520px}.hs-gs .strip .hm-img{height:292px;background:#c0c0c0}.hs-gs .strip .hm-img.noimg::after{color:#888}
+/* 08 explore */
+.hs-ex{background:var(--iv);padding:160px 0}
+.ex-list{margin:0 80px}
+.hs-ex .row{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px;min-height:98px;border-top:0;border-bottom:1px solid var(--wine);transition:background .3s,color .3s,padding .3s}
+.hs-ex .row:last-child{border-bottom:1px solid var(--wine)}
+.hs-ex .row .t{display:flex;align-items:center;gap:20px;font:400 36px/1.12 var(--en);letter-spacing:-.03em;color:var(--wine)}
+.hs-ex .row .t i{font:400 40px/1.12 var(--en);font-style:normal;transition:transform .3s}
+.hs-ex .row .d{font:500 28px/1.75 var(--kr);letter-spacing:-.02em;color:var(--mu)}
+.hs-ex .row .th{position:absolute;right:40px;top:50%;width:159px;height:105px;transform:translateY(-40%) rotate(-3deg) scale(.9);opacity:0;transition:.35s;pointer-events:none}
+.hs-ex .row:hover{background:var(--burg);padding-left:32px;padding-right:240px}
+.hs-ex .row:hover .t,.hs-ex .row:hover .d{color:#fff}.hs-ex .row:hover .t i{transform:translateX(8px)}.hs-ex .row:hover .th{opacity:1;transform:translateY(-40%) rotate(-3deg) scale(1)}.hs-ex .row:hover .d span{opacity:1}
+/* footer */
+.ft{padding:60px 80px}
+.ft .top{display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+.ft .brand{display:flex;align-items:center;gap:36px}
+.ft svg{width:154px;margin:0}
+.ft p{font:400 20px/1.7 var(--en);opacity:1;letter-spacing:-.02em}
+.ft nav{gap:48px;font:400 17px/1 var(--en);letter-spacing:-.02em}
+.ft nav .play{background:none;color:#fff;padding:0}
+/* header per Figma */
+.hd{padding:28px 60px}.hd nav{gap:48px;font:400 17px/1 var(--en);letter-spacing:-.02em}
+@media(max-width:1100px){
+  .hq{padding:72px 40px 120px}.hq-h{font-size:clamp(38px,7vw,90px)}.hq-by{font-size:clamp(18px,2.4vw,32px)}
+  .hs-idx,.ex-list,.gs-head{margin-left:40px;margin-right:40px}.hdo-pts,.hd-grid,.hd-t{margin-left:40px;margin-right:40px}
+  .hq-cols,.hd-grid,.hdo-pts{grid-template-columns:1fr;gap:40px}.hd-stk{position:static}
+  .hd-t{font-size:clamp(26px,4.4vw,52px)}.hq-q p{font-size:clamp(24px,3.4vw,40px)}
+  .hq-t p,.hd-ps p,.hdo-head p,.hdo-pts p{font-size:clamp(17px,2.2vw,24px)}.hdo-head h2{font-size:clamp(48px,8vw,80px)}.hdo-pts h3{font-size:clamp(20px,2.6vw,28px)}
+  .h35-t{left:40px;right:40px;bottom:32px}.h35-t h2{font-size:clamp(36px,7vw,84px)!important}.h35-t p{font-size:clamp(17px,2.8vw,32px)}
+  .hs-ex .row{flex-direction:column;align-items:flex-start}.hs-ex .row .d{font-size:clamp(16px,2.4vw,28px)}.hs-ex .row .th{display:none}
+  .hs-gs .strip{padding:0 40px}.hs-gs .strip figure{width:78vw}.hs-gs .strip .hm-img{height:44vw}
+  .ft{padding:48px 24px}.hd{padding:16px 24px}
+}
+@media(max-width:860px){.hs{padding:80px 0 100px}.hs-35{padding-bottom:0}.hs-35 .fb{height:120vw}.hs-ex .row:hover{padding-right:24px}}
+.hs-ex .row .t i,.gs-head .nav button{font-family:"Helvetica Neue",Arial,sans-serif}

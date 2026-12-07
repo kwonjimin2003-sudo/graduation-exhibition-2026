@@ -6,8 +6,8 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const prog=(el)=>{const r=el.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))};
 
 // ---------- content
-$('#simg').innerHTML=[['g','통제를 벗어난 AI — 관제 화면 경고'],['','응보 · 수습 · 변화 — 법정과 사과'],['b','AI 프레임워크·피드백 루프'],['','인간중심적 기준 — 회의실의 사람들'],['g','비인간 주체 — 로봇의 정면'],['w','선언 — 연대 운동의 집회']].map(([t,c],i)=>`<div class="ph ${t}${i?'':' on'}"><b>IMAGE ${i+1}</b>${c}</div>`).join('');
-$('#strip').innerHTML=[['w','인물 선택','유족 · 피자 가게 사장 · 대통령 중 한 명을 고른다'],['g','사건 브리핑','델리-04 사고 기록을 처음 마주하는 장면'],['w','CHOICE 01','무엇을 우선할 것인가?'],['g','CHOICE 02','누구에게 책임을 물을 것인가 — AI · 인간 · 공동'],['w','법정','책임을 묻는 재판 장면'],['g','엔딩','두 선택의 조합으로 정해지는 결말'],['w','2035 뉴스','엔딩 뒤에 이어지는 가상의 뉴스 화면']].map(([t,c,d],i)=>`<figure class="rise"><div class="ph ${t}"><b>STILL ${String(i+1).padStart(2,'0')}</b>게임 화면 — ${c}</div><figcaption><span>${String(i+1).padStart(2,'0')}</span>${c}<small>${d}</small></figcaption></figure>`).join('');
+
+$('#strip').innerHTML=['인물 선택','사건 브리핑','CHOICE 01','CHOICE 02','법정','엔딩','2035 뉴스'].map((c,i)=>`<figure class="rise"><div class="hm-img noimg"><img src="img/stills/${String(i+1).padStart(2,'0')}.jpg" alt="게임 화면 — ${c}" onload="this.parentNode.classList.remove('noimg')" onerror="this.remove()"></div></figure>`).join('');
 // case board data (positions in % of the stage)
 const NEWS=[['01',520/780,'[우버 자율주행 시험차] 보행자 사망 사고… 안전 관리 책임 도마에.',-9,-4,-5],['02',520/320,'[테슬라 오토파일럿] 트럭과 충돌해 운전자 사망… 운전자 주의 의무 논란.',8,-8,4],['03',520/780,'[크루즈 무인택시] 보행자를 끌고 간 뒤 사고 보고 누락… 회사에 벌금.',12,-1,6],['04',520/560,'[아마존 채용 AI] 여성 지원자를 낮게 평가… 개발 중단.',-14,3,-3],['05',520/720,'[에어캐나다 챗봇] 잘못된 환불 안내… 항공사에 배상 책임.',3,-6,-7],['06',520/350,'[디트로이트 얼굴인식] 오인식으로 무고한 남성 체포… 경찰 절차도 도마에.',-6,6,3],['07',520/720,'[호주 로보데트] 소득 평균으로 복지 부채 산정… 자동화 제도 위법 판단.',14,4,-4],['08',520/350,'[네덜란드 SyRI] 복지 부정수급 예측 시스템… 법원, 사생활 침해 판단.',-2,-9,5],['09',520/720,'[위스콘신주 COMPAS] 재범 위험 점수 선고에 사용… 대법원, 사용 조건 제시.',-11,-2,7],['10',520/350,'[Mata v. Avianca] AI가 만든 허위 판례 제출… 변호사들에 제재.',5,3,-2]];
 $('#pile').innerHTML=NEWS.map(([k,ar,cap,dx,dy,r],i)=>`<article class="np2" data-k="${k}" style="--dx:${dx}vw;--dy:${dy}vh;--r:${r}deg;--ar:${ar};z-index:${i+1}"><img src="img/news/${k}.jpg" alt="${esc(cap)}" onerror="this.parentNode.classList.add('noimg')"><div class="fake"><div class="m">Breaking News</div><div class="h">${esc(cap)}</div><div class="cols"><i></i><i class="pic"></i><i></i></div></div></article>`).join('');
@@ -108,7 +108,7 @@ function onScroll(){
     // quote
     const q=qimg.getBoundingClientRect();const qp=ease(cl((vh-q.top)/(vh*.75)));const ins=50*(1-qp);qimg.style.clipPath=`inset(0 ${ins}% 0 ${ins}%)`;
     let best=0,bd=1e9;ps.forEach((el,i)=>{const b=el.getBoundingClientRect();const d=Math.abs(b.top+b.height/2-vh*.5);if(d<bd){bd=d;best=i}});
-    ps.forEach((el,i)=>el.classList.toggle('on',i===best));simgs.forEach((el,i)=>el.classList.toggle('on',i===best));
+    ps.forEach((el,i)=>el.classList.toggle('on',i===best));simgs.forEach((el,i)=>el.classList.toggle('on',simgs.length===1||i===best));
     {const d=dfull.getBoundingClientRect();const dp=cl((vh-d.top)/vh),dq=cl(-d.top/d.height);dfullIn.style.transform=`scale(${1.08-.08*ease(dp)})`;dfullIn.style.filter=`brightness(${1-.45*dq})`}
     const f=fb.getBoundingClientRect();const fp=cl((vh-f.top)/(vh+f.height));fbin.style.transform=`translateY(${(fp-.5)*-14}%)`;
   }else if(v==='research'){
