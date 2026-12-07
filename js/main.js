@@ -19,7 +19,8 @@ const TL=[['출발','시드 발굴','AI는 결과를 수용할 수 없어 처벌
 if($('#rail'))$('#hzDots').innerHTML=TL.map(()=>'<i></i>').join(''),$('#rail').innerHTML=TL.map(([k,t,d,c,img],i)=>`<article class="card${k==='깨달음'?' acc':''}"><div class="ph ${c}"><b>IMAGE</b>${img}</div><span class="k">${String(i+1).padStart(2,'0')} · ${k}</span><h4>${t}</h4><p>${d}</p></article>`).join('');
 // ring
 const RING=[['사고 발생',''],['외부 피드백',''],['감정 표상에 의한 결과 수용','acc'],['퍼소나의 기질 반응',''],['발전하는 후속행동','']];
-$('#ringRot').innerHTML=RING.map(([t,c],i)=>{const a=-90+i*72;const x=50+40*Math.cos(a*Math.PI/180),y=50+40*Math.sin(a*Math.PI/180);return `<div class="${c}" data-a="${a}" style="left:${x}%;top:${y}%">${t}</div>`}).join('');
+$('#ringRot').innerHTML=RING.map(([t,c],i)=>{const a=(-90+i*72)*Math.PI/180;const x=50+43*Math.cos(a),y=50+43*Math.sin(a);const side=Math.abs(Math.cos(a))<.3?'mid':(Math.cos(a)>0?'r':'l');return `<div class="${c} ${side}" style="left:${x}%;top:${y}%"><span>${String(i+1).padStart(2,'0')}</span>${t}</div>`}).join('');
+$('#ringDots').innerHTML=RING.map((r,i)=>{const a=(-90+i*72)*Math.PI/180;return `<circle cx="${(50+34*Math.cos(a)).toFixed(2)}" cy="${(50+34*Math.sin(a)).toFixed(2)}" r="1.1"/>`}).join('');
 // cases
 $('#cases').innerHTML=[['신상정보 노출','개인정보를 학습한 AI가 신상을 노출했다'],['부정 채용 탈락','채용 AI가 지원자를 부당하게 떨어뜨렸다'],['로봇팔 부상','공장 로봇팔이 작업자를 다치게 했다'],['자율주행 사고사','자율주행차가 보행자를 숨지게 했다']].map(([s,d],i)=>`<article class="case"><div class="hm-img cimg noimg"><img src="img/workshop/case-0${i+1}.jpg" alt="${s} 시나리오 장면" onload="this.parentNode.classList.remove('noimg')" onerror="this.remove()"></div><span class="k">Case 0${i+1} · 실화 재구성</span><h4>${s}</h4><p>${d}</p></article>`).join('');
 // stepper
@@ -148,7 +149,7 @@ function onScroll(){
     // horizontal rail
     if(hz){const hp=prog(hz);const max=rail.scrollWidth-W+parseFloat(getComputedStyle(rail).paddingLeft)*0+80;rail.style.transform=`translateX(${-hp*Math.max(0,max)}px)`;{const ds=$$('#hzDots i');const k=Math.round(hp*(ds.length-1));ds.forEach((d,i)=>d.classList.toggle('on',i===k))}}
     // ring rotation
-    const rr=$('#ring').getBoundingClientRect();const rot=((vh-rr.top)/(vh+rr.height))*140;ringRot.style.transform=`rotate(${rot}deg)`;ringRot.querySelectorAll('div').forEach(d=>d.style.transform=`rotate(${-rot}deg)`);
+    {const rr=$('#ring').getBoundingClientRect();const p=cl((vh*.8-rr.top)/(rr.height*.9));$('#ringArc').style.strokeDashoffset=1-p;const n=RING.length;$$('#ringDots circle').forEach((c,i)=>c.classList.toggle('on',p>=i/n-.001&&p>0));$$('#ringRot>div').forEach((d,i)=>d.classList.toggle('on',p>=i/n-.001&&p>0))}
     // TOC
     const heroB=$('.rh').getBoundingClientRect().bottom;const hzr=hz?hz.getBoundingClientRect():{top:9e9,bottom:-9e9};const cr=$('#core')?$('#core').getBoundingClientRect():{top:9e9,bottom:9e9};toc.classList.toggle('on',heroB<vh*.4&&!(hzr.top<=1&&hzr.bottom>=vh-1)&&!(cr.top<vh*.6&&cr.bottom>vh*.4));
     let cur=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<vh*.5)cur=i});$$('#toc a').forEach((a,i)=>a.classList.toggle('cur',i===cur));

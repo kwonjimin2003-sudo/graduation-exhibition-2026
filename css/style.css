@@ -1059,3 +1059,17 @@ body.home-top .hd::before{opacity:0}
 .rtb td:last-child{padding-right:0}
 .rpt .rtb tr:first-child .hl{transition-delay:.35s}.rpt .rtb tr+tr .hl{transition-delay:.7s}
 @media(max-width:860px){.rtb,.rtb tbody,.rtb tr{display:block}.rtb thead{display:none}.rtb tbody th,.rtb td{display:block;width:auto!important;border:0;padding:2px 0}.rtb tr{padding:14px 0;border-bottom:1px solid rgba(70,14,33,.14)}}
+/* feedback loop — clean ring: thin circle, progress arc, dots, plain labels */
+.ring{width:min(620px,100%)!important;margin:24px auto 0!important}
+.ring .rot{transform:none!important}
+.ring .rot>div{position:absolute;width:auto!important;margin:0!important;padding:0!important;background:none!important;border:0!important;transform:translate(-50%,-50%)!important;white-space:nowrap;font:600 17px/1.4 var(--kr)!important;color:rgba(70,14,33,.35);transition:color .4s;text-align:center}
+.ring .rot>div.r{transform:translate(0,-50%)!important;text-align:left}
+.ring .rot>div.l{transform:translate(-100%,-50%)!important;text-align:right}
+.ring .rot>div span{display:block;font:400 13px/1.2 var(--en);color:inherit;margin-bottom:2px}
+.ring .rot>div.on{color:var(--wine)}
+.ring .rot>div.acc.on{color:var(--burg)}
+#ringDots circle{fill:#fff;stroke:rgba(70,14,33,.3);stroke-width:.35;transition:fill .3s,stroke .3s}
+#ringDots circle.on{fill:var(--burg);stroke:var(--burg)}
+.ring .c b{display:block;font:600 22px/1.4 var(--kr);color:var(--wine);letter-spacing:-.02em}
+.ring .c small{margin-top:10px;font:500 14px/1.6 var(--kr)!important;color:var(--mu);max-width:none!important}
+@media(max-width:860px){.ring .rot>div{font-size:13px!important}.ring .c b{font-size:17px}.ring .c small{font-size:12px!important}}
