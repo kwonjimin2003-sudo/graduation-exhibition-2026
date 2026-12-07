@@ -614,17 +614,10 @@ body.home-top .hd::before{opacity:0}
 /* body text 24px across research */
 #v-research .bd p,#v-research .sub>p,#v-research .ch>p:not(.cap){font-size:24px;line-height:1.6;font-weight:500;letter-spacing:-.02em}
 #v-research .blk>h3{font-size:28px}
-/* Background section: same ivory as above, burgundy figure panels */
-.ch.bgsec{background:var(--iv);color:var(--wine);padding-top:40px}
+/* Background section: burgundy, figures sit on the same burgundy (no visible box) */
 .bgsec .blk{margin-bottom:160px}.bgsec .blk:last-child{margin-bottom:0}
-.bgsec .blk>h3 small{color:var(--burg)}
-.bgsec .gph{background:var(--wine);color:var(--iv);padding:56px 56px 40px}
-.bgsec .gph .cap,.bgsec .io .cap{color:var(--mu)}
-.bgsec .loops{background:var(--wine)}
-.bgsec .track .line{background:rgba(70,14,33,.2)}.bgsec .track .fill{background:var(--burg)}
-.bgsec .track .dots i{background:var(--wine)}
-.bgsec .track .stops div{color:var(--wine)}.bgsec .track .stops div small{color:var(--mu);opacity:1}
-.bgsec .track .stops div.hit{color:var(--burg)}
+.bgsec .gph,.bgsec .loops{background:var(--wine)}
+.bgsec .gph{padding:24px 0 0}.bgsec .loops{padding:24px 0 0}
+.bgsec .gph .cap,.bgsec .io .cap{color:rgba(250,244,239,.6)}
 @media(max-width:1100px){.rt{grid-template-columns:1fr;gap:24px;padding:72px 40px}.rt p,.rt h2{font-size:clamp(18px,2.6vw,28px)}#v-research .bd p,#v-research .sub>p{font-size:clamp(17px,2.2vw,24px)}.rh{height:56vw;min-height:300px}}
-.bgsec .gph .cap{color:rgba(250,244,239,.6)}
 .grow .hm-img{width:100%;height:100%}
