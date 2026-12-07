@@ -12,7 +12,6 @@ $('#strip').innerHTML=['인물 선택','사건 브리핑','CHOICE 01','CHOICE 02
 const NEWS=[['01',520/780,'[우버 자율주행 시험차] 보행자 사망 사고… 안전 관리 책임 도마에.',-9,-4,-5],['02',520/320,'[테슬라 오토파일럿] 트럭과 충돌해 운전자 사망… 운전자 주의 의무 논란.',8,-8,4],['03',520/780,'[크루즈 무인택시] 보행자를 끌고 간 뒤 사고 보고 누락… 회사에 벌금.',12,-1,6],['04',520/560,'[아마존 채용 AI] 여성 지원자를 낮게 평가… 개발 중단.',-14,3,-3],['05',520/720,'[에어캐나다 챗봇] 잘못된 환불 안내… 항공사에 배상 책임.',3,-6,-7],['06',520/350,'[디트로이트 얼굴인식] 오인식으로 무고한 남성 체포… 경찰 절차도 도마에.',-6,6,3],['07',520/720,'[호주 로보데트] 소득 평균으로 복지 부채 산정… 자동화 제도 위법 판단.',14,4,-4],['08',520/350,'[네덜란드 SyRI] 복지 부정수급 예측 시스템… 법원, 사생활 침해 판단.',-2,-9,5],['09',520/720,'[위스콘신주 COMPAS] 재범 위험 점수 선고에 사용… 대법원, 사용 조건 제시.',-11,-2,7],['10',520/350,'[Mata v. Avianca] AI가 만든 허위 판례 제출… 변호사들에 제재.',5,3,-2]];
 $('#pile').innerHTML=NEWS.map(([k,ar,cap,dx,dy,r],i)=>`<article class="np2" data-k="${k}" style="--dx:${dx}vw;--dy:${dy}vh;--r:${r}deg;--ar:${ar};z-index:${i+1}"><img src="img/news/${k}.jpg" alt="${esc(cap)}" onerror="this.parentNode.classList.add('noimg')"><div class="fake"><div class="m">Breaking News</div><div class="h">${esc(cap)}</div><div class="cols"><i></i><i class="pic"></i><i></i></div></div></article>`).join('');
 // HITL
-$('#loops').innerHTML=[['in','In the loop','사람이 승인한다'],['on','On the loop','사람이 지켜본다'],['out','Out of the loop','사람이 개입할 수 없다']].map(([m,e,k])=>`<div class="lp ${m}"><svg viewBox="0 0 160 120" aria-hidden="true"><circle cx="80" cy="60" r="36" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><circle class="run" cx="80" cy="60" r="36" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="40 186.2" stroke-linecap="round"/><text x="80" y="65" text-anchor="middle" font-size="15" fill="#fff">AI</text><g class="orb"><circle class="dot" cx="80" cy="${m==='in'?24:m==='on'?10:60}" r="7" fill="#FF4D7A"/></g></svg><b>${e}</b><span>${k}</span></div>`).join('');
 // core title + 5 images
 $('#core').insertAdjacentHTML('beforeend',[['사고 현장 기록 사진','g','a'],['배달 로봇 디테일','w','b'],['고개 숙인 운영자','','c'],['관제 화면 로그','g','d'],['기자회견 장면','w','e']].map(([c,t,k],i)=>`<figure class="ci ${k}" data-d="${[.6,1.25,.9,1.4,.7][i]}" data-r="${[-9,11,7,-13,5][i]}"><div class="ph ${t}"><b>IMAGE</b>${c}</div></figure>`).join(''));
 // horizontal attempts rail
@@ -122,7 +121,7 @@ function onScroll(){
     // R2 grow
     const gr=grow.getBoundingClientRect();const gp=ease(cl((vh-gr.top)/vh));const ix=18*(1-gp),iy=22*(1-gp);growImg.style.clipPath=`inset(${iy}% ${ix}%)`;
     // crumple track
-    const t=track.getBoundingClientRect();const tp=cl((vh*.85-t.top)/(vh*.6));trBall.style.left=(tp*100)+'%';trFill.style.width=(tp*100)+'%';$('#trEnd').classList.toggle('hit',tp>.97);
+    if(track){const t=track.getBoundingClientRect();const tp=cl((vh*.85-t.top)/(vh*.6));trBall.style.left=(tp*100)+'%';trFill.style.width=(tp*100)+'%';$('#trEnd').classList.toggle('hit',tp>.97);}
     // graph grows with scroll
     {const g=gph.getBoundingClientRect();const gp=cl((vh*.85-g.top)/(vh*.55));$('#gAi').style.strokeDashoffset=1-gp;$('#gCt').style.strokeDashoffset=1-gp;$('#gClipR').setAttribute('width',40+650*gp);
      $('#gX').style.transform=`scale(${gp>.6?1:0})`;$('#gL1').style.opacity=cl((gp-.85)/.15);$('#gL2').style.opacity=cl((gp-.85)/.15);$('#gL3').style.opacity=cl((gp-.25)/.2)}

@@ -668,3 +668,4 @@ body.home-top .hd::before{opacity:0}
 @media(max-width:1000px){#v-stakeholder .sk{padding-top:150px}#v-stakeholder .map .lbl:not(.hot){display:none}#v-stakeholder .map{margin:0 8px}}
 @media(max-width:600px){.hd nav{flex-wrap:nowrap!important;gap:0 18px!important;white-space:nowrap}.hd nav a{font-size:15px}#v-stakeholder .p .nm{white-space:normal;word-break:keep-all;font-size:13px}}
 .hs-ex .row:hover{padding-right:32px}
+.bgsec .blk.cpt{margin-bottom:80px}.bgsec .blk.cpt:last-child{margin-bottom:0}
