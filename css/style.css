@@ -1123,3 +1123,14 @@ body.home-top .hd::before{opacity:0}
 .prev .sub.fx2{padding:8px 32px 32px!important}
 .prev .sub.fx2+.sub.fx2{border-top:1px solid rgba(70,14,33,.1)!important;padding-top:32px!important}
 #v-research .att .prev+.sub{border-top:0!important;margin-top:80px!important;padding-top:0!important}
+/* three questions — soft cards, no rules; lift on hover */
+#v-research .att .sub.fx2>.qcards{margin-top:80px!important}
+.qcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;max-width:1020px;list-style:none;counter-reset:none;padding:0}
+.qcards li{background:rgba(70,14,33,.045);padding:28px 28px 32px;min-height:200px;display:flex;flex-direction:column;transition:background .35s,transform .35s cubic-bezier(.2,.7,.2,1),color .35s;cursor:default}
+.qcards .n{font:400 28px/1 var(--en);color:var(--burg);letter-spacing:-.02em;margin-bottom:auto;transition:color .35s}
+.qcards b{margin-top:40px;font:600 22px/1.45 var(--kr);letter-spacing:-.02em;color:var(--wine);transition:color .35s}
+.qcards small{margin-top:8px;font:500 16px/1.5 var(--kr);color:var(--mu);transition:color .35s}
+.qcards li:hover{background:var(--wine);transform:translateY(-6px)}
+.qcards li:hover .n{color:var(--pb)}.qcards li:hover b{color:var(--iv)}.qcards li:hover small{color:rgba(250,244,239,.7)}
+.sub>.hyp:first-of-type{margin-top:32px!important}
+@media(max-width:860px){.qcards{grid-template-columns:1fr}.qcards li{min-height:0}.qcards b{margin-top:20px}}
