@@ -753,26 +753,25 @@ body.home-top .hd::before{opacity:0}
 @media(min-width:1101px){
   #v-research{--side:340px}
   #v-research .rt{display:flex!important;flex-direction:column;gap:48px;padding:120px 80px 90px 340px}
-  #v-research .ch,#v-research .att,#v-research .refs-sec{padding:0 80px 140px 340px!important;border-top:0!important}
+  #v-research .ch.fx{padding:0 80px 140px 340px!important;border-top:0!important}
 }
 #v-research .rt h1{font:400 48px/1.12 var(--en)!important;letter-spacing:-.03em!important;color:var(--wine)}
 #v-research .rt>div{max-width:1020px}
 #v-research .rt h2{font:600 28px/1.5 var(--kr)!important;letter-spacing:-.011em;margin:0 0 12px!important}
 #v-research .rt p{font:500 28px/1.6 var(--kr)!important;letter-spacing:-.011em}
 /* section titles become the same large English title */
-#v-research .ch>.lab,#v-research .att>.lab{display:block;font:400 48px/1.12 var(--en)!important;letter-spacing:-.03em!important;color:var(--wine)!important;margin:0 0 90px!important;padding-top:120px;text-align:left!important}
-#v-research .ch.blue>.lab{padding-top:120px}
+#v-research .ch.fx>.lab{display:block;font:400 48px/1.12 var(--en)!important;letter-spacing:-.03em!important;color:var(--wine)!important;margin:0 0 90px!important;padding-top:120px;text-align:left!important}
 /* blocks: thin rule on top, 120 down to the head */
-#v-research .blk{grid-template-columns:200px minmax(0,1fr)!important;gap:0 60px!important;border-top:1px solid rgba(70,14,33,.55);padding-top:120px;margin:0 0 0!important}
-#v-research .blk+.blk,#v-research .blk+.cpts{margin-top:100px!important}
+#v-research .fx .blk{grid-template-columns:200px minmax(0,1fr)!important;gap:0 60px!important;border-top:1px solid rgba(70,14,33,.55);padding-top:120px;margin:0 0 0!important}
+#v-research .fx .blk+.blk,#v-research .fx .blk+.cpts{margin-top:100px!important}
 #v-research .bgsec{padding-top:0!important}
-#v-research .blk>h3{font:700 36px/1.45 var(--kr)!important;letter-spacing:-.03em!important;color:var(--wine)}
-#v-research .blk>h3 small{font:400 17px/1.4 var(--en)!important;color:rgba(70,14,33,.6)!important;margin-top:8px}
-#v-research .blk .bd{max-width:760px}
-#v-research .blk .bd p{font:500 28px/1.6 var(--kr)!important;letter-spacing:-.02em!important;color:var(--wine)}
-#v-research .blk .bd p+p{margin-top:32px}
-#v-research .blk>.wide{grid-column:1/-1;margin-top:80px!important}
-#v-research .blk>.wide+.wide{margin-top:60px!important}
+#v-research .fx .blk>h3{font:700 36px/1.45 var(--kr)!important;letter-spacing:-.03em!important;color:var(--wine)}
+#v-research .fx .blk>h3 small{font:400 17px/1.4 var(--en)!important;color:rgba(70,14,33,.6)!important;margin-top:8px}
+#v-research .fx .blk .bd{max-width:760px}
+#v-research .fx .blk .bd p{font:500 28px/1.6 var(--kr)!important;letter-spacing:-.02em!important;color:var(--wine)}
+#v-research .fx .blk .bd p+p{margin-top:32px}
+#v-research .fx .blk>.wide{grid-column:1/-1;margin-top:80px!important}
+#v-research .fx .blk>.wide+.wide{margin-top:60px!important}
 #v-research .cap{font:500 16px/1.6 var(--kr)!important;color:var(--mu)!important;margin-top:16px}
 /* graph as in Figma: 1020 × 350, no caption */
 #v-research .bgsec .gph svg{aspect-ratio:1020/350!important}
@@ -783,41 +782,26 @@ body.home-top .hd::before{opacity:0}
 .cpt h3 small{font:400 17px/1.4 var(--en);letter-spacing:-.02em;color:rgba(70,14,33,.6)}
 .cpt p{margin-top:16px;font:500 24px/1.6 var(--kr)!important;letter-spacing:-.02em;color:var(--wine)}
 /* attempts sub-sections use the sub-level scale */
-#v-research .att .sub{margin-top:0;border-top:1px solid rgba(70,14,33,.55);padding-top:120px}
-#v-research .att .sub+.sub,#v-research .att .hz+.sub{margin-top:100px}
-#v-research .att .sub>h3{font:600 36px/1.45 var(--kr)!important;letter-spacing:-.02em!important;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
-#v-research .att .sub>h3 small{display:inline!important;font:500 17px/1.4 var(--kr)!important;color:rgba(70,14,33,.6)!important;margin:0!important}
-#v-research .att .sub>p{max-width:1020px;font:500 24px/1.6 var(--kr)!important;letter-spacing:-.02em!important}
-#v-research .att .sub>*+*{margin-top:24px}
-#v-research .att .sub>.vis,#v-research .att .sub>.ph,#v-research .att .sub>.ins,#v-research .att .sub>.callout,#v-research .att .sub>.hyp,#v-research .att .sub>.cases-q{margin-top:80px!important}
-#v-research .att .sub>.cases-q+.cases{margin-top:24px!important}
-#v-research .hz .hdr p:first-child{font:600 36px/1.45 var(--kr)!important;letter-spacing:-.02em}
 /* sub-level h4 inside blocks */
-#v-research .wide>h4{font:600 24px/1.5 var(--kr)!important;letter-spacing:-.02em;margin-bottom:24px}
-#v-research .claims p{font:500 24px/1.6 var(--kr)!important}
 @media(max-width:1100px){
-  #v-research .ch,#v-research .att{padding:0 40px 100px!important}
+  #v-research .ch.fx{padding:0 40px 100px!important}
   #v-research .rt{padding:80px 40px 60px!important;display:flex!important;flex-direction:column;gap:32px}
-  #v-research .ch>.lab,#v-research .att>.lab{font-size:36px!important;padding-top:80px;margin-bottom:48px!important}
-  #v-research .blk{grid-template-columns:1fr!important;gap:20px!important;padding-top:56px}
-  #v-research .blk>h3,.cpt h3,#v-research .att .sub>h3{font-size:clamp(24px,3.4vw,36px)!important}
-  #v-research .blk .bd p,#v-research .rt p,#v-research .rt h2{font-size:clamp(18px,2.6vw,28px)!important}
-  .cpt p,#v-research .att .sub>p{font-size:clamp(17px,2.3vw,24px)!important}
+  #v-research .ch.fx>.lab{font-size:36px!important;padding-top:80px;margin-bottom:48px!important}
+  #v-research .fx .blk{grid-template-columns:1fr!important;gap:20px!important;padding-top:56px}
+  #v-research .fx .blk>h3,.cpt h3{font-size:clamp(24px,3.4vw,36px)!important}
+  #v-research .fx .blk .bd p,#v-research .rt p,#v-research .rt h2{font-size:clamp(18px,2.6vw,28px)!important}
+  .cpt p{font-size:clamp(17px,2.3vw,24px)!important}
   .cpts{grid-template-columns:1fr;margin-top:56px}
-  #v-research .blk>.wide{margin-top:48px!important}
-  #v-research .att .sub{padding-top:56px}
+  #v-research .fx .blk>.wide{margin-top:48px!important}
 }
-#v-research .ch.dark>.lab,#v-research .ch.dark .blk>h3{color:var(--iv)!important;font-weight:500!important}
-#v-research .ch.dark .blk{border-top-color:rgba(250,244,239,.4)}
-#v-research .ch.dark .blk .bd p{color:var(--iv)}
 /* Figma 04:17 — all research body copy 24 */
 #v-research .rt h2{font-size:24px!important}
-#v-research .rt p,#v-research .blk .bd p{font-size:24px!important}
-@media(max-width:1100px){#v-research .rt h2,#v-research .rt p,#v-research .blk .bd p{font-size:clamp(17px,2.3vw,24px)!important}}
+#v-research .rt p,#v-research .fx .blk .bd p{font-size:24px!important}
+@media(max-width:1100px){#v-research .rt h2,#v-research .rt p,#v-research .fx .blk .bd p{font-size:clamp(17px,2.3vw,24px)!important}}
 /* ===== Figma 04:48 — Problem area ===== */
 #v-research .ch.prob{padding-top:80px!important}
-@media(min-width:1101px){#v-research .blk{grid-template-columns:287px minmax(0,1fr)!important}}
-#v-research .blk .bd{max-width:673px}
+@media(min-width:1101px){#v-research .fx .blk{grid-template-columns:287px minmax(0,1fr)!important}}
+#v-research .fx .blk .bd{max-width:673px}
 /* concepts: 28 / 20 */
 .cpt h3{font-size:28px!important}.cpt p{font-size:20px!important}
 /* split panel type */
@@ -873,3 +857,58 @@ body.home-top .hd::before{opacity:0}
 .wsg .p3{transform:translate(calc(-50% + 348px*var(--t)),calc(-50% + 1vh*(1 - var(--t)))) rotate(calc(8deg*(1 - var(--t)))) scale(calc(1 - .494*var(--t)))}
 }
 @media(min-width:861px) and (max-width:1100px){.wsg .p1{transform:translate(calc(-50% - 62%*var(--t)),-50%) rotate(calc(-7deg*(1 - var(--t)))) scale(calc(1 - .45*var(--t)))}.wsg .p3{transform:translate(calc(-50% + 62%*var(--t)),-50%) rotate(calc(8deg*(1 - var(--t)))) scale(calc(1 - .45*var(--t)))}}
+/* ===== Research · 1441 (Figma, 04:55) ===== */
+/* full-bleed static images */
+.rimg{width:100%}.rimg .hm-img{width:100%;height:100%}.rimg img{width:100%;height:100%;object-fit:cover;display:block}
+.rimg.city{height:min(561px,39vw)}.rimg.y2035{height:min(760px,52.8vw)}
+/* R2 title: 48 → 36 → q 24 → 12 → intro 24 */
+@media(min-width:1101px){#v-research .rt{gap:36px!important;padding:120px 80px 10px 340px!important}}
+#v-research .rt h2{margin-bottom:12px!important;line-height:1.5!important}
+#v-research .rt p{line-height:1.6!important}
+/* background: rule at top, 100 to head, head → graph 80, graph → concepts 100 */
+#v-research .bgsec{padding-top:80px!important}
+#v-research .bgsec .blk{padding-top:100px!important}
+#v-research .fx .blk>.gph{margin-top:80px!important}
+.gph svg{overflow:visible}
+#v-research .bgsec .gph svg{aspect-ratio:1020/350!important;width:100%;height:auto}
+.gph .gl text{font-family:var(--kr)}
+.cpts{margin-top:100px!important;gap:0 60px!important}
+.cpt{border-top:1px solid var(--wine);padding-top:24px}
+.cpt h3{font-size:28px!important;font-weight:600!important;line-height:1.45}
+.cpt h3 small{font:400 17px/1.4 var(--en)!important;color:rgba(70,14,33,.6)!important}
+.cpt p{font-size:20px!important;line-height:1.6!important;margin-top:16px!important}
+/* problem statement: title 48 → 80 → rule → 80 → block; head → split 80; bottom 80 */
+#v-research .ch.fx[data-sec="Problem Statement"]{padding-bottom:80px!important}
+#v-research .ch.fx[data-sec="Problem Statement"]>.lab{margin-bottom:80px!important}
+#v-research .ch.fx[data-sec="Problem Statement"] .blk{padding-top:80px!important}
+/* problem (no title): head → checklist 80; rule + 80 between blocks */
+#v-research .ch.prob{padding-top:80px!important}
+#v-research .ch.prob .blk:first-child{border-top:0;padding-top:0!important}
+#v-research .ch.prob .blk+.blk{margin-top:80px!important;padding-top:80px!important}
+/* speculative / attempts / references — Figma values (not yet restyled there) */
+#v-research .ch:not(.fx),#v-research .att{padding-left:340px;padding-right:80px}
+#v-research .ch:not(.fx)>.lab,#v-research .att>.lab{font:400 22px/1.3 var(--en)!important;color:var(--burg)!important;margin-bottom:96px!important;padding-top:0}
+#v-research .ch.dark:not(.fx)>.lab{color:var(--pb)!important}
+#v-research .ch:not(.fx) .blk{grid-template-columns:200px minmax(0,760px)!important;gap:24px 60px!important;border:0;padding-top:0}
+#v-research .ch:not(.fx) .blk>h3{font:600 28px/1.45 var(--kr)!important;letter-spacing:-.02em}
+#v-research .ch:not(.fx) .bd p{font:500 17px/1.8 var(--kr)!important;letter-spacing:-.02em}
+#v-research .ch:not(.fx) .blk>.wide{grid-column:1/-1;margin-top:80px}
+#v-research .att .sub,#v-research .att .hz .hdr{max-width:760px}
+#v-research .att .sub>h3{font:600 28px/1.45 var(--kr)!important;letter-spacing:-.02em}
+#v-research .att .sub>p{font:500 17px/1.8 var(--kr)!important;letter-spacing:-.02em;max-width:760px}
+#v-research .ch.dark:not(.fx) .bd p,#v-research .refs li{font-size:15px!important}
+@media(max-width:1100px){#v-research .ch:not(.fx),#v-research .att{padding-left:40px;padding-right:40px}#v-research .ch:not(.fx) .blk{grid-template-columns:1fr!important}}
+/* workshop: title + row that always fits the content column */
+.wsg-t{position:absolute;left:340px;top:120px;font:400 48px/1.12 var(--en);letter-spacing:-.03em;color:var(--wine);z-index:5}
+@media(max-width:1100px){.wsg-t{left:40px;top:96px;font-size:36px}}
+@media(min-width:861px){
+.wsg .wp{left:var(--cx,850px)!important;width:min(640px,48vw)!important}
+.wsg .p1{transform:translate(calc(-50% - var(--dx,348px)*var(--t)),calc(-50% + 3vh*(1 - var(--t)))) rotate(calc(-7deg*(1 - var(--t)))) scale(calc(1 - (1 - var(--s,.5))*var(--t)))!important}
+.wsg .p2{transform:translate(-50%,calc(-50% - 2vh*(1 - var(--t)))) rotate(calc(3deg*(1 - var(--t)))) scale(calc(1 - (1 - var(--s,.5))*var(--t)))!important}
+.wsg .p3{transform:translate(calc(-50% + var(--dx,348px)*var(--t)),calc(-50% + 1vh*(1 - var(--t)))) rotate(calc(8deg*(1 - var(--t)))) scale(calc(1 - (1 - var(--s,.5))*var(--t)))!important}
+}
+@media(max-width:860px){.wsg-t{position:static;margin-bottom:24px}}
+#v-research .ch.fx.bgsec{padding-top:80px!important}
+#v-research .ch.fx[data-sec="Problem Statement"]{padding-top:0!important}
+#v-research .ch.fx[data-sec="Problem Statement"]>.lab{padding-top:120px!important;line-height:62px!important}
+#v-research .ch.fx[data-sec="Problem Statement"] .bd p{letter-spacing:-.03em!important}

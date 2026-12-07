@@ -13,7 +13,7 @@ const NEWS=[['01',520/780,'[우버 자율주행 시험차] 보행자 사망 사�
 $('#pile').innerHTML=NEWS.map(([k,ar,cap,dx,dy,r],i)=>`<article class="np2" data-k="${k}" style="--dx:${dx}vw;--dy:${dy}vh;--r:${r}deg;--ar:${ar};z-index:${i+1}"><img src="img/news/${k}.jpg" alt="${esc(cap)}" onerror="this.parentNode.classList.add('noimg')"><div class="fake"><div class="m">Breaking News</div><div class="h">${esc(cap)}</div><div class="cols"><i></i><i class="pic"></i><i></i></div></div></article>`).join('');
 // HITL
 // core title + 5 images
-$('#core').insertAdjacentHTML('beforeend',[['사고 현장 기록 사진','g','a'],['배달 로봇 디테일','w','b'],['고개 숙인 운영자','','c'],['관제 화면 로그','g','d'],['기자회견 장면','w','e']].map(([c,t,k],i)=>`<figure class="ci ${k}" data-d="${[.6,1.25,.9,1.4,.7][i]}" data-r="${[-9,11,7,-13,5][i]}"><div class="ph ${t}"><b>IMAGE</b>${c}</div></figure>`).join(''));
+if($('#core'))$('#core').insertAdjacentHTML('beforeend',[['사고 현장 기록 사진','g','a'],['배달 로봇 디테일','w','b'],['고개 숙인 운영자','','c'],['관제 화면 로그','g','d'],['기자회견 장면','w','e']].map(([c,t,k],i)=>`<figure class="ci ${k}" data-d="${[.6,1.25,.9,1.4,.7][i]}" data-r="${[-9,11,7,-13,5][i]}"><div class="ph ${t}"><b>IMAGE</b>${c}</div></figure>`).join(''));
 // horizontal attempts rail
 const TL=[['출발','시드 발굴','AI는 결과를 수용할 수 없어 처벌이 불가능하다','','형광펜 친 논문 페이지'],['한계','공적인 AI 시스템','사안이 무겁고, AI를 처벌한다는 말이 와닿지 않음','b','산업군별 퍼소나 시안'],['한계','개인 에이전트 사후수습','‘책임’이 무겁게 들리고, 실용적이라 전시와 안 맞음','','사과문 인터랙션 시안'],['깨달음','AI가 책임을 질 수 있는가?','‘AI가 질 수 있다’는 전제부터 관객이 갸우뚱','w','근본 질문 — 화이트보드 메모'],['다음','필드 리서치','책임을 질 수 없다 vs 있다, 의견 수합','g','1차 워크숍 현장']];
 $('#rail').innerHTML=TL.map(([k,t,d,c,img],i)=>`<article class="card${k==='깨달음'?' acc':''}"><div class="ph ${c}"><b>IMAGE</b>${img}</div><span class="k">${String(i+1).padStart(2,'0')} · ${k}</span><h4>${t}</h4><p>${d}</p></article>`).join('');
@@ -103,7 +103,7 @@ $$('#declPs p').forEach((p,i)=>{const src=$$('#simg .ph')[i];if(!src)return;cons
 const qimg=$('#qimg'),dfull=$('#dfull'),dfullIn=$('#dfullIn'),ps=$$('#declPs p'),simgs=$$('#simg .ph'),fbin=$('#fb35in'),fb=$('#fb35');
 const gph=$('#gph'),grow=$('#grow'),growImg=$('#growImg'),track=$('#track'),trBall=$('#trBall'),trFill=$('#trFill'),split=$('#split'),hz=$('#hz'),rail=$('#rail'),ringRot=$('#ringRot');
 const hdEl=$('.hd');let coreM=[0,0];
-$('#core').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();coreM=[(e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1];requestAnimationFrame(onScroll)});$('#core').addEventListener('pointerleave',()=>{coreM=[0,0];requestAnimationFrame(onScroll)});
+$('#core')&&$('#core').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();coreM=[(e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1];requestAnimationFrame(onScroll)});$('#core')&&$('#core').addEventListener('pointerleave',()=>{coreM=[0,0];requestAnimationFrame(onScroll)});
 function bgDark(el){while(el&&el!==document.documentElement){if(el.classList&&el.classList.contains('ph'))return true;const c=getComputedStyle(el).backgroundColor;const m=c.match(/[\d.]+/g);if(m&&(m.length<4||+m[3]>.5)){const [r,g,b]=m.map(Number);return (r*299+g*587+b*114)/1000<140}el=el.parentElement}return false}
 function hdTone(){const y=hdEl.offsetHeight/2;hdEl.style.visibility='hidden';const pts=[innerWidth*.08,innerWidth*.5,innerWidth*.9].map(x=>document.elementFromPoint(x,y));hdEl.style.visibility='';const d=pts.filter(bgDark).length>=2;hdEl.classList.toggle('on-light',!d)}
 function onScroll(){
@@ -129,29 +129,29 @@ function onScroll(){
     // year (scroll)
     {const yw=$('#yearwrap');const r=yw.getBoundingClientRect();const yp=cl((vh*.18-r.top)/(r.height-vh*.7));$('#yFill').style.width=(yp*100)+'%';$('#yKnob').style.left=(yp*100)+'%';const f=yp>.5;$('#yNow').classList.toggle('on',!f);$('#yFut').classList.toggle('on',f);$('#tNow').classList.toggle('off',f);$('#tFut').classList.toggle('off',!f)}
     // R2 grow
-    const gr=grow.getBoundingClientRect();const gp=ease(cl((vh-gr.top)/vh));const ix=18*(1-gp),iy=22*(1-gp);growImg.style.clipPath=`inset(${iy}% ${ix}%)`;
+    
     // crumple track
     if(track){const t=track.getBoundingClientRect();const tp=cl((vh*.85-t.top)/(vh*.6));trBall.style.left=(tp*100)+'%';trFill.style.width=(tp*100)+'%';$('#trEnd').classList.toggle('hit',tp>.97);}
     // graph grows with scroll
-    {const g=gph.getBoundingClientRect();const gp=cl((vh*.85-g.top)/(vh*.55));$('#gAi').style.strokeDashoffset=1-gp;$('#gCt').style.strokeDashoffset=1-gp;$('#gClipR').setAttribute('width',40+650*gp);
+    {const g=gph.getBoundingClientRect();const gp=cl((vh*.85-g.top)/(vh*.55));$('#gClipR').setAttribute('width',1020*gp);
      $('#gX').style.transform=`scale(${gp>.6?1:0})`;$('#gL1').style.opacity=cl((gp-.85)/.15);$('#gL2').style.opacity=cl((gp-.85)/.15);$('#gL3').style.opacity=cl((gp-.25)/.2)}
     // workshop photos: a pile on the table spreads into a row
-    {const w=$('#wsg');if(w){const r=w.getBoundingClientRect();const t=W>860?ease(cl(-r.top/(r.height-vh))):1;w.style.setProperty('--t',t.toFixed(3))}}
+    {const w=$('#wsg');if(w){const r=w.getBoundingClientRect();const t=W>860?ease(cl(-r.top/(r.height-vh))):1;w.style.setProperty('--t',t.toFixed(3));if(W>860){const wide=W>1100,cw=Math.min(1020,W-(wide?420:80)),cx=wide?340+cw/2:W/2,w0=w.querySelector('.wp').offsetWidth,fw=(cw-48)/3;w.style.setProperty('--cx',cx+'px');w.style.setProperty('--s',(fw/w0).toFixed(4));w.style.setProperty('--dx',(fw+24)+'px')}}}
     // split
     if(W>860){const sp=split.getBoundingClientRect();const spp=ease(cl((vh*.8-sp.top)/(vh*.6)));const off=spp*18;
     $('#spL').style.width=(50-off)+'%';$('#spR').style.width=(50-off)+'%';$('#spM').style.opacity=spp}else{$('#spL').style.width=$('#spR').style.width='';$('#spM').style.opacity=1}
     // core: images burst out from behind the title, then drift by depth
-    {const co=$('#core'),r=co.getBoundingClientRect();const cp=cl((vh-r.top)/(vh+r.height));const e=ease(cl((cp-.12)/.4));
+    {const co=$('#core');if(co){const r=co.getBoundingClientRect();const cp=cl((vh-r.top)/(vh+r.height));const e=ease(cl((cp-.12)/.4));
      const cx=co.offsetWidth/2,cy=co.offsetHeight/2;
      $$('#core .ci').forEach(f=>{const d=+f.dataset.d,rt=+f.dataset.r;const dx=f.offsetLeft+f.offsetWidth/2-cx,dy=f.offsetTop+f.offsetHeight/2-cy;
        f.style.opacity=cl(e*1.8);f.style.transform=`translate(${-dx*(1-e)+coreM[0]*d*18}px,${-dy*(1-e)+(.5-cp)*d*180+coreM[1]*d*14}px) rotate(${rt*(1-e)}deg) scale(${.45+.55*e})`});
-     $('#core h2').style.transform=`translate(-50%,-50%) scale(${1.08-.08*e})`}
+     $('#core h2').style.transform=`translate(-50%,-50%) scale(${1.08-.08*e})`}}
     // horizontal rail
     const hp=prog(hz);const max=rail.scrollWidth-W+parseFloat(getComputedStyle(rail).paddingLeft)*0+80;rail.style.transform=`translateX(${-hp*Math.max(0,max)}px)`;$('#hzBar').style.width=(hp*100)+'%';
     // ring rotation
     const rr=$('#ring').getBoundingClientRect();const rot=((vh-rr.top)/(vh+rr.height))*140;ringRot.style.transform=`rotate(${rot}deg)`;ringRot.querySelectorAll('div').forEach(d=>d.style.transform=`rotate(${-rot}deg)`);
     // TOC
-    const heroB=$('.rh').getBoundingClientRect().bottom;const hzr=hz.getBoundingClientRect();const cr=$('#core').getBoundingClientRect();toc.classList.toggle('on',heroB<vh*.4&&!(hzr.top<=1&&hzr.bottom>=vh-1)&&!(cr.top<vh*.6&&cr.bottom>vh*.4));
+    const heroB=$('.rh').getBoundingClientRect().bottom;const hzr=hz.getBoundingClientRect();const cr=$('#core')?$('#core').getBoundingClientRect():{top:9e9,bottom:9e9};toc.classList.toggle('on',heroB<vh*.4&&!(hzr.top<=1&&hzr.bottom>=vh-1)&&!(cr.top<vh*.6&&cr.bottom>vh*.4));
     let cur=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<vh*.5)cur=i});$$('#toc a').forEach((a,i)=>a.classList.toggle('cur',i===cur));
     toc.style.visibility='hidden';const under=document.elementFromPoint(Math.max(10,toc.getBoundingClientRect().left+20),vh/2);toc.style.visibility='';
     const tone=under&&under.closest('[data-tone]')?.dataset.tone;toc.classList.toggle('light',tone==='dark');toc.classList.toggle('dim',tone==='img');
