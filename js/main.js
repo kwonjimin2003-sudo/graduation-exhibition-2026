@@ -62,9 +62,17 @@ addEventListener('hashchange',route);
 let tt;document.addEventListener('click',e=>{const a=e.target.closest('[data-soon]');if(!a)return;e.preventDefault();const t=$('#toast');t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)});
 $('#tog').addEventListener('click',e=>{const on=document.body.classList.toggle('notes');e.currentTarget.setAttribute('aria-pressed',on);e.currentTarget.textContent=on?'인터랙션 노트 숨기기':'인터랙션 노트 보기'});
 // typewriter
+// checklist note: each line types itself out, then gets checked; stamp lands after the last one
+function typeChk(ol){const lis=[...ol.querySelectorAll('li')];const wrap=ol.closest('.chkw');
+  const src=lis.map(li=>[li.querySelector('b'),li.querySelector('div>span')].map(e=>[e,e.textContent]));
+  if(reduce){lis.forEach(li=>li.classList.add('done'));wrap&&wrap.classList.add('stamped');return}
+  src.forEach(p=>p.forEach(([e])=>{e.textContent='';}));
+  const type=(e,t,sp)=>new Promise(res=>{let i=0;e.classList.add('typing');const k=()=>{i++;e.textContent=t.slice(0,i);if(i<t.length)setTimeout(k,sp);else{e.classList.remove('typing');res()}};k()});
+  (async()=>{for(let n=0;n<lis.length;n++){lis[n].classList.add('on');await type(src[n][0][0],src[n][0][1],45);await type(src[n][1][0],src[n][1][1],18);lis[n].classList.add('done');await new Promise(r=>setTimeout(r,220))}
+    await new Promise(r=>setTimeout(r,250));wrap&&wrap.classList.add('stamped')})()}
 function typeQuotes(){const ps=$$('#quotes p');let qi=0;const next=()=>{if(qi>=ps.length){$('#verdict').classList.add('on');return}const p=ps[qi],t=p.dataset.t;let i=0;p.innerHTML='<span class="cur"></span>';const tick=()=>{i++;p.innerHTML=esc(t.slice(0,i))+'<span class="cur"></span>';if(i<t.length)setTimeout(tick,reduce?0:55);else{p.innerHTML=esc(t);qi++;setTimeout(next,350)}};tick()};next()}
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target;t.classList.add('in-view');io.unobserve(t);
-  if(t.id==='quotes')typeQuotes()}),{threshold:.25});
+  if(t.id==='quotes')typeQuotes();if(t.classList.contains('chk'))typeChk(t)}),{threshold:.25});
 $$('.rise,.io,#fb35,.blur,.wipe,#quotes,#np').forEach(el=>io.observe(el));
 // language toggle
 $$('.hd .lang button').forEach(b=>b.addEventListener('click',()=>{$$('.hd .lang button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});if(b.dataset.lang==='en'){const t=$('#toast');t.textContent='영문 페이지는 준비 중이에요';t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>{t.classList.remove('on');t.textContent='PLAY!는 게임 페이지가 준비되면 연결돼요'},1800)}}));
