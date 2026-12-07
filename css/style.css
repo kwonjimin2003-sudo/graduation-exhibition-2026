@@ -810,3 +810,7 @@ body.home-top .hd::before{opacity:0}
 #v-research .ch.dark>.lab,#v-research .ch.dark .blk>h3{color:var(--iv)!important;font-weight:500!important}
 #v-research .ch.dark .blk{border-top-color:rgba(250,244,239,.4)}
 #v-research .ch.dark .blk .bd p{color:var(--iv)}
+/* Figma 04:17 — all research body copy 24 */
+#v-research .rt h2{font-size:24px!important}
+#v-research .rt p,#v-research .blk .bd p{font-size:24px!important}
+@media(max-width:1100px){#v-research .rt h2,#v-research .rt p,#v-research .blk .bd p{font-size:clamp(17px,2.3vw,24px)!important}}
