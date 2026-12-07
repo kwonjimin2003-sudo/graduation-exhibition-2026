@@ -597,3 +597,9 @@ body.home-top .hd::before{opacity:0}
 .hs-gs{padding:200px 0 160px}
 @media(max-width:1100px){.hs-35 .hs-idx{top:72px}.hs-35 .fb{height:max(62.5vw,560px)}.hs-gs{padding:120px 0}}
 .h35-t h2{position:static;left:auto;right:auto;bottom:auto;max-width:none}
+/* Deodand head: two columns (Figma 12/08) */
+.hdo-head{width:auto;margin:80px 100px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;text-align:left}
+.hdo-head h2{font:500 90px/1.22 var(--en);letter-spacing:-.03em;white-space:nowrap}
+.hdo-head p{margin-top:0;width:800px;max-width:60%;font:500 28px/1.75 var(--kr);letter-spacing:-.02em}
+@media(max-width:1100px){.hdo-head{margin:56px 40px 0;flex-direction:column}.hdo-head h2{font-size:clamp(52px,8vw,90px)}.hdo-head p{width:auto;max-width:none;font-size:clamp(17px,2.4vw,28px)}.hdo-head p br{display:none}}
+.hdo-head p{flex:0 0 800px;max-width:none}@media(max-width:1100px){.hdo-head p{flex:none}}
