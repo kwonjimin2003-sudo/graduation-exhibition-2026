@@ -621,3 +621,21 @@ body.home-top .hd::before{opacity:0}
 .bgsec .gph .cap,.bgsec .io .cap{color:rgba(250,244,239,.6)}
 @media(max-width:1100px){.rt{grid-template-columns:1fr;gap:24px;padding:72px 40px}.rt p,.rt h2{font-size:clamp(18px,2.6vw,28px)}#v-research .bd p,#v-research .sub>p{font-size:clamp(17px,2.2vw,24px)}.rh{height:56vw;min-height:300px}}
 .grow .hm-img{width:100%;height:100%}
+/* Background: concepts read as sub-explanations of the main block */
+.concepts{position:relative;margin-left:360px;padding-left:48px;border-left:1px solid rgba(250,244,239,.25)}
+.concepts .c-head{display:flex;align-items:baseline;gap:16px;margin-bottom:56px;font:500 20px/1.5 var(--kr);color:rgba(250,244,239,.75)}
+.concepts .c-head span{font:400 17px/1 var(--en);letter-spacing:.04em;text-transform:uppercase;color:var(--pb)}
+.bgsec .blk.cpt{grid-template-columns:220px minmax(0,1fr);gap:20px 48px;margin-bottom:120px}
+.bgsec .blk.cpt:last-child{margin-bottom:0}
+.blk.cpt>h3{font-size:22px!important;line-height:1.45}
+.blk.cpt>h3 em{display:block;font:400 15px/1 var(--en);font-style:normal;letter-spacing:.06em;color:var(--pb);margin-bottom:12px}
+.blk.cpt>h3 small{font-size:17px!important;margin-top:6px}
+#v-research .blk.cpt .bd p{font-size:20px;line-height:1.7;color:rgba(250,244,239,.85)}
+.blk.cpt .wide{grid-column:1/-1}
+.bgsec>.blk:first-of-type{margin-bottom:140px}
+@media(max-width:1100px){.concepts{margin-left:0;padding-left:20px}.bgsec .blk.cpt{grid-template-columns:1fr}}
+/* graph fills the grid: axis starts at the title's left edge, runs to the right edge */
+.bgsec .gph{padding:0}.bgsec .gph svg{width:100%;height:auto;aspect-ratio:687/264}
+.bgsec .gph svg text{vector-effect:none}
+.bgsec .gph .cap{margin-top:16px}
+.bgsec .loops{padding:16px 0 0;grid-template-columns:repeat(3,1fr);justify-items:center}
