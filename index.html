@@ -150,13 +150,11 @@
     <figure class="wp p3"><img src="img/workshop/photo-03.jpg" alt="포스트잇과 시나리오 카드를 앞에 두고 생각하는 참여자들"></figure>
   </div>
 </section>
-<section class="ch blue" data-sec="Speculative" data-n="04">
+<section class="ch dark spec" data-sec="Speculative" data-n="04" data-tone="dark">
   <span class="lab">Speculative</span>
   <div class="blk"><h3>미래에는...</h3><div class="bd"><p>그렇지만, 미래에도 AI가 이런 조건들을 충족하지 않을까? 우리는 비인간 주체의 책임에 대해 고민해볼 필요가 있는 시대를 살고 있다. AI 책임 윤리에 새로운 관점이 필요하지 않을까?</p></div>
-    <div class="wide yearwrap" id="yearwrap"><div class="year"><div class="yrs"><span id="yNow" class="on">2026</span><span id="yFut">2035</span></div>
-      <div class="ytrack" aria-hidden="true"><i id="yFill"></i><b id="yKnob"></b></div>
-      <div class="txt"><div id="tNow"><b>지금</b><p>인간중심적 기준에서 AI는 조건을 충족하지 못한다.</p></div><div id="tFut" class="off"><b>미래에는…?</b><p>미래의 AI도 조건을 충족하지 못할까? 비인간 주체의 책임 — AI 책임 윤리에 새로운 관점이 필요하지 않을까?</p></div></div>
-      <p class="cap">개념도: 현재의 판단과 미래의 질문을 나란히 놓았다.</p></div></div>
+    <div class="wide yearwrap" id="yearwrap"><div class="year"><span class="sr" id="yLabel">2026</span><div class="odo" aria-hidden="true"><span class="od-d fix">2</span><span class="od-d fix">0</span><span class="od-d"><span class="od-s" id="odT"><span class="n">3</span><span class="n">2</span></span></span><span class="od-d"><span class="od-s" id="odO"><span class="n">5</span><span class="n">4</span><span class="n">3</span><span class="n">2</span><span class="n">1</span><span class="n">0</span><span class="n">9</span><span class="n">8</span><span class="n">7</span><span class="n">6</span></span></span></div>
+      <div class="txt"><div id="tNow"><b>지금</b><p>인간중심적 기준에서 AI는 조건을 충족하지 못한다.</p></div><div id="tFut" class="off"><b>미래에는…?</b><p>미래의 AI도 조건을 충족하지 못할까? 비인간 주체의 책임 — AI 책임 윤리에 새로운 관점이 필요하지 않을까?</p></div></div></div></div></div>
     <div class="wide"><h4 style="font:700 20px/1.5 var(--kr);margin-bottom:24px">우리가 설득하려는 세 가지</h4><div class="claims"><div><b>01</b><p>AI는 행위 주체다. AI가 잘못을 저지른 게 맞다.</p></div><div><b>02</b><p>AI가 책임 주체가 되어야 한다.</p></div><div><b>03</b><p>AI 책임 효과는 이미 만들어지고 있다. 조건을 갖춰서 책임 주체로 봐야 한다.</p></div></div></div>
     <details class="wide unq"><summary>아직 답하지 못한 질문</summary><ul><li>인간이 억울하다는 이유만으로 AI에게 책임을 줘야 한다는 주장은 약하다.</li><li>AI 책임 효과가 이미 만들어지고 있다면, 왜 책임 주체로 봐야 하는가?</li></ul></details></div>
   <div class="note">R7 연도 — 화면에 고정된 채 스크롤하면 2026 → 2035로 넘어가며 문장이 바뀜</div>
@@ -164,7 +162,7 @@
 <div class="rimg y2035" data-tone="img"><div class="hm-img"><img src="img/home-2035.jpg" alt="2035년의 미래 장면" onerror="this.parentNode.classList.add('noimg')"></div></div>
 <section class="att" data-sec="Attempts" data-n="05">
   <span class="lab">Attempts</span>
-  <div class="hz" id="hz"><div class="st"><div class="hdr"><div><p style="font:700 28px/1.45 var(--kr)">방향이 바뀐 순서와 바뀐 이유</p><p class="cap" style="margin-top:4px">중간 프로세스 회의록(10/6)을 정리했다.</p></div><div class="bar"><i id="hzBar"></i></div></div><div class="rail" id="rail"></div></div></div>
+  <div class="hz" id="hz"><div class="st"><div class="hdr"><div><p style="font:700 28px/1.45 var(--kr)">방향이 바뀐 순서와 바뀐 이유</p><p class="cap" style="margin-top:4px">중간 프로세스 회의록(10/6)을 정리했다.</p><div class="hzdots" id="hzDots" aria-hidden="true"></div></div></div><div class="rail" id="rail"></div></div></div>
 
   <div class="sub"><h3>아이데이션 &amp; 발산</h3>
     <p>팀이 선보이고 싶던 전시는 미래에 대한 윤리적 논의였다. 시의성 있는 주제를 탄탄한 논리로 구성해 생각을 유발하고, 관객이 공감하기 쉬우며 집에 가는 길에 무언가 곱씹어 보게 만드는 것이 목표였다.</p>
@@ -185,19 +183,15 @@
     <p>기존 AI 거버넌스를 참고해 산업군별 AI 퍼소나를 구축하고, 현장 업무를 통해 계속 발전하는 AI 시나리오를 제안했다. 거버넌스와 사람들의 의견을 반영한 산업군 특화 성격을 갖추고, 실제 현장에서 AI가 어떻게 신호를 학습하고 발전할지를 고민했다.</p>
     <p>퍼소나에 감정 표상을 누적시키는 방법으로는 퍼소나별 피드백 루프를 제안했다. 사고가 나면 외부 피드백을 받고, 감정 표상으로 결과를 수용하고, 퍼소나의 기질이 반응해 발전하는 후속행동으로 이어진다.</p>
     <div class="vis"><div class="ring" id="ring"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="none" stroke="#460E21" stroke-width=".3" stroke-dasharray="1.5 1.5"/></svg><div class="rot" id="ringRot"></div><div class="c">↺ 퍼소나별<br>피드백 루프<small>산업군의 리스크 레벨에 따라 다른 퍼소나를 적용</small></div></div></div>
-    <div class="ph b" style="height:480px"><b>UI</b>산업군별 AI 퍼소나 카드 시안 (3종 나란히)</div>
-    <div class="callout"><h4>한계</h4><ul><li>사안이 너무 무거워 잘 와닿지 않을 수 있었다.</li><li>복구 불가능한 영역이라 처벌 자체가 의미 없다는 회의감이 들었다.</li><li>‘AI를 처벌한다’는 것 자체가 공감되지 않았다. 사용자들은 대체로 AI가 부정적 감정을 흉내 낼 뿐 실제로 내재화하는 것은 불가능하다고 보았다.</li></ul></div>
+    <details class="lim"><summary>한계</summary><ul><li>사안이 너무 무거워 잘 와닿지 않을 수 있었다.</li><li>복구 불가능한 영역이라 처벌 자체가 의미 없다는 회의감이 들었다.</li><li>‘AI를 처벌한다’는 것 자체가 공감되지 않았다. 사용자들은 대체로 AI가 부정적 감정을 흉내 낼 뿐 실제로 내재화하는 것은 불가능하다고 보았다.</li></ul></details>
   </div>
 
   <div class="sub"><h3>개인 에이전트 AI의 사후 책임에 대한 신뢰 회복<small>개인 에이전트로써의 사후 책임</small></h3>
     <p>회복의 가능성이 더 높은 개인 단위 에이전트의 사후 책임으로 방향을 틀었다. AI 사고의 피해 당사자도 개인일 것이라 보았는데, 이들이 구제받거나 시스템의 피드백을 받는 일은 잘 이뤄지지 않고 있었다. 사용자 입장을 반영한 수습과 변화로 이어져야 한다는 것이 결론이었다.</p>
     <p>AI가 해주는 일이 늘어나는데, 사고를 치면 그 다음은 누가 어떻게 수습하는가를 물었다. 규범은 크게 사전 규제와 사후 책임으로 작동해 왔고, AI는 사전 규제 논의(EU AI Act 등)는 활발하지만 사후 책임에는 공백이 있다고 보았다.</p>
     <p>사과는 해도 실제 구제와 개혁까지 가는 경우는 적었다. 도덕적 복구의 핵심은 신뢰 회복이라고 보고, 책임 확인 · 도덕적 제스처 · 재신뢰 구축 · 상호 존중의 틀을 인터랙션 목표로 삼았다. 사과 → 수습 → 피드백이 순환하는 AI 사후수습 인터랙션과 네 단계 워크숍을 설계했다.</p>
-    <div class="vis bars io"><h4 style="font:700 20px/1.5 var(--kr)">AI 사고 1060건 분석: 사고 이후의 대응 비율</h4>
-      <div><span>인정</span><i><b style="--w:54%"></b></i><span>54%</span></div><div><span>귀책</span><i><b style="--w:47%"></b></i><span>47%</span></div><div><span>구제</span><i><b style="--w:15%;background:var(--pb)"></b></i><span>15%</span></div><div><span>개혁</span><i><b style="--w:28%;background:var(--pb)"></b></i><span>28%</span></div>
-      <p class="cap">출처: Xiao et al., What Comes After Harm?, arXiv, 2026 (팀 슬라이드 기록, 원문 미대조)</p></div>
-    <div class="two"><div class="ph b" style="height:400px"><b>UI</b>사과문 인터랙션 화면 시안</div><div class="ph" style="height:400px"><b>PHOTO</b>수습 액션 카드 실물</div></div>
-    <div class="callout"><h4>한계</h4><ul><li>‘책임’이라는 단어가 너무 무겁게 들렸다. 책임은 도덕적 맥락인데, 개인과 에이전트 사이의 신뢰 회복과는 거리감이 있었다.</li><li>완결성 있는 프로덕트는 제안할 수 있어도, 생각을 유발하는 도발적인 디자인이 필요한 전시와는 성격이 달랐다. 실용적인 쪽으로 가다 보니 재미가 없었다.</li><li>수습·피드백 루프는 회복적 방향을 제안하지만, 현재의 AI가 할 수 없는 일인지 의문이 남았다.</li><li>기술에 초점을 두다 보니 사용자가 개입할 영역이 잘 보이지 않았고, 피드백 루프는 UX 디자이너보다 공학의 영역에 가깝게 느껴졌다.</li></ul></div>
+    
+    <details class="lim"><summary>한계</summary><ul><li>‘책임’이라는 단어가 너무 무겁게 들렸다. 책임은 도덕적 맥락인데, 개인과 에이전트 사이의 신뢰 회복과는 거리감이 있었다.</li><li>완결성 있는 프로덕트는 제안할 수 있어도, 생각을 유발하는 도발적인 디자인이 필요한 전시와는 성격이 달랐다. 실용적인 쪽으로 가다 보니 재미가 없었다.</li><li>수습·피드백 루프는 회복적 방향을 제안하지만, 현재의 AI가 할 수 없는 일인지 의문이 남았다.</li><li>기술에 초점을 두다 보니 사용자가 개입할 영역이 잘 보이지 않았고, 피드백 루프는 UX 디자이너보다 공학의 영역에 가깝게 느껴졌다.</li></ul></details>
   </div>
 
   <div class="sub"><h3>AI가 책임을 질 수 있는가?<small>책임 가능성에 먼저 주목</small></h3>

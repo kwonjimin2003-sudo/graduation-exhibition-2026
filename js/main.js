@@ -16,7 +16,7 @@ $('#pile').innerHTML=NEWS.map(([k,ar,cap,dx,dy,r],i)=>`<article class="np2" data
 if($('#core'))$('#core').insertAdjacentHTML('beforeend',[['사고 현장 기록 사진','g','a'],['배달 로봇 디테일','w','b'],['고개 숙인 운영자','','c'],['관제 화면 로그','g','d'],['기자회견 장면','w','e']].map(([c,t,k],i)=>`<figure class="ci ${k}" data-d="${[.6,1.25,.9,1.4,.7][i]}" data-r="${[-9,11,7,-13,5][i]}"><div class="ph ${t}"><b>IMAGE</b>${c}</div></figure>`).join(''));
 // horizontal attempts rail
 const TL=[['출발','시드 발굴','AI는 결과를 수용할 수 없어 처벌이 불가능하다','','형광펜 친 논문 페이지'],['한계','공적인 AI 시스템','사안이 무겁고, AI를 처벌한다는 말이 와닿지 않음','b','산업군별 퍼소나 시안'],['한계','개인 에이전트 사후수습','‘책임’이 무겁게 들리고, 실용적이라 전시와 안 맞음','','사과문 인터랙션 시안'],['깨달음','AI가 책임을 질 수 있는가?','‘AI가 질 수 있다’는 전제부터 관객이 갸우뚱','w','근본 질문 — 화이트보드 메모'],['다음','필드 리서치','책임을 질 수 없다 vs 있다, 의견 수합','g','1차 워크숍 현장']];
-$('#rail').innerHTML=TL.map(([k,t,d,c,img],i)=>`<article class="card${k==='깨달음'?' acc':''}"><div class="ph ${c}"><b>IMAGE</b>${img}</div><span class="k">${String(i+1).padStart(2,'0')} · ${k}</span><h4>${t}</h4><p>${d}</p></article>`).join('');
+$('#hzDots').innerHTML=TL.map(()=>'<i></i>').join('');$('#rail').innerHTML=TL.map(([k,t,d,c,img],i)=>`<article class="card${k==='깨달음'?' acc':''}"><div class="ph ${c}"><b>IMAGE</b>${img}</div><span class="k">${String(i+1).padStart(2,'0')} · ${k}</span><h4>${t}</h4><p>${d}</p></article>`).join('');
 // ring
 const RING=[['사고 발생',''],['외부 피드백',''],['감정 표상에 의한 결과 수용','acc'],['퍼소나의 기질 반응',''],['발전하는 후속행동','']];
 $('#ringRot').innerHTML=RING.map(([t,c],i)=>{const a=-90+i*72;const x=50+40*Math.cos(a*Math.PI/180),y=50+40*Math.sin(a*Math.PI/180);return `<div class="${c}" data-a="${a}" style="left:${x}%;top:${y}%">${t}</div>`}).join('');
@@ -127,7 +127,7 @@ function onScroll(){
     const f=fb.getBoundingClientRect();const fp=cl((vh-f.top)/(vh+f.height));fbin.style.transform=`translateY(${(fp-.5)*-14}%)`;
   }else if(v==='research'){
     // year (scroll)
-    {const yw=$('#yearwrap');const r=yw.getBoundingClientRect();const yp=cl((vh*.18-r.top)/(r.height-vh*.7));$('#yFill').style.width=(yp*100)+'%';$('#yKnob').style.left=(yp*100)+'%';const f=yp>.5;$('#yNow').classList.toggle('on',!f);$('#yFut').classList.toggle('on',f);$('#tNow').classList.toggle('off',f);$('#tFut').classList.toggle('off',!f)}
+    {const yw=$('#yearwrap');const r=yw.getBoundingClientRect();const yp=cl((vh*.18-r.top)/(r.height-vh*.7));const e=ease(cl((yp-.3)/.4));const n=2026+9*e;const ones=6+9*e,tens=2+cl(n-2029);$('#odO').style.transform=`translateY(${-(15-ones)}em)`;$('#odT').style.transform=`translateY(${-(3-tens)}em)`;const f=e>.5;yw.classList.toggle('fut',f);$('#yLabel').textContent=f?'2035':'2026';$('#tNow').classList.toggle('off',f);$('#tFut').classList.toggle('off',!f)}
     // R2 grow
     
     // crumple track
@@ -146,7 +146,7 @@ function onScroll(){
        f.style.opacity=cl(e*1.8);f.style.transform=`translate(${-dx*(1-e)+coreM[0]*d*18}px,${-dy*(1-e)+(.5-cp)*d*180+coreM[1]*d*14}px) rotate(${rt*(1-e)}deg) scale(${.45+.55*e})`});
      $('#core h2').style.transform=`translate(-50%,-50%) scale(${1.08-.08*e})`}}
     // horizontal rail
-    const hp=prog(hz);const max=rail.scrollWidth-W+parseFloat(getComputedStyle(rail).paddingLeft)*0+80;rail.style.transform=`translateX(${-hp*Math.max(0,max)}px)`;$('#hzBar').style.width=(hp*100)+'%';
+    const hp=prog(hz);const max=rail.scrollWidth-W+parseFloat(getComputedStyle(rail).paddingLeft)*0+80;rail.style.transform=`translateX(${-hp*Math.max(0,max)}px)`;{const ds=$$('#hzDots i');const k=Math.round(hp*(ds.length-1));ds.forEach((d,i)=>d.classList.toggle('on',i===k))}
     // ring rotation
     const rr=$('#ring').getBoundingClientRect();const rot=((vh-rr.top)/(vh+rr.height))*140;ringRot.style.transform=`rotate(${rot}deg)`;ringRot.querySelectorAll('div').forEach(d=>d.style.transform=`rotate(${-rot}deg)`);
     // TOC
