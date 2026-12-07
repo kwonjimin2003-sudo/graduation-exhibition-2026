@@ -971,3 +971,25 @@ body.home-top .hd::before{opacity:0}
 .lim summary::after{content:"+";font:400 24px/1 var(--en);transition:transform .25s}
 .lim[open] summary::after{transform:rotate(45deg)}
 .lim ul{padding:0 0 20px}.lim li{list-style:none;padding-left:18px;position:relative;margin-top:8px;font:500 17px/1.8 var(--kr)}.lim li::before{content:"·";position:absolute;left:2px;color:var(--burg)}
+/* ===== Speculative · Figma 05:24 ===== */
+#v-research .ch.spec{padding:60px 80px 140px 340px!important}
+.spec .sp-h{padding-top:80px;border-bottom:1px solid var(--iv);padding-bottom:20px;margin-bottom:80px}
+.spec .sp-h h2{font:400 48px/62px var(--en);letter-spacing:-.03em;color:#D5EDF1}
+#v-research .ch.spec .blk{grid-template-columns:287px minmax(0,673px)!important;gap:0 60px!important;margin:0!important;padding:0!important;border:0}
+#v-research .ch.spec .blk>h3{font:700 36px/1.45 var(--kr)!important;letter-spacing:-.03em;color:var(--iv)!important}
+#v-research .ch.spec .bd p{font:500 24px/1.6 var(--kr)!important;letter-spacing:-.02em;color:var(--iv)!important}
+.spec .yearwrap{margin-top:80px;height:180vh}
+.spec .yearwrap .year{position:sticky;top:20vh;padding:48px!important}
+.odo{font-size:160px!important;line-height:1!important;letter-spacing:-.02em}
+.spec .year .txt{margin-top:24px!important}
+.spec .year .txt>div b{font:600 28px/1.45 var(--kr)!important}
+.spec .year .txt>div p{font:400 20px/1.5 var(--kr)!important;color:var(--iv)!important;margin-top:8px}
+.spec .yearwrap.fut .txt b{color:#D5EDF1!important}
+.spec .sp-v{margin-top:120px}
+.spec .sp-v .k{font:700 32px/1.5 var(--kr);letter-spacing:-.02em;color:#D5EDF1}
+.spec .sp-v .m{margin-top:12px;font:600 40px/1.5 var(--kr);letter-spacing:-.02em;color:var(--iv)}
+.spec .unq{margin-top:120px!important}
+.spec .unq summary{font:500 16px/1.5 var(--kr)!important;color:rgba(250,244,239,.7)!important}
+@media(max-width:1100px){#v-research .ch.spec{padding:40px 40px 100px!important}#v-research .ch.spec .blk{grid-template-columns:1fr!important;gap:20px!important}.odo{font-size:clamp(80px,16vw,160px)!important}.spec .sp-v .k{font-size:clamp(20px,3vw,32px)}.spec .sp-v .m{font-size:clamp(24px,4vw,40px)}.spec .sp-v br{display:none}#v-research .ch.spec .blk>h3{font-size:clamp(24px,3.4vw,36px)!important}#v-research .ch.spec .bd p{font-size:clamp(17px,2.3vw,24px)!important}}
+#v-research .ch.dark.spec .blk .bd p{font:500 24px/1.6 var(--kr)!important;letter-spacing:-.02em;color:var(--iv)!important}
+@media(max-width:1100px){#v-research .ch.dark.spec .blk .bd p{font-size:clamp(17px,2.3vw,24px)!important}}
