@@ -587,3 +587,13 @@ body.home-top .hd::before{opacity:0}
   .hd-ps{margin-top:32px}.hd-ps p{opacity:.22}.hd-ps p+p{margin-top:36px}
 }
 .hd-stk .simg .ph{display:block}.hd-stk .simg .hm-img{width:100%}
+/* Figma update 12/08 */
+.hd-ps p{opacity:.3}
+.hs-35{position:relative;padding:0}
+.hs-35 .hs-idx{position:absolute;top:120px;left:0;right:0;z-index:3}
+.hs-35 .fb{height:min(900px,62.5vw);margin-top:0}
+.hs-35 .fb .sh{top:0;height:100%;background:linear-gradient(rgba(69,13,33,0),rgba(69,13,33,1) 82%)}
+.h35-t{bottom:58px;z-index:2}
+.hs-gs{padding:200px 0 160px}
+@media(max-width:1100px){.hs-35 .hs-idx{top:72px}.hs-35 .fb{height:max(62.5vw,560px)}.hs-gs{padding:120px 0}}
+.h35-t h2{position:static;left:auto;right:auto;bottom:auto;max-width:none}
