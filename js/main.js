@@ -108,7 +108,7 @@ function onScroll(){
     // quote
     const q=qimg.getBoundingClientRect();const qp=ease(cl((vh-q.top)/(vh*.75)));const ins=50*(1-qp);qimg.style.clipPath=`inset(0 ${ins}% 0 ${ins}%)`;
     let best=0,bd=1e9;ps.forEach((el,i)=>{const b=el.getBoundingClientRect();const d=Math.abs(b.top+b.height/2-vh*.5);if(d<bd){bd=d;best=i}});
-    ps.forEach((el,i)=>el.classList.toggle('on',i===best));simgs.forEach((el,i)=>el.classList.toggle('on',simgs.length===1||i===best));
+    ps.forEach((el,i)=>el.classList.toggle('on',i===best));simgs.forEach((el,i)=>el.classList.toggle('on',simgs.length===1||i===best));{const sn=$('#snum b');if(sn)sn.textContent=String(best+1).padStart(2,'0')}
     {const d=dfull.getBoundingClientRect();const dp=cl((vh-d.top)/vh),dq=cl(-d.top/d.height);dfullIn.style.transform=`scale(${1.08-.08*ease(dp)})`;dfullIn.style.filter=`brightness(${1-.45*dq})`}
     const f=fb.getBoundingClientRect();const fp=cl((vh-f.top)/(vh+f.height));fbin.style.transform=`translateY(${(fp-.5)*-14}%)`;
   }else if(v==='research'){
