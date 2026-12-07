@@ -739,3 +739,11 @@ body.home-top .hd::before{opacity:0}
 .hs-gs .strip figure,.hs-gs .strip figure.rise{opacity:1!important;transform:none!important;transition:none!important}
 .hs-gs .strip .hm-img,.strip figure:hover .ph{transform:none!important;transition:none}
 @media(min-width:861px){.hd-ps p~p{margin-top:28px!important}}
+/* Background section back on ivory (same as the intro above) */
+.bgsec{background:var(--iv)!important;color:var(--wine)}
+.bgsec .gph,.bgsec .loops{background:none!important}
+.bgsec .gph .cap{color:var(--mu)!important}
+.concepts{border-left-color:rgba(70,14,33,.25)!important}
+.concepts .c-head{color:var(--mu)!important}.concepts .c-head span{color:var(--burg)!important}
+.blk.cpt>h3 em,.bgsec .blk>h3 small{color:var(--burg)!important}
+#v-research .bgsec .blk.cpt .bd p{color:var(--wine)!important}
