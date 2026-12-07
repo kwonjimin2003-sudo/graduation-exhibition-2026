@@ -14,7 +14,7 @@ $('#pile').innerHTML=NEWS.map(([k,m,h,y,dx,dy,r],i)=>`<article class="np2" data-
 // HITL
 $('#loops').innerHTML=[['in','In the loop','사람이 승인한다'],['on','On the loop','사람이 지켜본다'],['out','Out of the loop','사람이 개입할 수 없다']].map(([m,e,k])=>`<div class="lp ${m}"><svg viewBox="0 0 160 120" aria-hidden="true"><circle cx="80" cy="60" r="36" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="1.5"/><circle class="run" cx="80" cy="60" r="36" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="40 186.2" stroke-linecap="round"/><text x="80" y="65" text-anchor="middle" font-size="15" fill="#fff">AI</text><g class="orb"><circle class="dot" cx="80" cy="${m==='in'?24:m==='on'?10:60}" r="7" fill="#FF4D7A"/></g></svg><b>${e}</b><span>${k}</span></div>`).join('');
 // core title + 5 images
-$('#core').insertAdjacentHTML('beforeend',[['사고 현장 기록 사진','g','a'],['배달 로봇 디테일','w','b'],['고개 숙인 운영자','','c'],['관제 화면 로그','g','d'],['기자회견 장면','w','e']].map(([c,t,k],i)=>`<figure class="ci ${k}" style="--i:${i}"><div class="ph ${t}"><b>IMAGE</b>${c}</div></figure>`).join(''));
+$('#core').insertAdjacentHTML('beforeend',[['사고 현장 기록 사진','g','a'],['배달 로봇 디테일','w','b'],['고개 숙인 운영자','','c'],['관제 화면 로그','g','d'],['기자회견 장면','w','e']].map(([c,t,k],i)=>`<figure class="ci ${k}" data-d="${[.6,1.25,.9,1.4,.7][i]}" data-r="${[-9,11,7,-13,5][i]}"><div class="ph ${t}"><b>IMAGE</b>${c}</div></figure>`).join(''));
 // horizontal attempts rail
 const TL=[['출발','시드 발굴','AI는 결과를 수용할 수 없어 처벌이 불가능하다','','형광펜 친 논문 페이지'],['한계','공적인 AI 시스템','사안이 무겁고, AI를 처벌한다는 말이 와닿지 않음','b','산업군별 퍼소나 시안'],['한계','개인 에이전트 사후수습','‘책임’이 무겁게 들리고, 실용적이라 전시와 안 맞음','','사과문 인터랙션 시안'],['깨달음','AI가 책임을 질 수 있는가?','‘AI가 질 수 있다’는 전제부터 관객이 갸우뚱','w','근본 질문 — 화이트보드 메모'],['다음','필드 리서치','책임을 질 수 없다 vs 있다, 의견 수합','g','1차 워크숍 현장']];
 $('#rail').innerHTML=TL.map(([k,t,d,c,img],i)=>`<article class="card${k==='깨달음'?' acc':''}"><div class="ph ${c}"><b>IMAGE</b>${img}</div><span class="k">${String(i+1).padStart(2,'0')} · ${k}</span><h4>${t}</h4><p>${d}</p></article>`).join('');
@@ -61,7 +61,7 @@ $('#tog').addEventListener('click',e=>{const on=document.body.classList.toggle('
 function typeQuotes(){const ps=$$('#quotes p');let qi=0;const next=()=>{if(qi>=ps.length){$('#verdict').classList.add('on');return}const p=ps[qi],t=p.dataset.t;let i=0;p.innerHTML='<span class="cur"></span>';const tick=()=>{i++;p.innerHTML=esc(t.slice(0,i))+'<span class="cur"></span>';if(i<t.length)setTimeout(tick,reduce?0:55);else{p.innerHTML=esc(t);qi++;setTimeout(next,350)}};tick()};next()}
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target;t.classList.add('in-view');io.unobserve(t);
   if(t.id==='quotes')typeQuotes()}),{threshold:.25});
-$$('.rise,.io,#fb35,.blur,.wipe,#quotes,#np,#core').forEach(el=>io.observe(el));
+$$('.rise,.io,#fb35,.blur,.wipe,#quotes,#np').forEach(el=>io.observe(el));
 // language toggle
 $$('.hd .lang button').forEach(b=>b.addEventListener('click',()=>{$$('.hd .lang button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});if(b.dataset.lang==='en'){const t=$('#toast');t.textContent='영문 페이지는 준비 중이에요';t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>{t.classList.remove('on');t.textContent='PLAY!는 게임 페이지가 준비되면 연결돼요'},1800)}}));
 // archive
@@ -69,8 +69,6 @@ const strip=$('#strip');$('#aPrev').onclick=()=>strip.scrollBy({left:-380,behavi
 let dragX=null,sl=0;strip.addEventListener('pointerdown',e=>{dragX=e.clientX;sl=strip.scrollLeft;strip.style.scrollSnapType='none'});addEventListener('pointerup',()=>{if(dragX!==null){dragX=null;strip.style.scrollSnapType=''}});strip.addEventListener('pointermove',e=>{if(dragX!==null)strip.scrollLeft=sl-(e.clientX-dragX)});
 
 // compare
-const cmp=$('#cmp');const setCmp=x=>{const r=cmp.getBoundingClientRect();const p=cl((x-r.left)/r.width,.05,.95)*100;$('#cmpYes').style.clipPath=`inset(0 0 0 ${p}%)`;$('#cmpH').style.left=p+'%'};
-let cdrag=false;cmp.addEventListener('pointerdown',e=>{cdrag=true;cmp.setPointerCapture(e.pointerId);setCmp(e.clientX)});cmp.addEventListener('pointermove',e=>{if(cdrag)setCmp(e.clientX)});cmp.addEventListener('pointerup',()=>cdrag=false);
 // TOC
 const secs=$$('#v-research [data-sec]');const toc=$('#toc');
 toc.innerHTML=secs.map((s,i)=>`<li><a href="#research" data-i="${i}"><span>${s.dataset.n}</span>${s.dataset.sec}</a></li>`).join('');
@@ -90,7 +88,8 @@ const hero=$('#hero'),big=$('#bigLogo'),shade=$('#shade'),hdLogo=$('.hd .lg');
 function logoRect(){let el=hdLogo,x=0,y=0;while(el&&!el.classList.contains('hd')){x+=el.offsetLeft;y+=el.offsetTop;el=el.offsetParent}return {left:x,top:y,width:hdLogo.offsetWidth,height:hdLogo.offsetHeight}}
 const qimg=$('#qimg'),dfull=$('#dfull'),dfullIn=$('#dfullIn'),ps=$$('#declPs p'),simgs=$$('#simg .ph'),fbin=$('#fb35in'),fb=$('#fb35');
 const gph=$('#gph'),grow=$('#grow'),growImg=$('#growImg'),track=$('#track'),trBall=$('#trBall'),trFill=$('#trFill'),split=$('#split'),hz=$('#hz'),rail=$('#rail'),ringRot=$('#ringRot');
-const hdEl=$('.hd');
+const hdEl=$('.hd');let coreM=[0,0];
+$('#core').addEventListener('pointermove',e=>{const r=e.currentTarget.getBoundingClientRect();coreM=[(e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1];requestAnimationFrame(onScroll)});$('#core').addEventListener('pointerleave',()=>{coreM=[0,0];requestAnimationFrame(onScroll)});
 function bgDark(el){while(el&&el!==document.documentElement){if(el.classList&&el.classList.contains('ph'))return true;const c=getComputedStyle(el).backgroundColor;const m=c.match(/[\d.]+/g);if(m&&(m.length<4||+m[3]>.5)){const [r,g,b]=m.map(Number);return (r*299+g*587+b*114)/1000<140}el=el.parentElement}return false}
 function hdTone(){const y=hdEl.offsetHeight/2;hdEl.style.visibility='hidden';const pts=[innerWidth*.08,innerWidth*.5,innerWidth*.9].map(x=>document.elementFromPoint(x,y));hdEl.style.visibility='';const d=pts.filter(bgDark).length>=2;hdEl.classList.toggle('on-light',!d)}
 function onScroll(){
@@ -121,8 +120,14 @@ function onScroll(){
     {const g=gph.getBoundingClientRect();const gp=cl((vh*.85-g.top)/(vh*.55));$('#gAi').style.strokeDashoffset=1-gp;$('#gCt').style.strokeDashoffset=1-gp;$('#gClipR').setAttribute('width',40+650*gp);
      $('#gX').style.transform=`scale(${gp>.6?1:0})`;$('#gL1').style.opacity=cl((gp-.85)/.15);$('#gL2').style.opacity=cl((gp-.85)/.15);$('#gL3').style.opacity=cl((gp-.25)/.2)}
     // split
-    const sp=split.getBoundingClientRect();const spp=ease(cl((vh*.8-sp.top)/(vh*.6)));const off=spp*18;
-    $('#spL').style.width=(50-off)+'%';$('#spR').style.width=(50-off)+'%';$('#spM').style.opacity=spp;
+    if(W>860){const sp=split.getBoundingClientRect();const spp=ease(cl((vh*.8-sp.top)/(vh*.6)));const off=spp*18;
+    $('#spL').style.width=(50-off)+'%';$('#spR').style.width=(50-off)+'%';$('#spM').style.opacity=spp}else{$('#spL').style.width=$('#spR').style.width='';$('#spM').style.opacity=1}
+    // core: images burst out from behind the title, then drift by depth
+    {const co=$('#core'),r=co.getBoundingClientRect();const cp=cl((vh-r.top)/(vh+r.height));const e=ease(cl((cp-.12)/.4));
+     const cx=co.offsetWidth/2,cy=co.offsetHeight/2;
+     $$('#core .ci').forEach(f=>{const d=+f.dataset.d,rt=+f.dataset.r;const dx=f.offsetLeft+f.offsetWidth/2-cx,dy=f.offsetTop+f.offsetHeight/2-cy;
+       f.style.opacity=cl(e*1.8);f.style.transform=`translate(${-dx*(1-e)+coreM[0]*d*18}px,${-dy*(1-e)+(.5-cp)*d*180+coreM[1]*d*14}px) rotate(${rt*(1-e)}deg) scale(${.45+.55*e})`});
+     $('#core h2').style.transform=`translate(-50%,-50%) scale(${1.08-.08*e})`}
     // horizontal rail
     const hp=prog(hz);const max=rail.scrollWidth-W+parseFloat(getComputedStyle(rail).paddingLeft)*0+80;rail.style.transform=`translateX(${-hp*Math.max(0,max)}px)`;$('#hzBar').style.width=(hp*100)+'%';
     // ring rotation
