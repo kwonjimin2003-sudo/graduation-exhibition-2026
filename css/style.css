@@ -747,3 +747,66 @@ body.home-top .hd::before{opacity:0}
 .concepts .c-head{color:var(--mu)!important}.concepts .c-head span{color:var(--burg)!important}
 .blk.cpt>h3 em,.bgsec .blk>h3 small{color:var(--burg)!important}
 #v-research .bgsec .blk.cpt .bd p{color:var(--wine)!important}
+/* ===== RESEARCH — Figma type & spacing system (12/08 04:13) =====
+   content column x340 · w1020 · right 80 | section title 48 PP Frama | block: rule → 120 → head
+   head: title 200 (36 Bold) + 60 + body 760 (28 Medium/1.6) | head → figure 80 | sub-level: 36 SemiBold + EN 17, body 24 */
+@media(min-width:1101px){
+  #v-research{--side:340px}
+  #v-research .rt{display:flex!important;flex-direction:column;gap:48px;padding:120px 80px 90px 340px}
+  #v-research .ch,#v-research .att,#v-research .refs-sec{padding:0 80px 140px 340px!important;border-top:0!important}
+}
+#v-research .rt h1{font:400 48px/1.12 var(--en)!important;letter-spacing:-.03em!important;color:var(--wine)}
+#v-research .rt>div{max-width:1020px}
+#v-research .rt h2{font:600 28px/1.5 var(--kr)!important;letter-spacing:-.011em;margin:0 0 12px!important}
+#v-research .rt p{font:500 28px/1.6 var(--kr)!important;letter-spacing:-.011em}
+/* section titles become the same large English title */
+#v-research .ch>.lab,#v-research .att>.lab{display:block;font:400 48px/1.12 var(--en)!important;letter-spacing:-.03em!important;color:var(--wine)!important;margin:0 0 90px!important;padding-top:120px;text-align:left!important}
+#v-research .ch.blue>.lab{padding-top:120px}
+/* blocks: thin rule on top, 120 down to the head */
+#v-research .blk{grid-template-columns:200px minmax(0,1fr)!important;gap:0 60px!important;border-top:1px solid rgba(70,14,33,.55);padding-top:120px;margin:0 0 0!important}
+#v-research .blk+.blk,#v-research .blk+.cpts{margin-top:100px!important}
+#v-research .bgsec{padding-top:0!important}
+#v-research .blk>h3{font:700 36px/1.45 var(--kr)!important;letter-spacing:-.03em!important;color:var(--wine)}
+#v-research .blk>h3 small{font:400 17px/1.4 var(--en)!important;color:rgba(70,14,33,.6)!important;margin-top:8px}
+#v-research .blk .bd{max-width:760px}
+#v-research .blk .bd p{font:500 28px/1.6 var(--kr)!important;letter-spacing:-.02em!important;color:var(--wine)}
+#v-research .blk .bd p+p{margin-top:32px}
+#v-research .blk>.wide{grid-column:1/-1;margin-top:80px!important}
+#v-research .blk>.wide+.wide{margin-top:60px!important}
+#v-research .cap{font:500 16px/1.6 var(--kr)!important;color:var(--mu)!important;margin-top:16px}
+/* graph as in Figma: 1020 × 350, no caption */
+#v-research .bgsec .gph svg{aspect-ratio:1020/350!important}
+#v-research .bgsec .gph svg text{font-size:13px}
+/* concepts: two columns 480 + 60, no boxes */
+.cpts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 60px;margin-top:100px}
+.cpt h3{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;font:600 36px/1.45 var(--kr);letter-spacing:-.02em;color:var(--wine)}
+.cpt h3 small{font:400 17px/1.4 var(--en);letter-spacing:-.02em;color:rgba(70,14,33,.6)}
+.cpt p{margin-top:16px;font:500 24px/1.6 var(--kr)!important;letter-spacing:-.02em;color:var(--wine)}
+/* attempts sub-sections use the sub-level scale */
+#v-research .att .sub{margin-top:0;border-top:1px solid rgba(70,14,33,.55);padding-top:120px}
+#v-research .att .sub+.sub,#v-research .att .hz+.sub{margin-top:100px}
+#v-research .att .sub>h3{font:600 36px/1.45 var(--kr)!important;letter-spacing:-.02em!important;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+#v-research .att .sub>h3 small{display:inline!important;font:500 17px/1.4 var(--kr)!important;color:rgba(70,14,33,.6)!important;margin:0!important}
+#v-research .att .sub>p{max-width:1020px;font:500 24px/1.6 var(--kr)!important;letter-spacing:-.02em!important}
+#v-research .att .sub>*+*{margin-top:24px}
+#v-research .att .sub>.vis,#v-research .att .sub>.ph,#v-research .att .sub>.ins,#v-research .att .sub>.callout,#v-research .att .sub>.hyp,#v-research .att .sub>.cases-q{margin-top:80px!important}
+#v-research .att .sub>.cases-q+.cases{margin-top:24px!important}
+#v-research .hz .hdr p:first-child{font:600 36px/1.45 var(--kr)!important;letter-spacing:-.02em}
+/* sub-level h4 inside blocks */
+#v-research .wide>h4{font:600 24px/1.5 var(--kr)!important;letter-spacing:-.02em;margin-bottom:24px}
+#v-research .claims p{font:500 24px/1.6 var(--kr)!important}
+@media(max-width:1100px){
+  #v-research .ch,#v-research .att{padding:0 40px 100px!important}
+  #v-research .rt{padding:80px 40px 60px!important;display:flex!important;flex-direction:column;gap:32px}
+  #v-research .ch>.lab,#v-research .att>.lab{font-size:36px!important;padding-top:80px;margin-bottom:48px!important}
+  #v-research .blk{grid-template-columns:1fr!important;gap:20px!important;padding-top:56px}
+  #v-research .blk>h3,.cpt h3,#v-research .att .sub>h3{font-size:clamp(24px,3.4vw,36px)!important}
+  #v-research .blk .bd p,#v-research .rt p,#v-research .rt h2{font-size:clamp(18px,2.6vw,28px)!important}
+  .cpt p,#v-research .att .sub>p{font-size:clamp(17px,2.3vw,24px)!important}
+  .cpts{grid-template-columns:1fr;margin-top:56px}
+  #v-research .blk>.wide{margin-top:48px!important}
+  #v-research .att .sub{padding-top:56px}
+}
+#v-research .ch.dark>.lab,#v-research .ch.dark .blk>h3{color:var(--iv)!important;font-weight:500!important}
+#v-research .ch.dark .blk{border-top-color:rgba(250,244,239,.4)}
+#v-research .ch.dark .blk .bd p{color:var(--iv)}
