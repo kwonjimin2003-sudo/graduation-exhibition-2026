@@ -1050,3 +1050,12 @@ body.home-top .hd::before{opacity:0}
 .rpt dl>div:first-child .hl{transition-delay:.35s}.rpt dl>div+div .hl{transition-delay:.7s}.rpt .end .hl{transition-delay:1.05s}
 .rpt .pq{margin-top:24px!important}
 @media(max-width:860px){.rpt dl>div{grid-template-columns:1fr;gap:2px}.rpt .lead,.rpt .end,.rpt dd{font-size:17px!important}.rpt .sheet{padding:28px 22px!important}}
+/* attempts as a real table */
+.rtb{width:100%;border-collapse:collapse;margin:28px 0;font:500 17px/1.6 var(--kr);letter-spacing:-.02em;color:var(--wine)}
+.rtb thead th{font:600 13px/1.4 var(--kr);color:var(--mu);text-align:left;padding:0 16px 10px 0;border-bottom:1.5px solid var(--wine)}
+.rtb tbody th,.rtb td{text-align:left;vertical-align:top;padding:16px 16px 16px 0;border-bottom:1px solid rgba(70,14,33,.14)}
+.rtb tbody th{font:600 17px/1.6 var(--kr);color:var(--burg);width:30%}
+.rtb td:nth-child(2){width:30%;color:var(--mu)}
+.rtb td:last-child{padding-right:0}
+.rpt .rtb tr:first-child .hl{transition-delay:.35s}.rpt .rtb tr+tr .hl{transition-delay:.7s}
+@media(max-width:860px){.rtb,.rtb tbody,.rtb tr{display:block}.rtb thead{display:none}.rtb tbody th,.rtb td{display:block;width:auto!important;border:0;padding:2px 0}.rtb tr{padding:14px 0;border-bottom:1px solid rgba(70,14,33,.14)}}
