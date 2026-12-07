@@ -993,3 +993,4 @@ body.home-top .hd::before{opacity:0}
 @media(max-width:1100px){#v-research .ch.spec{padding:40px 40px 100px!important}#v-research .ch.spec .blk{grid-template-columns:1fr!important;gap:20px!important}.odo{font-size:clamp(80px,16vw,160px)!important}.spec .sp-v .k{font-size:clamp(20px,3vw,32px)}.spec .sp-v .m{font-size:clamp(24px,4vw,40px)}.spec .sp-v br{display:none}#v-research .ch.spec .blk>h3{font-size:clamp(24px,3.4vw,36px)!important}#v-research .ch.spec .bd p{font-size:clamp(17px,2.3vw,24px)!important}}
 #v-research .ch.dark.spec .blk .bd p{font:500 24px/1.6 var(--kr)!important;letter-spacing:-.02em;color:var(--iv)!important}
 @media(max-width:1100px){#v-research .ch.dark.spec .blk .bd p{font-size:clamp(17px,2.3vw,24px)!important}}
+#gFill{transition:opacity .2s}

@@ -133,8 +133,8 @@ function onScroll(){
     // crumple track
     if(track){const t=track.getBoundingClientRect();const tp=cl((vh*.85-t.top)/(vh*.6));trBall.style.left=(tp*100)+'%';trFill.style.width=(tp*100)+'%';$('#trEnd').classList.toggle('hit',tp>.97);}
     // graph grows with scroll
-    {const g=gph.getBoundingClientRect();const gp=cl((vh*.85-g.top)/(vh*.55));$('#gClipR').setAttribute('width',1020*gp);
-     $('#gX').style.transform=`scale(${gp>.6?1:0})`;$('#gL1').style.opacity=cl((gp-.85)/.15);$('#gL2').style.opacity=cl((gp-.85)/.15);$('#gL3').style.opacity=cl((gp-.25)/.2)}
+    {const g=gph.getBoundingClientRect();const gp=cl((vh*.9-g.top)/(vh*.6));const a=ease(cl(gp/.6)),f=cl((gp-.6)/.25);$('#gAi').style.strokeDashoffset=1-a;$('#gCtM').style.strokeDashoffset=1-a;$('#gFill').style.opacity=f;
+     $('#gX').style.transform=`scale(${a>.62?1:0})`;$('#gL1').style.opacity=cl((gp-.7)/.2);$('#gL2').style.opacity=cl((gp-.7)/.2);$('#gL3').style.opacity=cl((gp-.8)/.2)}
     // AI ≠ 인간: panels start together, part to the Figma layout as you scroll
     {const sp=$('#split');if(sp){const r=sp.getBoundingClientRect();const p=W>860?ease(cl((vh*.85-r.top)/(vh*.5))):1;sp.style.setProperty('--p',p.toFixed(3))}}
     // workshop photos: a pile on the table spreads into a row
