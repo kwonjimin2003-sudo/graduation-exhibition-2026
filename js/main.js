@@ -137,9 +137,6 @@ function onScroll(){
      $('#gX').style.transform=`scale(${gp>.6?1:0})`;$('#gL1').style.opacity=cl((gp-.85)/.15);$('#gL2').style.opacity=cl((gp-.85)/.15);$('#gL3').style.opacity=cl((gp-.25)/.2)}
     // workshop photos: a pile on the table spreads into a row
     {const w=$('#wsg');if(w){const r=w.getBoundingClientRect();const t=W>860?ease(cl(-r.top/(r.height-vh))):1;w.style.setProperty('--t',t.toFixed(3));if(W>860){const wide=W>1100,cw=Math.min(1020,W-(wide?420:80)),cx=wide?340+cw/2:W/2,w0=w.querySelector('.wp').offsetWidth,fw=(cw-48)/3;w.style.setProperty('--cx',cx+'px');w.style.setProperty('--s',(fw/w0).toFixed(4));w.style.setProperty('--dx',(fw+24)+'px')}}}
-    // split
-    if(W>860){const sp=split.getBoundingClientRect();const spp=ease(cl((vh*.8-sp.top)/(vh*.6)));const off=spp*18;
-    $('#spL').style.width=(50-off)+'%';$('#spR').style.width=(50-off)+'%';$('#spM').style.opacity=spp}else{$('#spL').style.width=$('#spR').style.width='';$('#spM').style.opacity=1}
     // core: images burst out from behind the title, then drift by depth
     {const co=$('#core');if(co){const r=co.getBoundingClientRect();const cp=cl((vh-r.top)/(vh+r.height));const e=ease(cl((cp-.12)/.4));
      const cx=co.offsetWidth/2,cy=co.offsetHeight/2;
