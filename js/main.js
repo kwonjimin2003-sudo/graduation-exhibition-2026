@@ -135,6 +135,8 @@ function onScroll(){
     // graph grows with scroll
     {const g=gph.getBoundingClientRect();const gp=cl((vh*.85-g.top)/(vh*.55));$('#gClipR').setAttribute('width',1020*gp);
      $('#gX').style.transform=`scale(${gp>.6?1:0})`;$('#gL1').style.opacity=cl((gp-.85)/.15);$('#gL2').style.opacity=cl((gp-.85)/.15);$('#gL3').style.opacity=cl((gp-.25)/.2)}
+    // AI ≠ 인간: panels start together, part to the Figma layout as you scroll
+    {const sp=$('#split');if(sp){const r=sp.getBoundingClientRect();const p=W>860?ease(cl((vh*.85-r.top)/(vh*.5))):1;sp.style.setProperty('--p',p.toFixed(3))}}
     // workshop photos: a pile on the table spreads into a row
     {const w=$('#wsg');if(w){const r=w.getBoundingClientRect();const t=W>860?ease(cl(-r.top/(r.height-vh))):1;w.style.setProperty('--t',t.toFixed(3));if(W>860){const wide=W>1100,cw=Math.min(1020,W-(wide?420:80)),cx=wide?340+cw/2:W/2,w0=w.querySelector('.wp').offsetWidth,fw=(cw-48)/3;w.style.setProperty('--cx',cx+'px');w.style.setProperty('--s',(fw/w0).toFixed(4));w.style.setProperty('--dx',(fw+24)+'px')}}}
     // core: images burst out from behind the title, then drift by depth

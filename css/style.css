@@ -927,3 +927,16 @@ body.home-top .hd::before{opacity:0}
 /* bubbles: no outline */
 .voices .quotes p{border:0!important}
 .voices .quotes p::before{border:0!important}
+/* concepts: keep room between stacked items */
+.cpts{gap:48px 60px!important}
+/* AI ≠ 인간 interaction: meet in the middle → part to Figma spacing */
+.sp2{--p:1}
+@media(min-width:861px){
+.sp2 .pn:first-child{transform:translateX(calc((1 - var(--p))*83px))}
+.sp2 .pn:last-child{transform:translateX(calc((1 - var(--p))*-83px))}
+.sp2 .ne{opacity:var(--p);transform:scale(calc(.6 + .4*var(--p)))}
+}
+/* verdict per Figma: 32 Medium label, 40 SemiBold, gap 4; quotes → verdict 60 */
+.voices .verdict{margin-top:60px!important;font:600 40px/1.5 var(--kr)!important;letter-spacing:-.02em}
+.voices .verdict span{font:500 32px/1.5 var(--kr)!important;margin-bottom:4px!important;color:var(--burg)}
+@media(max-width:860px){.voices .verdict{font-size:24px!important}.voices .verdict span{font-size:18px!important}}
