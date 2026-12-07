@@ -853,3 +853,23 @@ body.home-top .hd::before{opacity:0}
 .voices .verdict{margin-top:48px;background:none;color:var(--wine);padding:20px 0 0;border-top:2px solid var(--burg);font:600 28px/1.45 var(--kr)!important;letter-spacing:-.02em}
 .voices .verdict span{display:block;font:500 15px/1.4 var(--kr);color:var(--burg);margin-bottom:8px}
 @media(max-width:860px){.voices .quotes p{max-width:92%;font-size:18px!important}.voices .verdict{font-size:20px!important}.split .h b{font-size:34px!important}.split .h span{font-size:20px!important}.chk li b{font-size:19px!important}}
+/* voices: no label, no caption, no red rule */
+.voices .verdict{border-top:0!important;padding-top:0!important;margin-top:40px!important}
+/* workshop photos — pile → row on scroll */
+.wsg{position:relative;height:220vh;background:var(--iv);--t:0}
+.wsg .st{position:sticky;top:0;height:100vh;overflow:hidden}
+.wsg .wp{position:absolute;left:50%;top:50%;margin:0;width:min(44vw,640px);aspect-ratio:970/647;box-shadow:0 calc(24px - 14px*var(--t)) calc(48px - 24px*var(--t)) rgba(70,14,33,calc(.22 - .1*var(--t)));background:#fff;padding:calc(10px*(1 - var(--t)));transition:box-shadow .3s}
+.wsg .wp img{width:100%;height:100%;object-fit:cover;display:block}
+.wsg .p1{transform:translate(calc(-50% + (-104% * var(--t))),calc(-50% + 3vh*(1 - var(--t)))) rotate(calc(-7deg*(1 - var(--t)))) scale(calc(1 - .3*var(--t)));z-index:1}
+.wsg .p2{transform:translate(-50%,calc(-50% - 2vh*(1 - var(--t)))) rotate(calc(3deg*(1 - var(--t)))) scale(calc(1 - .3*var(--t)));z-index:3}
+.wsg .p3{transform:translate(calc(-50% + (104% * var(--t))),calc(-50% + 1vh*(1 - var(--t)))) rotate(calc(8deg*(1 - var(--t)))) scale(calc(1 - .3*var(--t)));z-index:2}
+.wsg .wp:hover{z-index:4}
+@media(max-width:860px){.wsg{height:auto;padding:56px 24px}.wsg .st{position:static;height:auto;display:flex;flex-direction:column;gap:16px}.wsg .wp{position:static;transform:none!important;width:100%;padding:0;box-shadow:none}}
+@media(min-width:861px){
+.wsg .wp{left:850px;width:640px}
+@media(max-width:1100px){.wsg .wp{left:50%;width:min(60vw,640px)}}
+.wsg .p1{transform:translate(calc(-50% - 348px*var(--t)),calc(-50% + 3vh*(1 - var(--t)))) rotate(calc(-7deg*(1 - var(--t)))) scale(calc(1 - .494*var(--t)))}
+.wsg .p2{transform:translate(-50%,calc(-50% - 2vh*(1 - var(--t)))) rotate(calc(3deg*(1 - var(--t)))) scale(calc(1 - .494*var(--t)))}
+.wsg .p3{transform:translate(calc(-50% + 348px*var(--t)),calc(-50% + 1vh*(1 - var(--t)))) rotate(calc(8deg*(1 - var(--t)))) scale(calc(1 - .494*var(--t)))}
+}
+@media(min-width:861px) and (max-width:1100px){.wsg .p1{transform:translate(calc(-50% - 62%*var(--t)),-50%) rotate(calc(-7deg*(1 - var(--t)))) scale(calc(1 - .45*var(--t)))}.wsg .p3{transform:translate(calc(-50% + 62%*var(--t)),-50%) rotate(calc(8deg*(1 - var(--t)))) scale(calc(1 - .45*var(--t)))}}
