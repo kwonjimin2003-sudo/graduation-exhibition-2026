@@ -1134,3 +1134,11 @@ body.home-top .hd::before{opacity:0}
 .qcards li:hover .n{color:var(--pb)}.qcards li:hover b{color:var(--iv)}.qcards li:hover small{color:rgba(250,244,239,.7)}
 .sub>.hyp:first-of-type{margin-top:32px!important}
 @media(max-width:860px){.qcards{grid-template-columns:1fr}.qcards li{min-height:0}.qcards b{margin-top:20px}}
+/* 중간 과정 보기 — opened state keeps the panel padding; smaller type */
+#v-research .att .prev .sub.fx2{padding:8px 32px 32px!important;margin:0!important;border:0!important}
+#v-research .att .prev .sub.fx2+.sub.fx2{border-top:1px solid rgba(70,14,33,.12)!important;padding-top:32px!important}
+#v-research .att .prev .hd2{grid-template-columns:200px minmax(0,1fr);gap:0 40px}
+#v-research .att .prev .hd2 h3{font:600 22px/1.45 var(--kr)!important}
+#v-research .att .prev .bd2 p{font-size:18px;line-height:1.75}
+#v-research .att .prev .bd2 p+p{margin-top:16px}
+@media(max-width:1100px){#v-research .att .prev .hd2{grid-template-columns:1fr;gap:12px}#v-research .att .prev .sub.fx2{padding:8px 24px 24px!important}#v-research .att .prev .bd2 p{font-size:16px}}
