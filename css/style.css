@@ -1161,3 +1161,19 @@ body.home-top .hd::before{opacity:0}
 .refs2 .rcols ul{list-style:none;margin:0;padding:0}
 .refs2 .rcols li{font:400 15px/1.7 var(--kr);color:rgba(250,244,239,.85);padding:0 0 24px;overflow-wrap:anywhere}
 @media(max-width:1100px){#v-research .ch.refs2{padding:0 40px 100px!important}.refs2 .rrow{grid-template-columns:1fr;gap:16px}.refs2 .rcols{grid-template-columns:1fr}.refs2 .rf-h h2{font-size:36px}}
+/* graph labels at 20 */
+#v-research .bgsec .gph svg text{font-size:20px!important}
+/* concepts: no top rules */
+.cpt{border-top:0!important;padding-top:0!important}
+/* fan: scroll-driven spread (stacked → fanned) */
+#v-research .att .sub.fx2>.fan{--p:0}
+.fan figure,.fan.in-view figure{transition:none!important}
+.fan figure:nth-child(1),.fan.in-view figure:nth-child(1){transform:translateX(calc(-50% - 104%*var(--p))) rotate(calc(-6deg + 3deg*var(--p)))!important;z-index:1}
+.fan figure:nth-child(2),.fan.in-view figure:nth-child(2){transform:translateX(-50%) translateY(calc(10px*(1 - var(--p)))) rotate(calc(2deg*(1 - var(--p))))!important;z-index:3}
+.fan figure:nth-child(3),.fan.in-view figure:nth-child(3){transform:translateX(calc(-50% + 104%*var(--p))) rotate(calc(6deg - 3deg*var(--p)))!important;z-index:2}
+@media(max-width:860px){.fan figure:nth-child(n){transform:none!important}}
+/* paper sheet highlights: start when scrolled well into view */
+.rpt.in-view .hl{background-size:0% 100%}
+.rpt.go .hl{background-size:100% 100%!important}
+.rpt .hl{transition:background-size .8s ease!important}
+.rpt.go .rtb tr:first-child .hl{transition-delay:.2s!important}.rpt.go .rtb tr+tr .hl{transition-delay:.6s!important}.rpt.go .end .hl{transition-delay:1s!important}

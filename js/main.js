@@ -69,8 +69,8 @@ function typeChk(ol){const lis=[...ol.querySelectorAll('li')];const wrap=ol.clos
   if(reduce){lis.forEach(li=>li.classList.add('done'));wrap&&wrap.classList.add('stamped');return}
   src.forEach(p=>p.forEach(([e])=>{e.textContent='';}));
   const type=(e,t,sp)=>new Promise(res=>{let i=0;e.classList.add('typing');const k=()=>{i++;e.textContent=t.slice(0,i);if(i<t.length)setTimeout(k,sp);else{e.classList.remove('typing');res()}};k()});
-  (async()=>{for(let n=0;n<lis.length;n++){lis[n].classList.add('on');await type(src[n][0][0],src[n][0][1],45);await type(src[n][1][0],src[n][1][1],18);lis[n].classList.add('done');await new Promise(r=>setTimeout(r,220))}
-    await new Promise(r=>setTimeout(r,250));wrap&&wrap.classList.add('stamped')})()}
+  (async()=>{for(let n=0;n<lis.length;n++){lis[n].classList.add('on');await type(src[n][0][0],src[n][0][1],28);await type(src[n][1][0],src[n][1][1],9);lis[n].classList.add('done');await new Promise(r=>setTimeout(r,120))}
+    await new Promise(r=>setTimeout(r,150));wrap&&wrap.classList.add('stamped')})()}
 function typeQuotes(){const ps=$$('#quotes p');let qi=0;const next=()=>{if(qi>=ps.length){$('#verdict').classList.add('on');return}const p=ps[qi],t=p.dataset.t;let i=0;p.innerHTML='<span class="cur"></span>';const tick=()=>{i++;p.innerHTML=esc(t.slice(0,i))+'<span class="cur"></span>';if(i<t.length)setTimeout(tick,reduce?0:55);else{p.innerHTML=esc(t);qi++;setTimeout(next,350)}};tick()};next()}
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;const t=en.target;t.classList.add('in-view');io.unobserve(t);
   if(t.id==='quotes')typeQuotes();if(t.classList.contains('chk'))typeChk(t)}),{threshold:.25});
@@ -134,10 +134,13 @@ function onScroll(){
     // crumple track
     if(track){const t=track.getBoundingClientRect();const tp=cl((vh*.85-t.top)/(vh*.6));trBall.style.left=(tp*100)+'%';trFill.style.width=(tp*100)+'%';$('#trEnd').classList.toggle('hit',tp>.97);}
     // graph grows with scroll
-    {const g=gph.getBoundingClientRect();const gp=cl((vh*.9-g.top)/(vh*.6));const a=ease(cl(gp/.6)),f=cl((gp-.6)/.25);$('#gAi').style.strokeDashoffset=1-a;$('#gCtM').style.strokeDashoffset=1-a;$('#gFill').style.opacity=f;
+    {const g=gph.getBoundingClientRect();const gp=cl((vh*.95-g.top)/(vh*.75));const a=cl(gp/.75),f=cl((gp-.6)/.25);$('#gAi').style.strokeDashoffset=1-a;$('#gCtM').style.strokeDashoffset=1-a;$('#gFillR').setAttribute('width',1020*a);
      $('#gX').style.transform=`scale(${a>.62?1:0})`;$('#gL1').style.opacity=cl((gp-.7)/.2);$('#gL2').style.opacity=cl((gp-.7)/.2);$('#gL3').style.opacity=cl((gp-.8)/.2)}
     // AI ≠ 인간: panels start together, part to the Figma layout as you scroll
     {const sp=$('#split');if(sp){const r=sp.getBoundingClientRect();const p=W>860?ease(cl((vh*.85-r.top)/(vh*.5))):1;sp.style.setProperty('--p',p.toFixed(3))}}
+    // fan: three cards spread as you scroll; paper sheet highlights start when it is well in view
+    $$('.fan').forEach(f=>{const r=f.getBoundingClientRect();f.style.setProperty('--p',(W>860?ease(cl((vh*.95-r.top)/(vh*.55))):1).toFixed(3))});
+    $$('.rpt').forEach(f=>{if(f.getBoundingClientRect().top<vh*.6)f.classList.add('go')});
     // workshop photos: a pile on the table spreads into a row
     {const w=$('#wsg');if(w){const r=w.getBoundingClientRect();const t=W>860?ease(cl(-r.top/(r.height-vh))):1;w.style.setProperty('--t',t.toFixed(3));if(W>860){const wide=W>1100,cw=Math.min(1020,W-(wide?420:80)),cx=wide?340+cw/2:W/2,w0=w.querySelector('.wp').offsetWidth,fw=(cw-48)/3;w.style.setProperty('--cx',cx+'px');w.style.setProperty('--s',(fw/w0).toFixed(4));w.style.setProperty('--dx',(fw+24)+'px')}}}
     // core: images burst out from behind the title, then drift by depth
