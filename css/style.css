@@ -1018,3 +1018,19 @@ body.home-top .hd::before{opacity:0}
 .rpt .notes li::marker{color:var(--burg)}
 @media(max-width:1100px){.rpt{grid-template-columns:1fr}.rpt .notes{padding-top:0}.rpt .sheet{padding:32px 24px}}
 @media(min-width:1101px){#v-research .att .sub>.rpt{width:min(1020px,calc(100vw - 420px));max-width:none;grid-template-columns:minmax(0,1fr) 260px;gap:56px}}
+/* paper review: lighter weight on the page */
+@media(min-width:1101px){#v-research .att .sub>.rpt{width:min(860px,calc(100vw - 420px));grid-template-columns:minmax(0,1fr) 200px;gap:40px}}
+.rpt{margin-top:56px!important}
+.rpt .sheet{padding:36px 40px 28px;box-shadow:0 1px 2px rgba(70,14,33,.05),0 10px 24px rgba(70,14,33,.05)}
+.rpt header{padding-bottom:20px}
+.rpt .tag{font-size:12px;padding:5px 8px}
+.rpt header h4{margin-top:12px;font-size:19px}
+.rpt .src{font-size:13px}
+.rpt section{grid-template-columns:28px minmax(0,1fr);padding:18px 0}
+.rpt .no{font-size:17px}
+.rpt h5{font-size:13px;margin-bottom:6px}
+.rpt section p,.rpt dd{font-size:15px;line-height:1.75}
+.rpt dt{font-size:15px}.rpt dl{gap:12px}
+.rpt footer{font-size:12px;margin-top:12px}
+.rpt .notes{padding-top:36px;padding-left:16px}
+.rpt .nk{font-size:12px}.rpt .notes p{font-size:14px}.rpt .notes li{font-size:13px}
