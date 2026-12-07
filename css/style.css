@@ -1113,3 +1113,13 @@ body.home-top .hd::before{opacity:0}
 .prev .sub.fx2+.sub.fx2{border-top:1px solid rgba(70,14,33,.15)!important;padding-top:40px!important}
 .prev+.sub{margin-top:0!important}
 @media(max-width:1100px){#v-research .att{padding:0 40px 100px!important}.hd2{grid-template-columns:1fr;gap:16px}#v-research .att .hd2 h3,.prev>summary .pt{font-size:clamp(24px,3.4vw,36px)!important}.bd2 p{font-size:clamp(17px,2.3vw,24px)}.prev>summary{flex-wrap:wrap}}
+/* "중간 과정 보기" — a soft panel instead of ruled rows */
+#v-research .att .sub.fx2+.prev{border-top:0!important;padding-top:0!important;margin-top:80px!important}
+.prev{border:0!important;background:rgba(70,14,33,.045);margin-top:80px;max-width:1020px}
+.prev>summary{padding:24px 32px!important;align-items:center!important}
+.prev>summary .pt{font:600 20px/1.4 var(--kr)!important;letter-spacing:-.02em}
+.prev>summary::after{font-size:28px!important}
+.prev[open]{padding-bottom:8px}
+.prev .sub.fx2{padding:8px 32px 32px!important}
+.prev .sub.fx2+.sub.fx2{border-top:1px solid rgba(70,14,33,.1)!important;padding-top:32px!important}
+#v-research .att .prev+.sub{border-top:0!important;margin-top:80px!important;padding-top:0!important}
