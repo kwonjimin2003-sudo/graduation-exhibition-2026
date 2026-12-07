@@ -21,7 +21,7 @@ $('#rail').innerHTML=TL.map(([k,t,d,c,img],i)=>`<article class="card${k==='깨�
 const RING=[['사고 발생',''],['외부 피드백',''],['감정 표상에 의한 결과 수용','acc'],['퍼소나의 기질 반응',''],['발전하는 후속행동','']];
 $('#ringRot').innerHTML=RING.map(([t,c],i)=>{const a=-90+i*72;const x=50+40*Math.cos(a*Math.PI/180),y=50+40*Math.sin(a*Math.PI/180);return `<div class="${c}" data-a="${a}" style="left:${x}%;top:${y}%">${t}</div>`}).join('');
 // cases
-$('#cases').innerHTML=['신상정보 노출','부정 채용 탈락','로봇팔 부상','자율주행 사고사'].map((s,i)=>`<article class="case"><div class="ph"><b>PHOTO</b>장면</div><div><div class="h">CASE 0${i+1}<small>실화 재구성</small></div><dl><div><dt>SCENARIO</dt><dd>${s}</dd></div><div><dt>WORKSHOP</dt><dd>1차 워크숍</dd></div><div><dt>QUESTION</dt><dd>책임은 누구에게 있는가?</dd></div></dl></div></article>`).join('');
+$('#cases').innerHTML=[['신상정보 노출','개인정보를 학습한 AI가 신상을 노출했다'],['부정 채용 탈락','채용 AI가 지원자를 부당하게 떨어뜨렸다'],['로봇팔 부상','공장 로봇팔이 작업자를 다치게 했다'],['자율주행 사고사','자율주행차가 보행자를 숨지게 했다']].map(([s,d],i)=>`<article class="case"><div class="hm-img cimg noimg"><img src="img/workshop/case-0${i+1}.jpg" alt="${s} 시나리오 장면" onload="this.parentNode.classList.remove('noimg')" onerror="this.remove()"></div><span class="k">Case 0${i+1} · 실화 재구성</span><h4>${s}</h4><p>${d}</p></article>`).join('');
 // stepper
 const STEPS=[['캐릭터 선택','유족 · 피자 가게 사장 · 대통령','w','게임 화면 — 인물 선택'],['CHOICE 01','무엇을 우선할 것인가?','g','게임 화면 — 첫 번째 선택지'],['CHOICE 02','누구에게 책임을 물을 것인가? AI · 인간 · 공동','b','게임 화면 — 두 번째 선택지'],['엔딩','두 선택의 조합에 따라 결말이 정해진다','w','게임 화면 — 엔딩']];
 $('#stepList').innerHTML=STEPS.map(([t,s],i)=>`<li><button data-i="${i}" class="${i?'':'on'}"><b>${String(i+1).padStart(2,'0')} ${t}</b><span>${s}</span></button></li>`).join('');

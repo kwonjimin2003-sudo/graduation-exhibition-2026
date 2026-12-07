@@ -669,3 +669,52 @@ body.home-top .hd::before{opacity:0}
 @media(max-width:600px){.hd nav{flex-wrap:nowrap!important;gap:0 18px!important;white-space:nowrap}.hd nav a{font-size:15px}#v-stakeholder .p .nm{white-space:normal;word-break:keep-all;font-size:13px}}
 .hs-ex .row:hover{padding-right:32px}
 .bgsec .blk.cpt{margin-bottom:80px}.bgsec .blk.cpt:last-child{margin-bottom:0}
+/* ---- Research fixes (12/08) ---- */
+.ch>.lab{text-align:left!important;margin-left:0}
+/* split: image + dim, text on top */
+.split .h{overflow:hidden;color:#fff!important;border:0!important;background:#3a3236!important}
+.split .h .sbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.split .h::after{content:"";position:absolute;inset:0;z-index:1;background:rgba(28,14,20,.58)}
+.split .r::after{background:linear-gradient(0deg,rgba(163,31,75,.72),rgba(163,31,75,.52))}
+.split .r{background:#5a2a3a!important}
+.split .h>*:not(.sbg){position:relative;z-index:2}
+.split .h small,.split .h span{font-weight:500}.split .h b{font-weight:600}
+/* checklist: three checks, then the stamp */
+.chkw{position:relative}
+.chkw .chk{padding-bottom:72px}
+.chkw .stamp{right:6%;top:auto;bottom:28px;transform:rotate(-6deg) scale(2.2);transition:opacity .35s 1.2s,transform .45s 1.2s cubic-bezier(.3,1.6,.5,1)}
+.chkw:has(.chk.in-view) .stamp{opacity:1;transform:rotate(-6deg) scale(1)}
+/* claim numbers smaller */
+.claims b{font:500 22px/1 var(--en)!important}
+/* unanswered questions: quiet, opens on click */
+.unq{margin-top:56px;font-size:15px;color:var(--mu)}
+.unq summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font:500 15px/1.5 var(--kr);color:var(--mu);border-bottom:1px solid rgba(70,14,33,.25);padding-bottom:2px}
+.unq summary::-webkit-details-marker{display:none}
+.unq summary::after{content:"+";font:400 17px/1 var(--en);transition:transform .25s}
+.unq[open] summary::after{transform:rotate(45deg)}
+.unq summary:hover{color:var(--burg)}
+.unq ul{margin-top:12px}.unq li{list-style:none;padding-left:14px;position:relative;font:500 15px/1.7 var(--kr)}.unq li::before{content:"·";position:absolute;left:2px}
+/* hypothesis: plain sentence, left aligned */
+.hyp{border-left:2px solid var(--burg);padding:4px 0 4px 28px;margin-top:40px}
+.hyp .k{display:block;font:500 15px/1.4 var(--kr);color:var(--burg);margin-bottom:12px}
+.hyp p{font:500 26px/1.6 var(--kr)!important;letter-spacing:-.03em;color:var(--wine)}
+.hyp p b{font-weight:600;color:var(--burg)}
+/* workshop cases: open cards, no boxes */
+.cases-q{font:500 18px/1.6 var(--kr)!important;color:var(--mu);margin-top:56px}.cases-q b{color:var(--wine);font-weight:600}
+.cases{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:32px 24px!important;margin-top:24px}
+.case{display:block!important;border:0!important;background:none!important}
+.case .cimg{aspect-ratio:4/3;background:#d9cfc6;margin-bottom:16px;overflow:hidden}
+.case .cimg img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .35s,transform .5s}
+.case:hover .cimg img{filter:none;transform:scale(1.03)}
+.case .k{display:block;font:500 14px/1.4 var(--en);color:var(--burg);letter-spacing:-.01em}
+.case h4{font:600 20px/1.4 var(--kr);letter-spacing:-.02em;margin:6px 0 4px;color:var(--wine)}
+.case p{font:500 15px/1.6 var(--kr)!important;color:var(--mu)}
+.res{gap:40px!important;margin-top:64px}
+.res div{background:none!important;border:0!important;border-top:1px solid var(--wine)!important;padding:20px 0 0!important;color:var(--wine)!important;font:500 17px/1.6 var(--kr)}
+.res div.acc{border-top-color:var(--burg)!important}.res div.acc b{color:var(--burg)}
+.res b{font-size:20px!important}
+@media(max-width:860px){.cases{grid-template-columns:1fr 1fr!important}.hyp p{font-size:20px!important}}
+.ins{margin-top:96px}.ins .k{display:block;font:500 15px/1.4 var(--kr);color:var(--burg);margin-bottom:20px}
+.ins .res{margin-top:0}
+.ins .res div{font-size:18px}.ins .res b{font-size:22px!important;margin-bottom:6px}
+.sub .ins{margin-top:96px!important;margin-bottom:64px}
