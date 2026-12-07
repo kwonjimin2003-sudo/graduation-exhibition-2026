@@ -1073,3 +1073,12 @@ body.home-top .hd::before{opacity:0}
 .ring .c b{display:block;font:600 22px/1.4 var(--kr);color:var(--wine);letter-spacing:-.02em}
 .ring .c small{margin-top:10px;font:500 14px/1.6 var(--kr)!important;color:var(--mu);max-width:none!important}
 @media(max-width:860px){.ring .rot>div{font-size:13px!important}.ring .c b{font-size:17px}.ring .c small{font-size:12px!important}}
+/* Home explore rows on dark burgundy (Figma 06:00) */
+.hs-ex{background:var(--wine)!important}
+.hs-ex .row{border-bottom-color:rgba(250,244,239,.55)!important}
+.hs-ex .row .t,.hs-ex .row .t i{color:var(--iv)!important}
+.hs-ex .row .d{color:rgba(250,244,239,.85)!important}
+.hs-ex .row:hover{background:var(--burg)!important}
+.hs-ex .row:hover .t,.hs-ex .row:hover .d{color:#fff!important}
+.hs-ex .hs-idx,.hs-ex .ex-list>*:not(.row){color:var(--iv)}
+.hs-ex .row:hover{background:#9C1F3D!important}
